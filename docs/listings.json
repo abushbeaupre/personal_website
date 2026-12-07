@@ -2,18 +2,18 @@
   {
     "listing": "/posts.html",
     "items": [
-      "/posts/interactions_hurdle_zero_inflated/index.html",
+      "/posts/intro_causal/causal_intro_test_exercise.html",
       "/posts/interactions_numerical_numerical/index.html",
       "/posts/interactions_link_functions/index.html",
       "/posts/intro_causal/index.html",
-      "/posts/interactions_categorical_numerical/index.html",
-      "/posts/indirect_effects/index.html"
+      "/posts/interactions_categorical_numerical/index.html"
     ]
   },
   {
     "listing": "/teaching.html",
     "items": [
       "/classes/ent101_2025/index.html",
+      "/workshops/intro_causal/index.html",
       "/workshops/interactions_regression/index.html"
     ]
   }

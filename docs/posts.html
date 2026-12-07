@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -42,14 +42,15 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-8eb29c9e01b987971622c3e6fcc5b0a4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-34be8a941171811838b0726191b99b4b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -99,12 +100,6 @@ ul.task-list li input[type="checkbox"] {
       window['quarto-listing-loaded']();
     }
   });
-
-  window.addEventListener('hashchange',() => {
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  })
   </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
@@ -140,24 +135,22 @@ window.Quarto = {
 <link rel="stylesheet" href="styles.css">
 <meta property="og:title" content="Blog – Allen Bush-Beaupré">
 <meta property="og:description" content="Research Scientist in ecological statistics and agricultural entomology at Université de Sherbrooke. Research in integrated pest management, statistical modeling, and reproducible science.">
-<meta property="og:image" content="https://www.allenbushbeaupre.com/posts/indirect_effects/Y_X_anim.gif">
 <meta property="og:site_name" content="Allen Bush-Beaupré">
 <meta property="og:locale" content="en_US">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Allen Bush-Beaupré</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -196,6 +189,7 @@ window.Quarto = {
       </ul>
     </div>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -205,9 +199,9 @@ window.Quarto = {
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         
-    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(6)</span></div><div class="category" data-category="Y2F1c2FsJTIwaW5mZXJlbmNl">causal inference <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZGF0YSUyMHZpeg==">data viz <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Z2xtbQ==">glmm <span class="quarto-category-count">(5)</span></div><div class="category" data-category="aHVyZGxl">hurdle <span class="quarto-category-count">(1)</span></div><div class="category" data-category="aW5kaXJlY3QlMjBlZmZlY3Rz">indirect effects <span class="quarto-category-count">(1)</span></div><div class="category" data-category="aW50ZXJhY3Rpb25z">interactions <span class="quarto-category-count">(4)</span></div><div class="category" data-category="bWFyZ2luYWxlZmZlY3Rz">marginaleffects <span class="quarto-category-count">(5)</span></div><div class="category" data-category="bWV0aG9kJTIwZGV2ZWxvcG1lbnQ=">method development <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Ug==">R <span class="quarto-category-count">(5)</span></div><div class="category" data-category="c2VyaWVz">series <span class="quarto-category-count">(4)</span></div><div class="category" data-category="c3RhdGlzdGljcw==">statistics <span class="quarto-category-count">(5)</span></div><div class="category" data-category="dHV0b3JpYWw=">tutorial <span class="quarto-category-count">(5)</span></div><div class="category" data-category="emVyby1pbmZsYXRpb24=">zero-inflation <span class="quarto-category-count">(1)</span></div></div></div>
+    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(5)</span></div><div class="category" data-category="Y2F1c2FsJTIwaW5mZXJlbmNl">causal inference <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Z2xtbQ==">glmm <span class="quarto-category-count">(4)</span></div><div class="category" data-category="aW50ZXJhY3Rpb25z">interactions <span class="quarto-category-count">(3)</span></div><div class="category" data-category="bWFyZ2luYWxlZmZlY3Rz">marginaleffects <span class="quarto-category-count">(4)</span></div><div class="category" data-category="Ug==">R <span class="quarto-category-count">(4)</span></div><div class="category" data-category="c2VyaWVz">series <span class="quarto-category-count">(3)</span></div><div class="category" data-category="c3RhdGlzdGljcw==">statistics <span class="quarto-category-count">(4)</span></div><div class="category" data-category="dHV0b3JpYWw=">tutorial <span class="quarto-category-count">(4)</span></div></div></div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -240,51 +234,27 @@ window.Quarto = {
 
 <div class="quarto-listing quarto-listing-container-grid" id="listing-listing">
 <div class="list grid quarto-listing-cols-3">
-<div class="g-col-1" data-index="0" data-categories="dHV0b3JpYWwlMkNpbnRlcmFjdGlvbnMlMkNtYXJnaW5hbGVmZmVjdHMlMkNnbG1tJTJDc3RhdGlzdGljcyUyQ1IlMkNzZXJpZXMlMkNodXJkbGUlMkN6ZXJvLWluZmxhdGlvbg==" data-listing-date-sort="1796083200000" data-listing-file-modified-sort="1790794930885" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="938">
-<a href="./posts/interactions_hurdle_zero_inflated/index.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="0" data-listing-file-modified-sort="1796070315415" data-listing-reading-time-sort="25" data-listing-word-count-sort="4974">
+<a href="./posts/intro_causal/causal_intro_test_exercise.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
-<div class="listing-item-img-placeholder card-img-top" style="height: 150px;">&nbsp;</div>
+<p class="card-img-top"><img loading='lazy' src="posts/intro_causal/causal_intro_test_exercise_files/figure-html/unnamed-chunk-2-1.png" style="height: 150px;"  class="thumbnail-image card-img"/></p>
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
-Understanding Interactions in Regression Models: Part 4 - Hurdle and Zero-Inflated Models
+Introduction to causal inference workshop exercise
 </h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('dHV0b3JpYWw='); return false;">tutorial</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('aW50ZXJhY3Rpb25z'); return false;">interactions</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('bWFyZ2luYWxlZmZlY3Rz'); return false;">marginaleffects</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('Z2xtbQ=='); return false;">glmm</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('c3RhdGlzdGljcw=='); return false;">statistics</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('c2VyaWVz'); return false;">series</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('aHVyZGxl'); return false;">hurdle</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('emVyby1pbmZsYXRpb24='); return false;">zero-inflation</div>
-
+<div class="card-text listing-description">
+In this case study, we will go through an analysis workflow to quantify and describe various causal pathways within a given system. We are interested in how submerged…
 </div>
-<div class="card-text listing-description delink">
-<p>Fourth in a series on interactions: pushing interactions further in hurdle and zero-inflated models, and recovering interaction effects on the occurence, conditional, and…</p>
-</div>
-<div class="card-attribution card-text-small justify">
+<div class="card-attribution card-text-small start">
 <div class="listing-author">
-Allen Bush-Beaupré
-</div>
-<div class="listing-date">
-Dec 1, 2026
+
 </div>
 </div>
 </div>
 </div></a>
 </div>
 <div class="g-col-1" data-index="1" data-categories="dHV0b3JpYWwlMkNpbnRlcmFjdGlvbnMlMkNtYXJnaW5hbGVmZmVjdHMlMkNnbG1tJTJDc3RhdGlzdGljcyUyQ1IlMkNzZXJpZXM=" data-listing-date-sort="1785110400000" data-listing-file-modified-sort="1791113919734" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="33" data-listing-word-count-sort="6533">
-<a href="./posts/interactions_numerical_numerical/index.html" class="quarto-grid-link">
+<a href="./posts/interactions_numerical_numerical/index.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top"><img loading='lazy' src="posts/interactions_numerical_numerical/index_files/figure-html/unnamed-chunk-3-1.png" style="height: 150px;"  class="thumbnail-image card-img"/></p>
 <div class="card-body post-contents">
@@ -308,7 +278,7 @@ Understanding Interactions in Regression Models: Part 2 - Numerical × Numerical
 <div class="listing-category" onclick="window.quartoListingCategory('c2VyaWVz'); return false;">series</div>
 
 </div>
-<div class="card-text listing-description delink">
+<div class="card-text listing-description">
 <p>Second in a series on interactions: exploring numerical × numerical interactions, marginal effects, conditional effects, and distributional regression in R</p>
 </div>
 <div class="card-attribution card-text-small justify">
@@ -323,7 +293,7 @@ Jul 27, 2026
 </div></a>
 </div>
 <div class="g-col-1" data-index="2" data-categories="dHV0b3JpYWwlMkNpbnRlcmFjdGlvbnMlMkNtYXJnaW5hbGVmZmVjdHMlMkNnbG1tJTJDc3RhdGlzdGljcyUyQ1IlMkNzZXJpZXM=" data-listing-date-sort="1785110400000" data-listing-file-modified-sort="1791208584468" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="80" data-listing-word-count-sort="15982">
-<a href="./posts/interactions_link_functions/index.html" class="quarto-grid-link">
+<a href="./posts/interactions_link_functions/index.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top"><img loading='lazy' src="posts/interactions_link_functions/index_files/figure-html/unnamed-chunk-2-1.png" style="height: 150px;"  class="thumbnail-image card-img"/></p>
 <div class="card-body post-contents">
@@ -347,7 +317,7 @@ Understanding Interactions in Regression Models: Part 3 - Generalized Linear Mod
 <div class="listing-category" onclick="window.quartoListingCategory('c2VyaWVz'); return false;">series</div>
 
 </div>
-<div class="card-text listing-description delink">
+<div class="card-text listing-description">
 <p>Second in a series on interactions: exploring numerical × numerical interactions, marginal effects, conditional effects, and distributional regression in R</p>
 </div>
 <div class="card-attribution card-text-small justify">
@@ -361,8 +331,8 @@ Jul 27, 2026
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="3" data-categories="dHV0b3JpYWwlMkNjYXVzYWwlMjBpbmZlcmVuY2UlMkNtYXJnaW5hbGVmZmVjdHMlMkNnbG1tJTJDc3RhdGlzdGljcyUyQ1I=" data-listing-date-sort="1785110400000" data-listing-file-modified-sort="1794347375819" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="23" data-listing-word-count-sort="4435">
-<a href="./posts/intro_causal/index.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="3" data-categories="dHV0b3JpYWwlMkNjYXVzYWwlMjBpbmZlcmVuY2UlMkNtYXJnaW5hbGVmZmVjdHMlMkNnbG1tJTJDc3RhdGlzdGljcyUyQ1I=" data-listing-date-sort="1785110400000" data-listing-file-modified-sort="1796664208668" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="74" data-listing-word-count-sort="14714">
+<a href="./posts/intro_causal/index.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top"><img loading='lazy' src="posts/intro_causal/index_files/figure-html/unnamed-chunk-2-1.png" style="height: 150px;"  class="thumbnail-image card-img"/></p>
 <div class="card-body post-contents">
@@ -384,7 +354,7 @@ Introduction to causal inference in ecology
 <div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
 
 </div>
-<div class="card-text listing-description delink">
+<div class="card-text listing-description">
 <p>Second in a series on interactions: exploring numerical × numerical interactions, marginal effects, conditional effects, and distributional regression in R</p>
 </div>
 <div class="card-attribution card-text-small justify">
@@ -399,7 +369,7 @@ Jul 27, 2026
 </div></a>
 </div>
 <div class="g-col-1" data-index="4" data-categories="dHV0b3JpYWwlMkNpbnRlcmFjdGlvbnMlMkNtYXJnaW5hbGVmZmVjdHMlMkNnbG1tJTJDc3RhdGlzdGljcyUyQ1IlMkNzZXJpZXM=" data-listing-date-sort="1771977600000" data-listing-file-modified-sort="1786387647055" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="21" data-listing-word-count-sort="4094">
-<a href="./posts/interactions_categorical_numerical/index.html" class="quarto-grid-link">
+<a href="./posts/interactions_categorical_numerical/index.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top"><img loading='lazy' src="posts/interactions_categorical_numerical/index_files/figure-html/unnamed-chunk-3-1.png" style="height: 150px;"  class="thumbnail-image card-img"/></p>
 <div class="card-body post-contents">
@@ -423,7 +393,7 @@ Understanding Interactions in Regression Models: Part 1 - Categorical × Numeric
 <div class="listing-category" onclick="window.quartoListingCategory('c2VyaWVz'); return false;">series</div>
 
 </div>
-<div class="card-text listing-description delink">
+<div class="card-text listing-description">
 <p>First in a series on interactions: exploring categorical × numerical interactions, marginal effects, Simpson’s Paradox, and sampling bias using the marginaleffects package…</p>
 </div>
 <div class="card-attribution card-text-small justify">
@@ -432,39 +402,6 @@ Allen Bush-Beaupré
 </div>
 <div class="listing-date">
 Feb 25, 2026
-</div>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="5" data-categories="ZGF0YSUyMHZpeiUyQ2luZGlyZWN0JTIwZWZmZWN0cyUyQ21ldGhvZCUyMGRldmVsb3BtZW50" data-listing-date-sort="1698710400000" data-listing-file-modified-sort="1788960775506" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="14" data-listing-word-count-sort="2664">
-<a href="./posts/indirect_effects/index.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./posts/indirect_effects/Y_X_anim.gif" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Visualizing indirect effects
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('ZGF0YSUyMHZpeg=='); return false;">data viz</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('aW5kaXJlY3QlMjBlZmZlY3Rz'); return false;">indirect effects</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('bWV0aG9kJTIwZGV2ZWxvcG1lbnQ='); return false;">method development</div>
-
-</div>
-<div class="card-text listing-description delink">
-<p>How do we quantify and visualize indirect effects in a path analysis when relationships are non-linear? Worse yet; non-monotonous?</p>
-</div>
-<div class="card-attribution card-text-small justify">
-<div class="listing-author">
-Allen Bush-Beaupré
-</div>
-<div class="listing-date">
-Oct 31, 2023
 </div>
 </div>
 </div>
@@ -551,7 +488,8 @@ Oct 31, 2023
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -560,8 +498,69 @@ Oct 31, 2023
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -575,6 +574,7 @@ Oct 31, 2023
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -737,44 +737,54 @@ Oct 31, 2023
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -872,6 +882,9 @@ Oct 31, 2023
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 

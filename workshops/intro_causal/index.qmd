@@ -1,0 +1,1217 @@
+---
+title: "Introduction to Causal Inference in Ecology"
+subtitle: "DAGs, the four elemental confounds, direct/indirect/total effects, and adjustment sets for ecological data analysis"
+author: "Allen Bush-Beaupré"
+date: 12-07-2026
+image: workshop_announcement.png
+categories: [tutorial, causal inference, DAGs, marginaleffects, glmm, statistics, R, workshop]
+format:
+  revealjs:
+    theme: black
+    slide-number: true
+    chalkboard: true
+    code-line-numbers: true
+    fig-width: 8
+    fig-height: 4
+    out-width: "50%"
+    footer: "Introduction to Causal Inference in Ecology"
+    css: intro_causal.css
+    scrollable: true
+execute:
+  echo: true
+  warning: false
+---
+
+## Welcome
+
+This workshop is adapted from the tutorial [Introduction to causal inference in ecology](../../posts/intro_causal/index.html).
+
+**Audience**: graduate students and researchers in ecology who fit GL(M)Ms to observational data and want to know *which variables belong in the model* when the goal is a causal effect.
+
+**Format**: short lecture blocks, and practice exercises.
+
+## Learning objectives
+
+By the end of this workshop you should be able to:
+
+1.  Distinguish **causal** questions from purely **predictive** or exploratory ones, and explain why causal thinking helps in all three
+2.  Read and build a **directed acyclic graph (DAG)** from ecological knowledge, not from whatever was measured
+3.  Recognize the four **elemental confounds** (fork, pipe, collider, descendant) and predict how conditioning on each one changes the flow of information
+
+## Learning objectives (continued)
+
+4.  Choose an **adjustment set** that closes **backdoor paths** without opening new biasing paths
+5.  Estimate **direct**, **indirect** and **total** effects with `glmmTMB` + `marginaleffects`
+6.  Spot **collider bias** (from adjustment *or* sampling design), and judge whether a **proxy** variable helps or hurts — and know the **frontdoor criterion** as a fallback
+
+## Actual learning objective
+
+Which variables go in a model is a **causal** decision, not a statistical one. The DAG — not the data, not AIC — tells you what to control for.
+
+## Setup {.smaller}
+
+```{r}
+#| output: false
+library(tidyverse)       # Data manipulation and plotting
+library(tidylog)         # Print a log of data manipulations done with tidyverse
+library(glmmTMB)         # Generalized linear (mixed) models
+library(marginaleffects) # Compute marginal/condition effects
+library(patchwork)       # Combine multiple plots
+library(performance)     # Model checks (check_model, check_collinearity)
+library(ggdag)           # Draw DAGs
+library(dagitty)         # Represent DAGs
+
+# Set ggplot2 theme
+black_theme <- theme(
+  axis.line = element_line(linewidth = 2, lineend = "round", color = "white"),
+  panel.grid = element_blank(),
+  panel.background = element_rect(fill = "black", color = NA),
+  axis.ticks = element_blank(),
+  axis.text = element_text(size = 21, face = "bold", color = "white"),
+  axis.title = element_text(size = 21, face = "bold", color = "white"),
+  plot.title = element_text(size = 25, face = "bold", color = "white"),
+  plot.background = element_rect(fill = "black", color = NA),
+  legend.background = element_rect(fill = "black", color = NA),
+  legend.text = element_text(size = 21, color = "white"),
+  legend.title = element_text(size = 21, face = "bold", color = "white"),
+  legend.position = "bottom"
+)
+
+theme_set(black_theme)
+
+# Set global default for geom_point shape
+update_geom_defaults("point", list(shape = 1, size = 3, alpha = 0.8, color = "white"))
+
+# silence marginaleffects warnings about glmmTMB
+options(marginaleffects_safe = FALSE)
+
+set.seed(333)
+```
+
+## Setup: a DAG-plotting helper {.smaller}
+
+```{r}
+#| code-fold: true
+# Helper to draw a DAG styled to match the black theme
+plot_dag <- function(dag, latent = character()) {
+  d <- dag |> tidy_dagitty()
+  # Shorten each edge so arrowheads land clear of the node labels
+  d$data <- d$data |>
+    dplyr::mutate(
+      # Edges fanning out from seepage start right at the node
+      start_frac = dplyr::if_else(name == "seepage", 0, 0.22),
+      x2 = x + (xend - x) * start_frac, y2 = y + (yend - y) * start_frac,
+      xend2 = xend - (xend - x) * 0.22, yend2 = yend - (yend - y) * 0.22
+    )
+  ggplot(d$data, aes(x = x, y = y)) +
+    geom_segment(
+      aes(x = x2, y = y2, xend = xend2, yend = yend2),
+      color = "white", linewidth = 2,
+      arrow = grid::arrow(length = unit(14, "pt"), type = "closed"),
+      na.rm = TRUE
+    ) +
+    geom_label(
+      aes(label = name),
+      data = \(df) dplyr::filter(df, !name %in% latent),
+      fill = "white", color = "black", fontface = "bold", size = 3.2,
+      label.size = 0, label.padding = unit(0.5, "lines"), label.r = unit(0, "lines")
+    ) +
+    geom_point(
+      aes(x = x, y = y),
+      data = \(df) dplyr::filter(df, name %in% latent),
+      shape = 21, fill = "black", color = "white", stroke = 1.5, size = 20
+    ) +
+    geom_text(
+      aes(x = x, y = y, label = name),
+      data = \(df) dplyr::filter(df, name %in% latent),
+      color = "white", fontface = "bold", size = 3.2
+    ) +
+    theme_dag() +
+    scale_x_continuous(expand = expansion(mult = 0.2)) +
+    scale_y_continuous(expand = expansion(mult = 0.3)) +
+    theme(
+      panel.background = element_rect(fill = "black", color = NA),
+      plot.background = element_rect(fill = "black", color = NA)
+    )
+}
+```
+
+`plot_dag(dag, latent = "...")` draws a `dagify()` object; latent (unmeasured) variables get a circle.
+
+## Coding style & functions used throughout {.smaller}
+
+A few conventions and workhorse functions you'll see on repeat:
+
+- **Native pipe `|>`**: `data |> mutate(...) |> ggplot(...)` reads left-to-right, "and then"
+- **`tibble()` + `rnorm()`/`rbinom()`/`rpois()`/`rgamma()`**: simulate data from a *known* data-generating process, so we can check whether a model recovers it
+- **`dagify(y ~ x + z, exposure = "x", outcome = "y")`**: write a DAG with formula syntax (each `~` lists a node's direct causes); `plot_dag()` draws it
+- **`dagitty::adjustmentSets()` / `paths()`**: ask the DAG which variables to control for, and which paths are open
+- **`glmmTMB(y ~ x + z, data = ..., family = ...)`**: our model-fitting workhorse
+- **`marginaleffects` verbs**:
+  - `predictions()` / `avg_predictions()` — model-implied values of $Y$
+  - `avg_comparisons()` — average contrast (difference or ratio) for a change in a predictor
+  - `slopes()` — model-implied *effect* (derivative) of a predictor on $Y$
+  - `datagrid()` — build a covariate grid to evaluate predictions at
+- **`set.seed()`**: called once so every number you see is reproducible
+
+# Part 1 — DAGs and the four elemental confounds
+
+## Three research objectives
+
+- **Exploration**: which variables relate to $Y$? (hypothesis generation — still needs causal thinking!)
+- **Prediction**: forecast $Y$ (e.g. species distributions) — causal thinking helps choose predictors
+- **Causal inference**: how much does $Y$ change if we *intervene* on $X$, all else being equal?
+
+The third is the hardest — and the one our discussion sections usually imply anyway.
+
+## Causal effects from observational data
+
+- In a **randomized trial**, treatment is assigned at random → no other variable can cause both treatment and outcome
+- In **observational data**, we don't control the exposure → **confounders** can create associations that aren't causal
+- Fertilizer and plant growth: if fertilized plants also sit on better soil, soil quality confounds the comparison
+
+## Vocabulary
+
+- **Exposure** (treatment): the variable whose causal effect we want
+- **Outcome**: the response
+- **Estimand**: the precise quantity we aim to estimate (e.g. *total* effect of $X$ on $Y$)
+- **Confounder**: a common cause of exposure and outcome
+- **Mediator**: a variable on the causal path between exposure and outcome
+
+## What is a DAG?
+
+A **directed acyclic graph**: boxes are variables, arrows are hypothesized causal relationships, and no path loops back on itself.
+
+- Guiding question: *would changing A be expected to alter B, all else being equal?* If yes, draw A → B
+- Built from **ecological theory, previous studies, natural history** — not from what was measured
+- Its purpose is not to *prove* causation, but to make assumptions **explicit**
+
+## A DAG preview {.fig-slide}
+
+```{r}
+#| code-fold: true
+dagify(
+  perch_abun ~ zooplankton + water_depth + seepage,
+  zooplankton ~ pondweed_density,
+  pondweed_density ~ water_depth + seepage,
+  parasite_load ~ seepage + perch_abun + pondweed_density,
+  s_index ~ seepage,
+  exposure = "pondweed_density",
+  outcome = "perch_abun",
+  coords = list(
+    x = c(pondweed_density = 1, zooplankton = 2, perch_abun = 3,
+          water_depth = 2, seepage = 2, parasite_load = 2, s_index = 2),
+    y = c(pondweed_density = 1, zooplankton = 1, perch_abun = 1,
+          water_depth = 2, seepage = -1, parasite_load = 0, s_index = -2)
+  )
+) |>
+    plot_dag(latent = "seepage")
+```
+
+Don't worry about this yet — we'll build it arrow by arrow in Part 3.
+
+## Information flows along arrows
+
+- Each node either **blocks** or **lets through** information in its **resting state** (not conditioned on)
+- **Conditioning** on a node (putting it in the model, stratifying, or *sampling* based on it) **flips** its state
+- McElreath: you only need the **four elemental confounds** to reason about any DAG
+
+## The fork: $X \leftarrow Z \rightarrow Y$
+
+**Z** is a common cause of X and Y; X has **no** effect on Y.
+
+Ecology: spring **temperature** drives both ephemeral **flowering** dates and migratory **bird arrival** dates — but the birds don't care about the flowers.
+
+## The fork: DAG {.fig-slide}
+
+```{r}
+#| code-fold: true
+dag_eco_fork <- dagify(
+  bird_arrival ~ temperature,
+  flowering ~ temperature,
+  exposure = "flowering",
+  outcome = "bird_arrival"
+)
+
+plot_dag(dag_eco_fork)
+```
+
+## The fork: simulate
+
+```{r}
+n <- 1000
+
+data_fork <- tibble(
+    temperature = rnorm(n, mean = 0, sd = 1),
+    flowering =  rnorm(n, mean = 0 + 0.5 * temperature, sd = 1),
+    bird_arrival = rnorm(n, mean = 0 + 0.5 * temperature, sd = 1)
+)
+```
+
+True effect of flowering on bird arrival: **zero**.
+
+## The fork: resting state (not controlling for temperature) {.fig-slide}
+
+```{r}
+#| code-fold: true
+mod_fork_1 <- glmmTMB(bird_arrival ~ flowering, data = data_fork, family = gaussian())
+
+predictions(mod_fork_1, variables = "flowering") |>
+  ggplot(aes(x = flowering, y = estimate, ymin = conf.low, ymax = conf.high)) +
+  geom_line(color = "white", linewidth = 2, lineend = "round") +
+  geom_ribbon(fill = "white", alpha = 0.2) +
+  labs(x = "flowering date", y = "bird arrival date")
+```
+
+A spurious association — interpreting it causally would be wrong.
+
+## The fork: activated (controlling for temperature) {.fig-slide}
+
+```{r}
+#| code-fold: true
+mod_fork_2 <- glmmTMB(bird_arrival ~ flowering + temperature, data = data_fork, family = gaussian())
+
+avg_predictions(mod_fork_2, variables = "flowering") |>
+  ggplot(aes(x = flowering, y = estimate, ymin = conf.low, ymax = conf.high)) +
+  geom_line(color = "white", linewidth = 2, lineend = "round") +
+  geom_ribbon(fill = "white", alpha = 0.2) +
+  labs(x = "flowering date", y = "bird arrival date")
+```
+
+## The fork: lesson
+
+- Resting state of a fork: **open** — information flows between X and Y through Z
+- Conditioning on Z **closes** it, revealing the true (here, absent) relationship
+- This is classic **confounding**: control for the common cause
+
+## The pipe: $X \rightarrow Z \rightarrow Y$
+
+The exposure affects the outcome **through a mediator**.
+
+Ecology: parental **feeding frequency** → **chick mass** → **fledging probability**.
+
+## The pipe: DAG {.fig-slide}
+
+```{r}
+#| code-fold: true
+dag_pipe <- dagify(
+  chick_mass ~ feed_freq,
+  fledge_prob ~ chick_mass,
+  exposure = "feed_freq",
+  outcome = "fledge_prob",
+  coords = list(
+    x = c(feed_freq = 1, chick_mass = 2, fledge_prob = 3),
+    y = c(feed_freq = 1, chick_mass = 1, fledge_prob = 1)
+  )
+)
+
+plot_dag(dag_pipe)
+```
+
+## The pipe: simulate and fit
+
+```{r}
+pipe_data <- tibble(
+  feed_freq = rpois(n, lambda = 2),
+  chick_mass = rnorm(n, mean = 0.5 * feed_freq, sd = 4),
+  fledge_prob = rbinom(n, size = 1, prob = plogis(0.5 * chick_mass))
+)
+
+mod_pipe1 <- glmmTMB(fledge_prob ~ feed_freq + chick_mass, family = binomial, data = pipe_data)
+mod_pipe2 <- glmmTMB(fledge_prob ~ feed_freq, family = binomial, data = pipe_data)
+```
+
+## The pipe: controlling vs. not controlling for the mediator {.fig-slide}
+
+```{r}
+#| code-fold: true
+avg_predictions(mod_pipe1, variables = "feed_freq") |>
+  ggplot(aes(feed_freq, estimate)) +
+  geom_ribbon(aes(ymin = conf.low, ymax = conf.high), fill = "white", alpha = 0.3) +
+  geom_line(color = "white", linewidth = 2, lineend = "round") +
+  labs(y = "Fledgeling probability", title = "Controlling for chick mass") +
+  theme(plot.title = element_text(size = 12)) +
+avg_predictions(mod_pipe2, variables = "feed_freq") |>
+  ggplot(aes(feed_freq, estimate)) +
+  geom_ribbon(aes(ymin = conf.low, ymax = conf.high), fill = "white", alpha = 0.3) +
+  geom_line(color = "white", linewidth = 2, lineend = "round") +
+  labs(y = "Fledgeling probability", title = "Not controlling for chick mass") +
+  theme(plot.title = element_text(size = 12)) +
+  plot_annotation(
+    title = "Predicted effect of feed frequency\non fledgeling probability",
+    theme = theme(plot.title = element_text(size = 14, face = "bold", color = "white"),
+                  plot.background = element_rect(fill = "black", color = NA))
+  )
+```
+
+## The pipe: lesson
+
+- Resting state of a pipe: **open** — it carries the *real* causal effect
+- Conditioning on the mediator **closes** it → near-zero effect of feeding frequency
+- "Controlling for everything" can erase exactly the effect you care about
+
+## Exercise 1
+
+Using `pipe_data`, `mod_pipe1` and `mod_pipe2`:
+
+1.  Use `avg_comparisons()` to estimate the average change in fledging probability for a one-unit increase in `feed_freq`, from **both** models.
+2.  Which model estimates the **total** effect of feeding frequency? Which one estimates the **direct** effect?
+3.  Use `dagitty::adjustmentSets(dag_pipe)` to confirm what the DAG says you should control for.
+
+*(\~10 minutes — discuss with a neighbor)*
+
+## Exercise 1: answer {.table-slide}
+
+```{r}
+#| code-fold: true
+bind_rows(
+  avg_comparisons(mod_pipe1, variables = "feed_freq") |> mutate(model = "mod_pipe1 (direct)"),
+  avg_comparisons(mod_pipe2, variables = "feed_freq") |> mutate(model = "mod_pipe2 (total)")
+) |>
+  select(model, term, estimate, conf.low, conf.high, p.value)
+
+adjustmentSets(dag_pipe)
+```
+
+The empty set `{}` means: control for nothing — `mod_pipe2` is the total effect. All of the effect flows through chick mass, so the direct effect is ≈ 0.
+
+## The collider: $X \rightarrow Z \leftarrow Y$
+
+Ecology: do deeper flower **corollas** harbor more bee **gut parasites**?
+
+- Deeper corollas hold more nectar → more **flower visitation**
+- Infected bees are sluggish → less **flower visitation**
+- Corolla depth has **no** effect on infection
+
+Visitation is a common *effect* — a **collider**.
+
+## The collider: DAG {.fig-slide}
+
+```{r}
+#| code-fold: true
+dag_collider <- dagify(
+  flower_visitation ~ corolla_depth,
+  flower_visitation ~ gut_parasite,
+  exposure = "corolla_depth",
+  outcome = "gut_parasite",
+  coords = list(
+    x = c(gut_parasite = 1, corolla_depth = 3, flower_visitation = 2),
+    y = c(gut_parasite = 2, corolla_depth = 2, flower_visitation = 1)
+  )
+)
+
+plot_dag(dag_collider)
+```
+
+## The collider: simulate and fit
+
+```{r}
+n_col <- 1000
+
+collider_data <- tibble(
+  corolla_depth = rnorm(n_col, mean = 50, sd = 20),
+  gut_parasite = rbinom(n_col, size = 1, prob = 0.5),
+  flower_visitation = rpois(n_col, lambda = exp(-1 + 0.03 * corolla_depth - 0.6 * gut_parasite))
+)
+
+mod_collider1 <- glmmTMB(gut_parasite ~ corolla_depth + flower_visitation, family = binomial, data = collider_data)
+mod_collider2 <- glmmTMB(gut_parasite ~ corolla_depth, family = binomial, data = collider_data)
+```
+
+## The collider: controlling vs. not controlling {.fig-slide}
+
+```{r}
+#| code-fold: true
+avg_predictions(mod_collider1, variables = "corolla_depth") |>
+  ggplot(aes(corolla_depth, estimate)) +
+  geom_ribbon(aes(ymin = conf.low, ymax = conf.high), fill = "white", alpha = 0.3) +
+  geom_line(color = "white", linewidth = 2, lineend = "round") +
+  labs(y = "Gut parasite presence", title = "Controlling for flower visitation") +
+  theme(plot.title = element_text(size = 12)) +
+avg_predictions(mod_collider2, variables = "corolla_depth") |>
+  ggplot(aes(corolla_depth, estimate)) +
+  geom_ribbon(aes(ymin = conf.low, ymax = conf.high), fill = "white", alpha = 0.3) +
+  geom_line(color = "white", linewidth = 2, lineend = "round") +
+  labs(y = "Gut parasite presence", title = "Not controlling for flower visitation") +
+  theme(plot.title = element_text(size = 12)) +
+  plot_annotation(
+    title = "Predicted effect of corolla depth\non gut parasite presence",
+    theme = theme(plot.title = element_text(size = 14, face = "bold", color = "white"),
+                  plot.background = element_rect(fill = "black", color = NA))
+  )
+```
+
+Controlling for the collider **creates** a strong positive relationship out of nothing.
+
+## Collider bias from sampling
+
+Catching bees mid-air is hard → we net bees on **heavily visited flowers**.
+
+Among busy flowers, an infected (sluggish) bee is most likely found on a very deep, nectar-rich flower → "deep flowers are disease hotspots!"
+
+**Sampling on a collider = conditioning on it**, even if it never appears in the model.
+
+## Collider bias from sampling {.fig-slide}
+
+```{r}
+#| code-fold: true
+collider_data |>
+  filter(flower_visitation > 4) -> collided_data
+
+mod_collided <- glmmTMB(gut_parasite ~ corolla_depth, family = binomial, data = collided_data)
+
+avg_predictions(mod_collided, variables = "corolla_depth") |>
+  ggplot(aes(corolla_depth, estimate)) +
+  geom_ribbon(aes(ymin = conf.low, ymax = conf.high), fill = "white", alpha = 0.3) +
+  geom_line(color = "white", linewidth = 2, lineend = "round") +
+  labs(y = "Gut parasite presence", title = "Sampling only highly-visited flowers")
+```
+
+## The descendant
+
+A **descendant** is caused by another variable (its **ancestor**).
+
+- Resting state: inherits its ancestor's state
+- Conditioning on it **partially** flips its ancestor's state
+- Think: a string tied to a valve — pulling it opens/closes the valve, but not entirely
+
+Ecology: **seed set** is caused by flower visitation (the collider).
+
+## The descendant: DAG {.fig-slide}
+
+```{r}
+#| code-fold: true
+dag_descendent_collider <- dagify(
+  flower_visitation ~ corolla_depth,
+  flower_visitation ~ gut_parasite,
+  seed_set ~ flower_visitation,
+  exposure = "corolla_depth",
+  outcome = "gut_parasite",
+  coords = list(
+    x = c(gut_parasite = 1, corolla_depth = 3, flower_visitation = 2, seed_set = 2),
+    y = c(gut_parasite = 2, corolla_depth = 2, flower_visitation = 1, seed_set = 0)
+  )
+)
+
+plot_dag(dag_descendent_collider)
+```
+
+## The descendant: simulate and fit
+
+```{r}
+descendent_data <- collider_data |>
+  mutate(seed_set = rpois(n_col, lambda = exp(0.5 + 0.4 * flower_visitation)))
+
+mod_descendent1 <- glmmTMB(gut_parasite ~ corolla_depth + seed_set, family = binomial, data = descendent_data)
+```
+
+## The descendant: collider vs. descendant vs. nothing {.fig-slide}
+
+```{r}
+#| code-fold: true
+bind_rows(
+  avg_predictions(mod_collider1, variables = "corolla_depth") |>
+    mutate(model = "Controlling for collider\n(flower visitation)"),
+  avg_predictions(mod_descendent1, variables = "corolla_depth") |>
+    mutate(model = "Controlling for descendant\n(seed set)"),
+  avg_predictions(mod_collider2, variables = "corolla_depth") |>
+    mutate(model = "Not controlling")
+) |>
+  ggplot(aes(corolla_depth, estimate, color = model, fill = model)) +
+  geom_ribbon(aes(ymin = conf.low, ymax = conf.high), color = NA, alpha = 0.15) +
+  geom_line(linewidth = 2, lineend = "round") +
+  labs(y = "Gut parasite presence", color = "Model", fill = "Model",
+       title = "Predicted effect of corolla depth\non gut parasite presence") +
+  black_theme
+```
+
+Same spurious direction as the collider, but weaker: seed set is only a noisy proxy.
+
+## Exercise 2
+
+Using `dag_descendent_collider`:
+
+1.  Use `dagitty::paths(dag_descendent_collider)` to list every path between `corolla_depth` and `gut_parasite`. Is it open or closed?
+2.  Now ask again with `paths(..., Z = "seed_set")`. What changed, and why?
+3.  Think of a variable in your own study system that you might be tempted to "control for" that is actually a collider (or a descendant of one). Could your **sampling design** condition on it?
+
+*(\~10 minutes — discuss with a neighbor)*
+
+## Exercise 2: answer
+
+```{r}
+#| code-fold: true
+paths(dag_descendent_collider)
+paths(dag_descendent_collider, Z = "seed_set")
+```
+
+The only path runs through the collider `flower_visitation`: **closed** at rest. Conditioning on its descendant `seed_set` **opens** it.
+
+## Recap: the four elemental confounds {.table-slide .smaller}
+
+| Confound | Structure | Resting state | Activated (conditioned on) |
+|---|---|---|---|
+| Fork | $X \leftarrow Z \rightarrow Y$ | Open: spurious association | Closed: spurious path blocked |
+| Pipe | $X \rightarrow Z \rightarrow Y$ | Open: carries the real effect | Closed: indirect effect removed |
+| Collider | $X \rightarrow Z \leftarrow Y$ | Closed: no association | Open: spurious association |
+| Descendant | $Z \rightarrow D$ | Inherits Z's state | Partially flips Z's state |
+
+## Part 1 takeaways
+
+1.  A DAG makes causal assumptions **explicit**; arrows come from biology, not from the data
+2.  **Conditioning** (in a model, by stratifying, *or by sampling*) flips a node's state
+3.  **Forks**: control for the common cause; **pipes**: controlling removes the indirect effect
+4.  **Colliders** are closed at rest — conditioning on them (or their **descendants**) manufactures associations
+5.  The same action — adding a variable — can rescue or sabotage an analysis, depending on its position in the DAG
+
+# Part 2 — Direct, indirect and total effects
+
+## More than one path
+
+When X truly causes Y, the effect can travel along several paths at once:
+
+- **Direct effect**: the part not passing through any measured mediator
+- **Indirect effect**: the part transmitted through mediator(s)
+- **Total effect**: everything combined
+
+Which one you estimate depends on **which variables you condition on**.
+
+## Case study: birds in a fragmented landscape
+
+- **Fragmentation** → **bird presence** directly (edge habitat offers nesting sites for a generalist)
+- Fragmentation → **insect abundance** (food) → bird presence
+- **Elevation** → fragmentation and insect abundance, but not directly → birds
+
+## Mediation DAG {.fig-slide}
+
+```{r}
+#| code-fold: true
+dag_mediation <- dagify(
+  insect_abundance ~ fragmentation + elevation,
+  bird_presence ~ fragmentation + insect_abundance,
+  fragmentation ~ elevation,
+  exposure = "fragmentation",
+  outcome = "bird_presence",
+  coords = list(
+    x = c(elevation = 1, fragmentation = 1, insect_abundance = 2, bird_presence = 2),
+    y = c(elevation = 2, fragmentation = 1, insect_abundance = 2, bird_presence = 1)
+  )
+)
+
+plot_dag(dag_mediation)
+```
+
+## Simulate
+
+```{r}
+n_med <- 3000
+
+elevation <- rnorm(n_med, 0, 1)
+fragmentation <- rnorm(n_med, 0 - 0.1 * elevation, 1)
+insect_abundance <- rpois(n_med, exp(4 + 0.1 * fragmentation - 0.01 * elevation))
+bird_presence <- rbinom(n_med, size = 1, prob = plogis(-3 + 0.1 * fragmentation + 0.05 * insect_abundance))
+
+mediation_data <- tibble(
+  elevation = elevation,
+  fragmentation = fragmentation,
+  insect_abundance = insect_abundance,
+  bird_presence = bird_presence
+)
+```
+
+## Two models, one per arrow-bundle
+
+```{r}
+mod_mediator <- glmmTMB(insect_abundance ~ fragmentation + elevation, family = poisson, data = mediation_data)
+mod_outcome <- glmmTMB(bird_presence ~ fragmentation + insect_abundance, family = binomial, data = mediation_data)
+```
+
+- `mod_mediator`: fragmentation → insects (elevation closes the backdoor)
+- `mod_outcome`: direct effects of fragmentation **and** insects on birds
+
+## Fragmentation → insects {.fig-slide}
+
+```{r}
+#| code-fold: true
+pred_insect_fragmentation <- predictions(mod_mediator, vcov = TRUE,
+                                          newdata = datagrid(fragmentation = seq(from = min(mediation_data$fragmentation), to = max(mediation_data$fragmentation), length.out = 3000)))
+
+p_insect_fragmentation <- ggplot(data = pred_insect_fragmentation) +
+  geom_line(aes(y = estimate, x = fragmentation), color = "white", linewidth = 2, lineend = "round") +
+  geom_ribbon(aes(ymin = conf.low, ymax = conf.high, x = fragmentation), fill = "white", alpha = 0.2) +
+  labs(y = "Insect abundance", x = "Fragmentation")
+p_insect_fragmentation
+```
+
+## Direct effect: fragmentation → birds {.fig-slide}
+
+```{r}
+#| code-fold: true
+pred_bird_fragmentation <- predictions(mod_outcome, vcov = TRUE,
+                                        newdata = datagrid(fragmentation = seq(from = min(mediation_data$fragmentation), to = max(mediation_data$fragmentation), length.out = 30)))
+
+p_bird_fragmentation <- ggplot(data = pred_bird_fragmentation) +
+  geom_line(aes(y = estimate, x = fragmentation), color = "white", linewidth = 2, lineend = "round") +
+  geom_ribbon(aes(ymin = conf.low, ymax = conf.high, x = fragmentation), fill = "white", alpha = 0.2) +
+  labs(y = "Bird presence", x = "Fragmentation")
+p_bird_fragmentation
+```
+
+Holding insect abundance fixed (at its mean).
+
+## Direct effect: insects → birds {.fig-slide}
+
+```{r}
+#| code-fold: true
+pred_bird_insect <- predictions(mod_outcome, vcov = TRUE,
+                                 newdata = datagrid(insect_abundance = seq(from = min(mediation_data$insect_abundance), to = max(mediation_data$insect_abundance), length.out = 30)))
+
+p_bird_insect <- ggplot(data = pred_bird_insect) +
+  geom_line(aes(y = estimate, x = insect_abundance), color = "white", linewidth = 2, lineend = "round") +
+  geom_ribbon(aes(ymin = conf.low, ymax = conf.high, x = insect_abundance), fill = "white", alpha = 0.05) +
+  labs(y = "Bird presence", x = "Insect abundance")
+p_bird_insect
+```
+
+## Chaining the models: the indirect effect
+
+Feed the **predicted** insect abundances (from the fragmentation grid) into the outcome model:
+
+```{r}
+pred_bird_mediated <- predictions(mod_outcome, vcov = TRUE, newdata = datagrid(insect_abundance = pred_insect_fragmentation$estimate))
+
+pred_bird_mediated <- pred_bird_mediated |>
+  select(-fragmentation) |>
+  mutate(fragmentation = pred_insect_fragmentation$fragmentation)
+```
+
+## The indirect effect {.fig-slide}
+
+```{r}
+#| code-fold: true
+p_bird_insect +
+  geom_line(data = pred_bird_mediated, aes(x = insect_abundance, y = estimate, color = fragmentation, linewidth = fragmentation), lineend = "round") +
+  geom_segment(x = min(pred_bird_mediated$insect_abundance), y = 0, yend = min(pred_bird_mediated$estimate), linetype = "dashed") +
+  geom_segment(x = max(pred_bird_mediated$insect_abundance), y = 0, yend = max(pred_bird_mediated$estimate), linetype = "dashed") +
+  scale_color_gradientn(colours = alpha(colorRampPalette(c("seashell", "tomato3"))(30), 0.8), name = "Fragmentation") +
+  guides(linewidth = "none") +
+  theme(legend.position = "bottom", legend.direction = "horizontal")
+```
+
+The colored segment: the slice of the insect → bird curve that fragmentation actually moves us along.
+
+## The total effect
+
+Remove the mediator → the pipe through insects stays **open**:
+
+```{r}
+mod_total <- glmmTMB(bird_presence ~ fragmentation, family = binomial, data = mediation_data)
+
+pred_bird_total <- predictions(mod_total, vcov = TRUE,
+                                newdata = datagrid(fragmentation = seq(from = min(mediation_data$fragmentation), to = max(mediation_data$fragmentation), length.out = 30)))
+
+p_bird_total <- ggplot(data = pred_bird_total) +
+  geom_line(aes(y = estimate, x = fragmentation), color = "white", linewidth = 2, lineend = "round") +
+  geom_ribbon(aes(ymin = conf.low, ymax = conf.high, x = fragmentation), fill = "white", alpha = 0.2) +
+  labs(y = "Bird presence", x = "Fragmentation")
+```
+
+## Direct, indirect, total {.fig-slide}
+
+```{r}
+#| code-fold: true
+#| fig-width: 12
+#| out-width: "80%"
+y_lims <- range(c(pred_bird_fragmentation$conf.low, pred_bird_fragmentation$conf.high,
+                   pred_bird_insect$conf.low, pred_bird_insect$conf.high, pred_bird_mediated$conf.low, pred_bird_mediated$conf.high,
+                   pred_bird_total$conf.low, pred_bird_total$conf.high))
+
+p_indirect <- p_bird_insect +
+  geom_line(data = pred_bird_mediated, aes(x = insect_abundance, y = estimate, color = fragmentation, linewidth = fragmentation), lineend = "round") +
+  geom_segment(x = min(pred_bird_mediated$insect_abundance), y = 0, yend = min(pred_bird_mediated$estimate), linetype = "dashed") +
+  geom_segment(x = max(pred_bird_mediated$insect_abundance), y = 0, yend = max(pred_bird_mediated$estimate), linetype = "dashed") +
+  scale_color_gradientn(colours = alpha(colorRampPalette(c("seashell", "tomato3"))(30), 0.8), name = "Fragmentation") +
+  guides(linewidth = "none") +
+  theme(legend.position = "bottom", legend.direction = "horizontal") +
+  labs(title = "Indirect effect")
+
+(p_bird_fragmentation + labs(title = "Direct effect") + coord_cartesian(ylim = y_lims)) +
+  (p_indirect + labs(y = NULL) + coord_cartesian(ylim = y_lims)) +
+  (p_bird_total + labs(title = "Total effect", y = NULL) + coord_cartesian(ylim = y_lims)) +
+  plot_layout(axis_titles = "collect")
+```
+
+## Reading the comparison
+
+- The **total** effect rises more steeply than the **direct** effect: it folds in the boost via insects
+- Controlling for the mediator isolates the direct effect (mechanism)
+- Omitting it recovers the total effect (what a manager changing fragmentation would see)
+
+## Exercise 3
+
+Using `dag_mediation` and `mediation_data`:
+
+1.  Run `adjustmentSets(dag_mediation, effect = "total")` and `adjustmentSets(dag_mediation, effect = "direct")`. What does the DAG say you need for each estimand?
+2.  Does `mod_total` match the total-effect adjustment set? If not, refit it (call it `mod_total_elev`).
+3.  Compare `avg_comparisons(..., variables = "fragmentation")` from `mod_total`, `mod_total_elev` and `mod_outcome`. Which estimand does each correspond to?
+
+*(\~15 minutes)*
+
+## Exercise 3: answer {.table-slide}
+
+```{r}
+#| code-fold: true
+adjustmentSets(dag_mediation, effect = "total")
+adjustmentSets(dag_mediation, effect = "direct")
+
+mod_total_elev <- glmmTMB(bird_presence ~ fragmentation + elevation, family = binomial, data = mediation_data)
+
+bind_rows(
+  avg_comparisons(mod_total, variables = "fragmentation") |> mutate(model = "mod_total (no elevation)"),
+  avg_comparisons(mod_total_elev, variables = "fragmentation") |> mutate(model = "mod_total_elev (total)"),
+  avg_comparisons(mod_outcome, variables = "fragmentation") |> mutate(model = "mod_outcome (direct)")
+) |>
+  select(model, estimate, conf.low, conf.high)
+```
+
+Elevation opens a backdoor (fragmentation ← elevation → insects → birds): the DAG asks for it in the total-effect model. Here its effect on insects is tiny (−0.01), so the bias is small — but it's the DAG, not the size of the bias, that decides.
+
+## Part 2 takeaways
+
+1.  A causal effect can split into **direct** and **indirect** paths; their combination is the **total** effect
+2.  The estimand determines the model: condition on the mediator for the **direct** effect, leave it out for the **total**
+3.  Indirect effects can be visualized by **chaining** predictions: exposure → mediator model → outcome model
+4.  Backdoor paths still have to be closed for every estimand — let `adjustmentSets()` check your reasoning
+
+# Part 3 — Case study: flowing through an ecosystem
+
+## The question
+
+Does submerged **pondweed density** increase juvenile yellow **perch abundance**?
+
+Mechanism: dense macrophyte beds → more crustacean **zooplankton** → faster growth of age-0 perch past predation thresholds → higher survival.
+
+## The (true) data-generating process
+
+```{r}
+set.seed(333)
+n <- 600
+tibble(
+    weed_harvest = rbinom(n, size = 1, prob = 0.2),
+    water_depth = rgamma(n, shape = 3, rate = 1),
+    seepage = rnorm(n, mean = 0, sd = 1),
+    pondweed_density = rgamma(n, shape = exp(2.3 - 0.9 * weed_harvest - 0.1 * water_depth + 0.5 * seepage), rate = 2),
+    zooplankton = rpois(n, lambda = exp(-1 + 0.15 * pondweed_density)),
+    perch_abun = rpois(n, lambda = exp(0.9 - 0.1 * water_depth + 0.12 * zooplankton + 0.3 * seepage)),
+    parasite_load = rpois(n, lambda = exp(0.01 + 0.2 * perch_abun + 0.3 * pondweed_density)),
+    s_index = rnorm(n, mean = 140 + 25 * seepage, sd = 5)
+) -> exercise_data
+```
+
+We get to peek at the truth — let's build the DAG as if we didn't.
+
+## Step 1: the mechanism {.fig-slide}
+
+```{r}
+#| code-fold: true
+dagify(
+  perch_abun ~ zooplankton,
+  zooplankton ~ pondweed_density,
+  exposure = "pondweed_density",
+  outcome = "perch_abun",
+  coords = list(
+    x = c(pondweed_density = 1, zooplankton = 2, perch_abun = 3),
+    y = c(pondweed_density = 1, zooplankton = 1, perch_abun = 1)
+  )
+) |>
+    plot_dag()
+```
+
+**Total** effect: `perch_abun ~ pondweed_density`. **Indirect**: `zooplankton ~ pondweed_density` and `perch_abun ~ zooplankton`.
+
+## Step 2: water depth {.fig-slide}
+
+```{r}
+#| code-fold: true
+dagify(
+  perch_abun ~ zooplankton + water_depth,
+  zooplankton ~ pondweed_density,
+  pondweed_density ~ water_depth,
+  exposure = "pondweed_density",
+  outcome = "perch_abun",
+  coords = list(
+    x = c(pondweed_density = 1, zooplankton = 2, perch_abun = 3, water_depth = 2),
+    y = c(pondweed_density = 1, zooplankton = 1, perch_abun = 1, water_depth = 2)
+  )
+) |>
+    plot_dag()
+```
+
+Light limits pondweed to shallow benches; shallows also exclude large piscivores → a **fork**. Control for depth.
+
+## Step 3: groundwater seepage {.fig-slide}
+
+```{r}
+#| code-fold: true
+dagify(
+  perch_abun ~ zooplankton + water_depth + seepage,
+  zooplankton ~ pondweed_density,
+  pondweed_density ~ water_depth + seepage,
+  exposure = "pondweed_density",
+  outcome = "perch_abun",
+  coords = list(
+    x = c(pondweed_density = 1, zooplankton = 2, perch_abun = 3, water_depth = 2, seepage = 2),
+    y = c(pondweed_density = 1, zooplankton = 1, perch_abun = 1, water_depth = 2, seepage = -1)
+  )
+) |>
+    plot_dag()
+```
+
+Nutrient-rich seepage fuels pondweed; cold upwelling creates thermal refugia for perch → another **fork**. But seepage is hard to measure: a **latent** variable.
+
+## Step 4: a proxy for seepage {.fig-slide}
+
+```{r}
+#| code-fold: true
+dagify(
+  perch_abun ~ zooplankton + water_depth + seepage,
+  zooplankton ~ pondweed_density,
+  pondweed_density ~ water_depth + seepage,
+  parasite_load ~ seepage,
+  exposure = "pondweed_density",
+  outcome = "perch_abun",
+  coords = list(
+    x = c(pondweed_density = 1, zooplankton = 2, perch_abun = 3,
+          water_depth = 2, seepage = 2, parasite_load = 2),
+    y = c(pondweed_density = 1, zooplankton = 1, perch_abun = 1,
+          water_depth = 2, seepage = -1, parasite_load = 0)
+  )
+) |>
+    plot_dag(latent = "seepage")
+```
+
+Black-spot trematode load on perch: snail hosts shed cercariae at a rate governed by temperature → a **descendant** of seepage that should (partially) close the backdoor.
+
+## Controlling for the parasite proxy {.fig-slide}
+
+```{r}
+#| code-fold: true
+mod_perch_parasite <- glmmTMB(perch_abun ~ water_depth + pondweed_density + scale(parasite_load), family = poisson(link = "log"), data = exercise_data)
+# Note: parasite_load is heavy-tailed, so scale() it rather than using the raw variable
+
+avg_predictions(mod_perch_parasite, variables = "pondweed_density") |>
+    ggplot(aes(x = pondweed_density, y = estimate)) +
+    geom_line(color = "slategray1", linewidth = 2, lineend = "round") +
+    geom_ribbon(aes(ymin = conf.low, ymax = conf.high), fill = "slategray1", alpha = 0.2) +
+    labs(y = "Predicted perch abundance", x = "Pondweed density")
+```
+
+Positive effect, DAG justifies the adjustment set, paper accepted. 🎉
+
+## An email from a colleague {.fig-slide}
+
+```{r}
+#| code-fold: true
+dagify(
+  perch_abun ~ zooplankton + water_depth + seepage,
+  zooplankton ~ pondweed_density,
+  pondweed_density ~ water_depth + seepage,
+  parasite_load ~ seepage + perch_abun + pondweed_density,
+  exposure = "pondweed_density",
+  outcome = "perch_abun",
+  coords = list(
+    x = c(pondweed_density = 1, zooplankton = 2, perch_abun = 3,
+          water_depth = 2, seepage = 2, parasite_load = 2),
+    y = c(pondweed_density = 1, zooplankton = 1, perch_abun = 1,
+          water_depth = 2, seepage = -1, parasite_load = 0)
+  )
+) |>
+    plot_dag(latent = "seepage")
+```
+
+Pondweed harbors the snails; dense perch schools raise encounter rates → parasite load is also a **collider** between pondweed and perch.
+
+## A proxy that is also a collider
+
+- Closing the backdoor `pondweed ← seepage → perch` with the proxy...
+- ...**opens** a new biasing path through `pondweed → parasite_load ← perch`
+- A proxy must be a descendant of the latent variable **and nothing else** on the exposure–outcome paths
+
+## Exercise 4
+
+Build the colleague's DAG as `dag_ecosystem` with `dagify(..., latent = "seepage")` (copy the code from the previous slide and add the `latent` argument).
+
+1.  Use `paths(dag_ecosystem)` to list all paths from `pondweed_density` to `perch_abun`. Which are open at rest?
+2.  Use `adjustmentSets(dag_ecosystem)`. Is there a valid adjustment set that uses only measured variables?
+3.  Use `paths(dag_ecosystem, Z = c("water_depth", "parasite_load"))`. Which biasing path did our published model open?
+
+*(\~15 minutes — discuss with a neighbor)*
+
+## Exercise 4: answer
+
+```{r}
+#| code-fold: true
+dag_ecosystem <- dagify(
+  perch_abun ~ zooplankton + water_depth + seepage,
+  zooplankton ~ pondweed_density,
+  pondweed_density ~ water_depth + seepage,
+  parasite_load ~ seepage + perch_abun + pondweed_density,
+  exposure = "pondweed_density",
+  outcome = "perch_abun",
+  latent = "seepage"
+)
+
+paths(dag_ecosystem)
+adjustmentSets(dag_ecosystem)
+paths(dag_ecosystem, Z = c("water_depth", "parasite_load"))
+```
+
+No backdoor adjustment set exists with measured variables only — seepage stays open, and conditioning on `parasite_load` opens the collider path.
+
+## Back to the design stage: the S-index {.fig-slide}
+
+```{r}
+#| code-fold: true
+dagify(
+  perch_abun ~ zooplankton + water_depth + seepage,
+  zooplankton ~ pondweed_density,
+  pondweed_density ~ water_depth + seepage,
+  parasite_load ~ seepage + perch_abun + pondweed_density,
+  s_index ~ seepage,
+  exposure = "pondweed_density",
+  outcome = "perch_abun",
+  coords = list(
+    x = c(pondweed_density = 1, zooplankton = 2, perch_abun = 3,
+          water_depth = 2, seepage = 2, parasite_load = 2, s_index = 2),
+    y = c(pondweed_density = 1, zooplankton = 1, perch_abun = 1,
+          water_depth = 2, seepage = -1, parasite_load = 0, s_index = -2)
+  )
+) |>
+    plot_dag(latent = "seepage")
+```
+
+A sonde-based **Lakebed Seepage Index** (conductance + sediment–water temperature differential): a clean descendant of seepage.
+
+## Controlling for the S-index
+
+```{r}
+mod_perch_index <- glmmTMB(perch_abun ~ water_depth + pondweed_density + scale(s_index), family = poisson(link = "log"), data = exercise_data)
+
+# With "access to god", we can also adjust for the true confounder
+mod_perch_seepage <- glmmTMB(perch_abun ~ water_depth + pondweed_density + seepage, family = poisson(link = "log"), data = exercise_data)
+```
+
+## Bad proxy vs. good proxy vs. truth {.fig-slide}
+
+```{r}
+#| code-fold: true
+bind_rows(
+  avg_predictions(mod_perch_parasite, variables = "pondweed_density") |> mutate(model = "parasite"),
+  avg_predictions(mod_perch_index, variables = "pondweed_density") |> mutate(model = "S index"),
+  avg_predictions(mod_perch_seepage, variables = "pondweed_density") |> mutate(model = "seepage")
+) |>
+    ggplot(aes(x = pondweed_density, y = estimate)) +
+    geom_line(aes(color = model), linewidth = 2, lineend = "round") +
+    geom_ribbon(aes(ymin = conf.low, ymax = conf.high, fill = model), alpha = 0.2) +
+    scale_fill_manual(values = c("parasite" = "slategray1", "S index" = "goldenrod1", "seepage" = "mediumpurple3")) +
+    scale_color_manual(values = c("parasite" = "slategray1", "S index" = "goldenrod1", "seepage" = "mediumpurple3"))
+```
+
+The S-index recovers the seepage-adjusted curve; the parasite proxy overstates the effect.
+
+## Proxies, in general
+
+- A proxy works only as well as it **correlates** with the latent variable
+- Multiple indicators can be combined → latent variables / **structural equation modeling**
+- Choosing proxies is a **design** decision: think about the DAG *before* fieldwork
+
+## What if we can't go back? The frontdoor criterion
+
+Assume the colleague's DAG is true, **and** that depth and seepage don't affect zooplankton directly.
+
+- pondweed → zooplankton: **no open backdoor**
+- zooplankton → perch: its only backdoor runs back through pondweed (`zooplankton ← pondweed ← seepage → perch`); formally closed by also conditioning on pondweed density — here we keep the simpler model from the blog post
+- Estimate each leg, then **chain** them
+
+## Frontdoor: the two legs
+
+```{r}
+mod_zooplankton <- glmmTMB(zooplankton ~ pondweed_density, family = poisson(link = "log"), data = exercise_data)
+mod_perch <-  glmmTMB(perch_abun ~ zooplankton, family = poisson(link = "log"), data = exercise_data)
+
+b_zoo <- fixef(mod_zooplankton)$cond["pondweed_density"]
+b_perch <- fixef(mod_perch)$cond["zooplankton"]
+frontdoor_coef <- b_zoo * b_perch
+frontdoor_coef
+```
+
+Both legs are log-rate-ratios → their **product** is the total effect on the log scale.
+
+## Frontdoor: bootstrap CI
+
+```{r}
+set.seed(2671)
+n_boot <- 2000
+boot_product <- map_dbl(1:n_boot, function(i) {
+  boot_data <- slice_sample(exercise_data, n = nrow(exercise_data), replace = TRUE)
+  mz <- glmmTMB(zooplankton ~ pondweed_density, family = poisson(link = "log"), data = boot_data)
+  mp <- glmmTMB(perch_abun ~ zooplankton, family = poisson(link = "log"), data = boot_data)
+  fixef(mz)$cond["pondweed_density"] * fixef(mp)$cond["zooplankton"]
+})
+
+frontdoor_ci <- quantile(boot_product, c(0.025, 0.975))
+frontdoor_ci
+```
+
+## Frontdoor vs. backdoor {.fig-slide}
+
+```{r}
+#| code-fold: true
+seepage_coef <- fixef(mod_perch_seepage)$cond["pondweed_density"]
+seepage_ci <- confint(mod_perch_seepage)["pondweed_density", c("2.5 %", "97.5 %")]
+
+tibble(
+  method = c("frontdoor", "backdoor"),
+  estimate = c(frontdoor_coef, seepage_coef),
+  conf.low = c(frontdoor_ci[1], seepage_ci[1]),
+  conf.high = c(frontdoor_ci[2], seepage_ci[2])
+) |>
+    ggplot(aes(y = method, x = estimate, xmin = conf.low, xmax = conf.high)) +
+    geom_pointrange(color = "white", linewidth = 2, lineend = "round", size = 2, pch = 21, stroke = 3) +
+    labs(y = NULL, x = "Estimate (log scale)")
+```
+
+Same answer, narrower interval: the frontdoor never puts correlated `pondweed_density` and `seepage` in the same model.
+
+## A new estimand: weed harvesting {.fig-slide}
+
+```{r}
+#| code-fold: true
+dagify(
+  perch_abun ~ zooplankton + water_depth + seepage,
+  zooplankton ~ pondweed_density,
+  pondweed_density ~ water_depth + seepage + weed_harvest,
+  parasite_load ~ seepage + perch_abun + pondweed_density,
+  s_index ~ seepage,
+  exposure = "pondweed_density",
+  outcome = "perch_abun",
+  coords = list(
+    x = c(pondweed_density = 1, zooplankton = 2, perch_abun = 3,
+          water_depth = 2, seepage = 2, parasite_load = 2, s_index = 2, weed_harvest = 1),
+    y = c(pondweed_density = 1, zooplankton = 1, perch_abun = 1,
+          water_depth = 2, seepage = -1, parasite_load = 0, s_index = -2, weed_harvest = 2)
+  )
+) |>
+    plot_dag(latent = "seepage")
+```
+
+Lake associations mechanically harvest shoreline weeds. Estimand: difference in juvenile perch abundance, harvested vs. not.
+
+## Exercise 5
+
+1.  From the DAG: which variables must you control for to estimate the **total** effect of `weed_harvest` on `perch_abun`? (Hint: does anything point *into* `weed_harvest`?)
+2.  Fit the appropriate model and use `avg_comparisons()` to report the effect as a **difference** and as a **ratio** of mean perch abundance.
+3.  Is the effect meaningful? Propose a mechanistic explanation using the DAG.
+
+*(\~15 minutes)*
+
+## Exercise 5: answer {.fig-slide}
+
+```{r}
+#| code-fold: true
+mod_perch_harvest <- glmmTMB(perch_abun ~ as.factor(weed_harvest), family = poisson(link = "log"), data = exercise_data)
+
+avg_comparisons(mod_perch_harvest, variables = "weed_harvest", type = "response", comparison = "difference") |>
+  ggplot(aes(x = estimate, xmax = conf.high, xmin = conf.low, y = NA)) +
+  geom_pointrange(color = "white", linewidth = 2, lineend = "round", size = 2, pch = 21, stroke = 3) +
+    labs(y = NULL, x = "Average difference in mean perch abundance") +
+    theme(axis.text.y = element_blank(),
+          axis.line.y = element_blank()) +
+
+avg_comparisons(mod_perch_harvest, variables = "weed_harvest", type = "response", comparison = "ratio") |>
+  ggplot(aes(x = estimate, xmax = conf.high, xmin = conf.low, y = NA)) +
+  geom_pointrange(color = "white", linewidth = 2, lineend = "round", size = 2, pch = 21, stroke = 3) +
+    labs(y = NULL, x = "Average multiplicative difference in mean perch abundance") +
+    theme(axis.text.y = element_blank(),
+          axis.line.y = element_blank())
+```
+
+`weed_harvest` is **exogenous** with no backdoor paths → minimal adjustment set is empty. The effect is ≈ 0.
+
+## Why no effect? Harvest → pondweed {.fig-slide}
+
+```{r}
+#| code-fold: true
+mod_density_harvest <- glmmTMB(pondweed_density ~ as.factor(weed_harvest), family = Gamma(link = "log"), data = exercise_data)
+
+avg_comparisons(mod_density_harvest, variables = "weed_harvest", type = "response", comparison = "ratio") |>
+  ggplot(aes(x = estimate, xmax = conf.high, xmin = conf.low, y = NA)) +
+  geom_pointrange(color = "white", linewidth = 2, lineend = "round", size = 2, pch = 21, stroke = 3) +
+    labs(y = NULL, x = "Average multiplicative difference in mean pondweed density") +
+    theme(axis.text.y = element_blank(),
+          axis.line.y = element_blank())
+```
+
+Harvesting substantially reduces pondweed density...
+
+## ...but only within a flat stretch of the zooplankton curve {.fig-slide}
+
+```{r}
+#| code-fold: true
+COLS <- alpha(colorRampPalette(c("seashell","tomato3"))(30),0.8)
+
+predictions(mod_zooplankton, newdata = datagrid(pondweed_density = seq(from = min(exercise_data$pondweed_density), to = max(exercise_data$pondweed_density), length.out = 30))) |>
+  ggplot(aes(x = pondweed_density, y = estimate, ymin = conf.low, ymax = conf.high)) +
+  geom_line(linewidth = 3, lineend = "round", color = "white") +
+  geom_ribbon(alpha = 0.2, fill = "white") +
+  labs(y = "Zooplankton abundance") -> p_zooplankton_pondweed
+
+avg_predictions(mod_density_harvest, variables = "weed_harvest", type = "response") |>
+  select(estimate, weed_harvest) |>
+  pivot_wider(names_from = "weed_harvest", values_from = "estimate") |>
+  reframe(pondweed_density = seq(from = `0`, to = `1`, length.out = 30)) -> pred_weed_density
+
+predictions(mod_zooplankton, newdata = datagrid(pondweed_density = pred_weed_density$pondweed_density)) |>
+  as_tibble() |>
+   mutate(weed_harvest = seq(from = 1, to = 0, length.out = 30))-> pred_zooplankton_weed
+
+p_zooplankton_pondweed +
+  geom_line(data = pred_zooplankton_weed, aes(y = estimate, x = pondweed_density, color = weed_harvest, linewidth = weed_harvest), lineend = "round") +
+  scale_color_gradientn(colours = COLS, name = "Weed harvest") +
+  guides(linewidth = "none")
+```
+
+The harvest-induced drop in pondweed barely moves zooplankton — so perch don't notice. Chaining predictions reveals the **mechanism** behind a null total effect.
+
+## Part 3 takeaways
+
+1.  Build the DAG **incrementally** from natural history; each new arrow can change the adjustment set
+2.  Unmeasured confounders are **latent** variables — a **proxy** can stand in, but only if it isn't also a collider (or mediator) on the exposure–outcome paths
+3.  A "justified" adjustment set can still be wrong — use `paths()`/`adjustmentSets()` and get a colleague to critique your DAG
+4.  The **frontdoor criterion** can recover a total effect despite unmeasured confounding, via an unconfounded mediator
+5.  For an **exogenous** treatment with no backdoor paths, the adjustment set is empty; chaining predictions explains *why* an effect is (or isn't) there
+
+# Bonus — Collinearity, precision covariates and model selection
+
+## Bonus in one slide {.smaller}
+
+- **Collinearity** between exposure and a confounder inflates uncertainty (high VIF) but does **not** bias the estimate. High VIF is **not** a reason to drop a confounder: omitting it costs *bias*, keeping it costs *precision*
+- **Precision covariates**: causes of $Y$ unrelated to $X$ — not needed for unbiasedness, but they soak up residual variance and **narrow** the confidence interval
+- **Model selection** (e.g. forward AICc) may be used to choose among *precision covariates only*; confounders identified by the DAG are **forced in**, never selected out
+- Never use AIC to choose between models that imply **different causal assumptions**
+
+Simulations for all of this are in the [bonus section of the blog post](../../posts/intro_causal/index.html).
+
+## Exercise 6 / Homework
+
+Now apply what we learned today to your data! Draw the DAG for your own research question, identify your estimand, and use `adjustmentSets()` to decide what goes in your model.
+
+## Wrap-up and further reading
+
+- Full write-up with additional detail, glossary and the collinearity/model-selection bonus: [Introduction to causal inference in ecology](../../posts/intro_causal/index.html)
+- `marginaleffects` documentation: <https://marginaleffects.com/>
+- McElreath, *Statistical Rethinking* (book and lecture series): <https://github.com/rmcelreath/stat_rethinking_2024>
+- Pearl, Glymour & Jewell (2016), *Causal Inference in Statistics: A Primer*
+- Shipley (2016), *Cause and Correlation in Biology* (2nd ed.)
+- Arif & MacNeil (2023), on DAGs and causal inference in ecology
+- "Let's DAG in": <https://royalsocietypublishing.org/rspb/article/292/2051/20250963/234733/Let-s-DAG-in-how-directed-acyclic-graphs-can-help>

@@ -1,0 +1,544 @@
+---
+title: "Introduction to causal inference workshop exercise"
+format: html
+editor: source
+---
+
+```{r}
+library(tidyverse)
+library(tidylog)
+library(glmmTMB)
+library(marginaleffects)
+library(patchwork)
+library(ggdag)        # Draw DAGs
+library(dagitty)      # Represent DAGs
+
+# Helper to draw a DAG styled to match the post's black theme
+plot_dag <- function(dag, latent = character()) {
+  d <- dag |> tidy_dagitty()
+  # Shorten each edge (in data computed per-row, not via aes()) so arrowheads
+  # land clear of the node labels instead of disappearing behind them
+  d$data <- d$data |>
+    dplyr::mutate(
+      # Edges fanning out from seepage should start right at the node
+      # (it has no incoming arrows to collide with), only trimmed at the end
+      start_frac = dplyr::if_else(name == "seepage", 0, 0.22),
+      x2 = x + (xend - x) * start_frac, y2 = y + (yend - y) * start_frac,
+      xend2 = xend - (xend - x) * 0.22, yend2 = yend - (yend - y) * 0.22
+    )
+  ggplot(d$data, aes(x = x, y = y)) +
+    geom_segment(
+      aes(x = x2, y = y2, xend = xend2, yend = yend2),
+      color = "white", linewidth = 2,
+      arrow = grid::arrow(length = unit(14, "pt"), type = "closed"),
+      na.rm = TRUE
+    ) +
+    geom_label(
+      aes(label = name),
+      data = \(df) dplyr::filter(df, !name %in% latent),
+      fill = "white", color = "black", fontface = "bold", size = 3.2,
+      label.size = 0, label.padding = unit(0.5, "lines"), label.r = unit(0, "lines")
+    ) +
+    geom_point(
+      aes(x = x, y = y),
+      data = \(df) dplyr::filter(df, name %in% latent),
+      shape = 21, fill = "black", color = "white", stroke = 1.5, size = 20
+    ) +
+    geom_text(
+      aes(x = x, y = y, label = name),
+      data = \(df) dplyr::filter(df, name %in% latent),
+      color = "white", fontface = "bold", size = 3.2
+    ) +
+    theme_dag() +
+    scale_x_continuous(expand = expansion(mult = 0.2)) +
+    scale_y_continuous(expand = expansion(mult = 0.3)) +
+    theme(
+      panel.background = element_rect(fill = "black", color = NA),
+      plot.background = element_rect(fill = "black", color = NA)
+    )
+}
+
+# Set ggplot2 theme
+black_theme <- theme(
+  axis.line = element_line(linewidth = 2, lineend = "round", color = "white"),
+  panel.grid = element_blank(),
+  panel.background = element_rect(fill = "black", color = NA),
+  axis.ticks = element_blank(),
+  axis.text = element_text(size = 21, face = "bold", color = "white"),
+  axis.title = element_text(size = 21, face = "bold", color = "white"),
+  plot.title = element_text(size = 25, face = "bold", color = "white"),
+  plot.background = element_rect(fill = "black", color = NA),
+  legend.background = element_rect(fill = "black", color = NA),
+  legend.text = element_text(size = 21, color = "white"),
+  legend.title = element_text(size = 21, face = "bold", color = "white"),
+  legend.position = "bottom"
+)
+
+theme_set(black_theme)
+
+# Set global default for geom_point shape
+update_geom_defaults("point", list(shape = 1, size = 3, alpha = 0.8, color = "white"))
+
+# silence marginaleffects warnings about glmmTMB
+options(marginaleffects_safe = FALSE)
+
+set.seed(333)
+```
+
+```{r}
+
+set.seed(333)
+n <- 600
+tibble(
+    weed_harvest = rbinom(n, size = 1, prob = 0.2),
+    water_depth = rgamma(n, shape = 3, rate = 1),
+    seepage = rnorm(n, mean = 0, sd = 1), 
+    pondweed_density = rgamma(n, shape = exp(2.3 - 0.9 * weed_harvest - 0.1 * water_depth + 0.5 * seepage), rate = 2),
+    zooplankton = rpois(n, lambda = exp(-1 + 0.15 * pondweed_density)),
+    perch_abun = rpois(n, lambda = exp(0.9 - 0.1 * water_depth + 0.12 * zooplankton + 0.3 * seepage)),
+    parasite_load = rpois(n, lambda = exp(0.01 + 0.2 * perch_abun + 0.3 * pondweed_density)),
+    s_index = rnorm(n, mean = 140 + 25 * seepage, sd = 5)
+) -> exercise_data
+
+```
+
+
+In this case study, we will go through an analysis workflow to quantify and describe various causal pathways within a given system. We are interested in how submerged pondweed density affects juvenile yellow perch abundance. Our proposed mechanism is that dense macrophyte beds provide complex three-dimensional habitat that supports high densities of epiphytic and littoral crustacean zooplankton compared to bare sediment. Because larval and age-0 yellow perch rely on abundant zooplankton to grow rapidly past predation size thresholds during their first summer, higher zooplankton availability directly increases juvenile survival. Here is the start of the DAG:
+
+```{r}
+dagify(
+  perch_abun ~ zooplankton,
+  zooplankton ~ pondweed_density,
+  exposure = "pondweed_density",
+  outcome = "perch_abun",
+  coords = list(
+    x = c(pondweed_density = 1, zooplankton = 2, perch_abun = 3),
+    y = c(pondweed_density = 1, zooplankton = 1, perch_abun = 1)
+  )
+) |>
+    plot_dag()
+```
+
+If our estimand is the *total* effect of pondweed density on perch abundance, controlling for zooplankton abundance would close the naturally open path between pondweed density and perch abundance. Our model we thus be perch_abun ~ pondweed_density. If our estimand is the indirect effect of pondweed density on juvenile perch abundance via zooplankton abundance, we would fit two models: zooplankton ~ pondweed_density | perch_abun ~ zooplankton.
+
+Before we fit these models, we need to take more time to think about the rest of the causal structure within our system.In real lakes, pondweed density is not distributed randomly across depth gradients. Underwater light attenuates exponentially with depth, restricting dense rooted pondweed beds to shallow littoral benches. Simultaneously, shallow nearshore zones physically exclude large, deep-water piscivores (such as adult northern pike and walleye), providing bathymetric refuge that directly boosts juvenile perch survival.
+
+```{r}
+dagify(
+  perch_abun ~ zooplankton + water_depth,
+  zooplankton ~ pondweed_density,
+  pondweed_density ~ water_depth,
+  exposure = "pondweed_density",
+  outcome = "perch_abun",
+  coords = list(
+    x = c(pondweed_density = 1, zooplankton = 2, perch_abun = 3, water_depth = 2),
+    y = c(pondweed_density = 1, zooplankton = 1, perch_abun = 1, water_depth = 2)
+  )
+) |>
+    plot_dag()
+```
+
+Now, if we want the total effect of pondweed density on juvenile perch abundance, we need a model that controls for water depth.
+
+But wait, there's more! Even at identical water depths, littoral zones vary due to an unmeasured hydrogeological process: diffuse groundwater nutrient and thermal seepage. Subsurface groundwater discharge delivers dissolved phosphorus, nitrate, and inorganic carbon directly into lakebed sediments, stimulating localized pondweed proliferation. At the same time, cold groundwater upwelling creates localized thermal micro-refugia that protect juvenile fish from lethal heat stress during midsummer heatwaves.
+
+```{r}
+dagify(
+  perch_abun ~ zooplankton + water_depth + seepage,
+  zooplankton ~ pondweed_density,
+  pondweed_density ~ water_depth + seepage,
+  exposure = "pondweed_density",
+  outcome = "perch_abun",
+  coords = list(
+    x = c(pondweed_density = 1, zooplankton = 2, perch_abun = 3, water_depth = 2, seepage = 2),
+    y = c(pondweed_density = 1, zooplankton = 1, perch_abun = 1, water_depth = 2, seepage = -1)
+  )
+) |>
+    plot_dag()
+```
+
+We would thus want to control for seepage as it is a confounder. Seepage itself, however, is difficult to measure directly so we choose not to do so. This thus converts seepage to a *latent* variable - a variable that exists but is unmeasured directly. Instead, we figure that a proxy that would be more easily measured in our sampling protocol is the count of external black-spot lesions on juvenile perch which are formed by black dermal cysts of the trematode *Uvulifer ambloplitis*. Planorbid snails (*Helisoma spp.*), are the obligate intermediate host that sheds infectious cercariae at a rate that is governed by local thermal regimes. We figure that this parasite's load is a direct descedent of seepage and could therefore close the biasing path of pondweed density <- seepage -> juvenile perch abundance. 
+
+```{r}
+dagify(
+  perch_abun ~ zooplankton + water_depth + seepage,
+  zooplankton ~ pondweed_density,
+  pondweed_density ~ water_depth + seepage,
+  parasite_load ~ seepage,
+  exposure = "pondweed_density",
+  outcome = "perch_abun",
+  coords = list(
+    x = c(pondweed_density = 1, zooplankton = 2, perch_abun = 3,
+          water_depth = 2, seepage = 2, parasite_load = 2),
+    y = c(pondweed_density = 1, zooplankton = 1, perch_abun = 1,
+          water_depth = 2, seepage = -1, parasite_load = 0)
+  )
+) |>
+    plot_dag(latent = "seepage")
+```
+
+In the DAG above, we draw a circle around seepage to emphasize the fact that it is a latent (unobserved) variable. This is the common DAG notation for unobserved variables.
+
+At this point, we think we have run out of variables to add to this DAG and are satisfied with having determined the minimal adjustment set to quantify the total effect of pondweed density on juvenile yellow perch abundance. Let's fit the model.
+
+```{r}
+mod_perch_parasite <- glmmTMB(perch_abun ~ water_depth + pondweed_density + scale(parasite_load), family = poisson(link = "log"), data = exercise_data)
+# Note: parasite_load is heavy-tailed, so scale() it rather than using the raw variable
+
+avg_predictions(mod_perch_parasite, variables = "pondweed_density") |>
+    ggplot(aes(x = pondweed_density, y = estimate)) +
+    geom_line(color = "slategray1", linewidth = 2, lineend = "round") +
+    geom_ribbon(aes(ymin = conf.low, ymax = conf.high), fill = "slategray1", alpha = 0.2) +
+    labs(y = "Predicted perch abundance", x = "Pondweed density")
+```
+
+Great, we see that juvenile perch abundance increases with pondweed density. We feel confident that this is an ubiased causal effect and report it as such in our manuscript along with our DAG that justifies our adjustment set. We submit our manuscript to Nature, the reviewers blindly accept the results and interpretations and our study gets published. 
+
+A few months later, we receive an email from a colleague that has actually spent the time looking over our DAG and is aware of collider biases. This colleague suggests that since submerged plants harbor planorbid snails, and higher local juvenile yellow perch survival and schooling density increase host–parasite encounter rates (plus the fact that black-spot cysts are non-lethal to yellow perch), parasite load is actually also a collider between pondweed density and juvenile perch abundance. In its natural state, the collider stays closed and thus blocks information flow between the two variables. However, once we control for it, we open up the gates of information flow and thus induce a spurious association between the variables. 
+
+```{r}
+dagify(
+  perch_abun ~ zooplankton + water_depth + seepage,
+  zooplankton ~ pondweed_density,
+  pondweed_density ~ water_depth + seepage,
+  parasite_load ~ seepage + perch_abun + pondweed_density,
+  exposure = "pondweed_density",
+  outcome = "perch_abun",
+  coords = list(
+    x = c(pondweed_density = 1, zooplankton = 2, perch_abun = 3,
+          water_depth = 2, seepage = 2, parasite_load = 2),
+    y = c(pondweed_density = 1, zooplankton = 1, perch_abun = 1,
+          water_depth = 2, seepage = -1, parasite_load = 0)
+  )
+) |>
+    plot_dag(latent = "seepage")
+```
+
+In our attempt to close the backdoor path of pondweed_density <- seepage -> perch_abun, we have unadvertently opened up another biasing path. 
+
+Luckily, we are living in a world where we can turn back the clock to the experimental design stage of our study and rethink about how we can close the backdoor path of seepage. Because measuring volumetric groundwater seepage directly across an entire shoreline requires specialized seepage meters, ecologists routinely drop a handheld multiparameter sonde at each survey quadrat to calculate a Lakebed Seepage Index —combining benthic specific conductance (in μS/cm at 25°C, reflecting mineral-rich groundwater) with the sediment–water temperature differential (reflecting cool upwelling). Because this composite hydrogeological index tracks the underlying groundwater discharge flux without directly altering plant physiology or fish survival within normal freshwater ranges (100–350 μS/cm), the index acts as a clean indicator of seepage.
+
+```{r}
+dagify(
+  perch_abun ~ zooplankton + water_depth + seepage,
+  zooplankton ~ pondweed_density,
+  pondweed_density ~ water_depth + seepage,
+  parasite_load ~ seepage + perch_abun + pondweed_density,
+  s_index ~ seepage,
+  exposure = "pondweed_density",
+  outcome = "perch_abun",
+  coords = list(
+    x = c(pondweed_density = 1, zooplankton = 2, perch_abun = 3,
+          water_depth = 2, seepage = 2, parasite_load = 2, s_index = 2),
+    y = c(pondweed_density = 1, zooplankton = 1, perch_abun = 1,
+          water_depth = 2, seepage = -1, parasite_load = 0, s_index = -2)
+  )
+) |>
+    plot_dag(latent = "seepage")
+```
+
+We have now re-done our sampling and are ready to analyze the data.
+
+```{r}
+mod_perch_index <- glmmTMB(perch_abun ~ water_depth + pondweed_density + scale(s_index), family = poisson(link = "log"), data = exercise_data)
+# Note: s_index is heavy-tailed, so scale() it rather than using the raw variable
+
+avg_predictions(mod_perch_index, variables = "pondweed_density") |>
+    ggplot(aes(x = pondweed_density, y = estimate)) +
+    geom_line(color = "goldenrod1", linewidth = 2, lineend = "round") +
+    geom_ribbon(aes(ymin = conf.low, ymax = conf.high), fill = "goldenrod1", alpha = 0.2) +
+    labs(y = "Predicted perch abundance", x = "Pondweed density")
+```
+
+We still have a positive effect but the magnitude of the effect seems to be smaller now. Let's compare the two predicted relationships and take advantage of the fact that we have direct access to god and can directly obtain seepage (the true confounder).
+
+```{r}
+mod_perch_seepage<- glmmTMB(perch_abun ~ water_depth + pondweed_density + seepage, family = poisson(link = "log"), data = exercise_data)
+
+
+bind_rows(
+  avg_predictions(mod_perch_parasite, variables = "pondweed_density") |> mutate(model = "parasite"),
+  avg_predictions(mod_perch_index, variables = "pondweed_density") |> mutate(model = "S index"),
+  avg_predictions(mod_perch_seepage, variables = "pondweed_density") |> mutate(model = "seepage")
+) |>
+    ggplot(aes(x = pondweed_density, y = estimate)) +
+    geom_line(aes(color = model), linewidth = 2, lineend = "round") +
+    geom_ribbon(aes(ymin = conf.low, ymax = conf.high, fill = model), alpha = 0.2) +
+    scale_fill_manual(values = c("parasite" = "slategray1", "S index" = "goldenrod1", "seepage" = "mediumpurple3")) +
+    scale_color_manual(values = c("parasite" = "slategray1", "S index" = "goldenrod1", "seepage" = "mediumpurple3")) 
+
+```
+
+We have now effectively closed the backdoor path using a better indicator variable for our latent seepage. The effectiveness of the indicator (or proxy) variable at closing the backdoor path naturally depends on how much it is correlated with the latent variable. It is also possible to use multiple indicator variables to quantify latent variables. The reader is encouraged to look up latent variables and structural equation modeling (path analysis).
+
+An alternative fix
+
+```{r}
+dagify(
+  perch_abun ~ zooplankton + water_depth + seepage,
+  zooplankton ~ pondweed_density,
+  pondweed_density ~ water_depth + seepage,
+  parasite_load ~ seepage + perch_abun + pondweed_density,
+  exposure = "pondweed_density",
+  outcome = "perch_abun",
+  coords = list(
+    x = c(pondweed_density = 1, zooplankton = 2, perch_abun = 3,
+          water_depth = 2, seepage = 2, parasite_load = 2),
+    y = c(pondweed_density = 1, zooplankton = 1, perch_abun = 1,
+          water_depth = 2, seepage = -1, parasite_load = 0)
+  )
+) |>
+    plot_dag(latent = "seepage")
+```
+Let's suppose that we could not return in the past and also suppose that the above DAG is true, making the (rather strong) assumptions that water depth and seepage does not directly affect zooplankton abundance. We could obtain an unbiased estimate of the total effect of pondweed density on juvenile perch abundance using the frontdoor criterion. This consists of breaking down the path between pondweed density and perch abundance by estimating the effect of pondweed density on zooplankton abundance and the effect of zooplankton on juvenile perch abundance. Because there are no open backdoor paths between these two sets of variables, we can estimate those relationships without bias and then combine the two relationships to obtain the effect of pondweed density on juvenile perch abundance.
+
+Avoiding the backdoor by going through the frontdoor
+
+```{r}
+mod_zooplankton <- glmmTMB(zooplankton ~ pondweed_density, family = poisson(link = "log"), data = exercise_data)
+mod_perch <-  glmmTMB(perch_abun ~ zooplankton, family = poisson(link = "log"), data = exercise_data)
+```
+
+The frontdoor criterion combines these two unbiased pieces (pondweed density -> zooplankton, and zooplankton -> perch abundance) into a single total effect of pondweed density on perch abundance. Because both models use a log link, the coefficients are each log-rate-ratios, so the *product* of the two coefficients gives the total effect of pondweed density on perch abundance on the log scale: each one-unit increase in pondweed density multiplies zooplankton abundance by $e^{\beta_1}$, which in turn multiplies perch abundance by $e^{\beta_2}$, so the combined multiplicative effect is $e^{\beta_1 \beta_2 \cdot \text{pondweed\_density}}$.
+
+We get a confidence interval for this product via a nonparametric bootstrap: resample the data with replacement, refit both models, and multiply their coefficients, repeating many times to build a distribution of the product.
+
+```{r}
+b_zoo <- fixef(mod_zooplankton)$cond["pondweed_density"]
+b_perch <- fixef(mod_perch)$cond["zooplankton"]
+frontdoor_coef <- b_zoo * b_perch
+frontdoor_coef
+
+set.seed(2671)
+n_boot <- 2000
+boot_product <- map_dbl(1:n_boot, function(i) {
+  boot_data <- slice_sample(exercise_data, n = nrow(exercise_data), replace = TRUE)
+  mz <- glmmTMB(zooplankton ~ pondweed_density, family = poisson(link = "log"), data = boot_data)
+  mp <- glmmTMB(perch_abun ~ zooplankton, family = poisson(link = "log"), data = boot_data)
+  fixef(mz)$cond["pondweed_density"] * fixef(mp)$cond["zooplankton"]
+})
+
+frontdoor_ci <- quantile(boot_product, c(0.025, 0.975))
+frontdoor_ci
+```
+
+As a check, this frontdoor-derived coefficient should approximately match the coefficient on `pondweed_density` in `mod_perch_seepage`, since both are meant to recover the same unbiased total effect of pondweed density on perch abundance (on the log scale).
+
+```{r}
+seepage_coef <- fixef(mod_perch_seepage)$cond["pondweed_density"]
+seepage_ci <- confint(mod_perch_seepage)["pondweed_density", c("2.5 %", "97.5 %")]
+
+tibble(
+  method = c("frontdoor", "backdoor"),
+  estimate = c(frontdoor_coef, seepage_coef),
+  conf.low = c(frontdoor_ci[1], seepage_ci[1]),
+  conf.high = c(frontdoor_ci[2], seepage_ci[2])
+) |>
+    ggplot(aes(y = method, x = estimate, xmin = conf.low, xmax = conf.high)) +
+    geom_pointrange(color = "white", linewidth = 2, lineend = "round", size = 2, pch = 21, stroke = 3) +
+    labs(y = NULL, x = "Estimate (log scale)")
+```
+
+The two estimates are close and their confidence intervals overlap substantially, which is reassuring: the frontdoor path (through the observed mediator zooplankton) recovers approximately the same total effect of pondweed density on perch abundance as directly adjusting for the (otherwise unmeasured) confounder seepage. Notably, the frontdoor interval is also considerably narrower: `pondweed_density` and `seepage` are correlated (seepage drives pondweed growth in our DGP), so including both as predictors in `mod_perch_seepage` makes it harder for the model to separate their individual effects, inflating the standard error on `pondweed_density`. The frontdoor estimator sidesteps this collinearity entirely, since neither `mod_zooplankton` nor `mod_perch` ever has to include both correlated variables at once.
+
+We can also visualize this total effect on the original count scale. Since `frontdoor_coef` is a single combined log-rate-ratio, we don't need to chain two separate nonlinear (exponential) predictions together - doing so compounds curvature across both legs of the path and can make the frontdoor curve diverge from `mod_perch_seepage`'s more than is warranted, since the two paths are actually similar once we're on the log scale.
+
+To turn a log-rate-ratio into a predicted-count curve, we need more than just the slope `frontdoor_coef` - a slope only tells us how perch abundance changes *relative to* some reference point; it says nothing about where the curve actually sits on the y-axis. We need to "anchor" the line to a known point: pick some reference value of pondweed density, state what we believe perch abundance is at that reference value, and then use the slope to swing the rest of the curve away from it. In a Poisson GLM with a log link, this anchoring takes a multiplicative form because moving away from the reference by one unit of pondweed density multiplies (rather than adds to) perch abundance by $e^{\hat\beta}$. So the full prediction equation is
+
+$$\widehat{\text{perch\_abun}} = (\text{anchor value}) \times e^{\hat\beta \,(\text{pondweed\_density} - \text{anchor point})}$$
+
+Any valid (reference pondweed density, reference perch abundance) pair anchors the line correctly, since the slope is the same everywhere; however, the anchor point still affects how *precisely* estimated the curve is at each pondweed density value, because our data provide the most information near wherever most of the observations are concentrated. The natural, lowest-variance choice is therefore to anchor at the sample means: use $\overline{\text{pondweed\_density}}$ as the reference point and $\overline{\text{perch\_abun}}$ as our estimate of perch abundance there (this is also the anchor point implied by the models themselves, since a Poisson GLM's fitted values average to the observed mean of the outcome). This gives:
+
+$$\widehat{\text{perch\_abun}} = \overline{\text{perch\_abun}} \times e^{\hat\beta \,(\text{pondweed\_density} - \overline{\text{pondweed\_density}})}$$
+
+```{r}
+mean_perch <- mean(exercise_data$perch_abun)
+mean_pondweed <- mean(exercise_data$pondweed_density)
+pondweed_grid <- seq(min(exercise_data$pondweed_density), max(exercise_data$pondweed_density), length.out = 30)
+
+frontdoor_curve_point <- tibble(pondweed_density = pondweed_grid) |>
+  mutate(perch_hat = mean_perch * exp(frontdoor_coef * (pondweed_density - mean_pondweed)))
+
+# Bootstrap: each resample gives both a slope (log-rate-ratio) and an anchor (resampled mean perch_abun)
+boot_curve <- map(1:n_boot, function(i) {
+  boot_data <- slice_sample(exercise_data, n = nrow(exercise_data), replace = TRUE)
+  mz <- glmmTMB(zooplankton ~ pondweed_density, family = poisson(link = "log"), data = boot_data)
+  mp <- glmmTMB(perch_abun ~ zooplankton, family = poisson(link = "log"), data = boot_data)
+  slope <- fixef(mz)$cond["pondweed_density"] * fixef(mp)$cond["zooplankton"]
+
+  tibble(
+    boot = i,
+    pondweed_density = pondweed_grid,
+    perch_hat = mean(boot_data$perch_abun) * exp(slope * (pondweed_grid - mean(boot_data$pondweed_density)))
+  )
+}) |>
+  list_rbind()
+
+frontdoor_curve_ci <- boot_curve |>
+  summarise(conf.low = quantile(perch_hat, 0.025), conf.high = quantile(perch_hat, 0.975), .by = pondweed_density)
+
+frontdoor_curve <- frontdoor_curve_point |>
+  left_join(frontdoor_curve_ci, by = "pondweed_density") |>
+  mutate(model = "frontdoor (product of coefficients)")
+
+seepage_curve <- avg_predictions(mod_perch_seepage, variables = "pondweed_density") |>
+  as_tibble() |>
+  transmute(pondweed_density, perch_hat = estimate, conf.low, conf.high, model = "seepage (direct adjustment)")
+
+bind_rows(frontdoor_curve, seepage_curve) |>
+  ggplot(aes(x = pondweed_density, y = perch_hat, color = model, fill = model)) +
+  geom_line(linewidth = 2, lineend = "round") +
+  geom_ribbon(aes(ymin = conf.low, ymax = conf.high), alpha = 0.4, color = NA) +
+  scale_color_manual(values = c("seepage (direct adjustment)" = "mediumpurple3", "frontdoor (product of coefficients)" = "white")) +
+  scale_fill_manual(values = c("seepage (direct adjustment)" = "mediumpurple3", "frontdoor (product of coefficients)" = "white")) +
+  labs(y = "Predicted perch abundance", x = "Pondweed density")
+```
+
+As expected, the two predicted curves are now quite similar across the whole range of pondweed density, and the frontdoor interval is again noticeably narrower than the seepage-adjusted one for the reason discussed above.
+
+Adding to the DAG
+
+To finish up our example, suppose that in many recreational lakes, municipalities or lake associations conduct early-season mechanical weed harvesting near shorelines, physically shearing macrophyte stems and reducing summer plant biomass. 
+
+```{r}
+dagify(
+  perch_abun ~ zooplankton + water_depth + seepage,
+  zooplankton ~ pondweed_density,
+  pondweed_density ~ water_depth + seepage + weed_harvest,
+  parasite_load ~ seepage + perch_abun + pondweed_density,
+  s_index ~ seepage,
+  exposure = "pondweed_density",
+  outcome = "perch_abun",
+  coords = list(
+    x = c(pondweed_density = 1, zooplankton = 2, perch_abun = 3,
+          water_depth = 2, seepage = 2, parasite_load = 2, s_index = 2, weed_harvest = 1),
+    y = c(pondweed_density = 1, zooplankton = 1, perch_abun = 1,
+          water_depth = 2, seepage = -1, parasite_load = 0, s_index = -2, weed_harvest = 2)
+  )
+) |>
+    plot_dag(latent = "seepage")
+```
+
+We are now interested in the impact that weed harvesting has on juvenile perch abundance. Let's define our estimand: the difference in juvenile perch abundance between areas in which weed harvesting has occcurred vs areas in which it has not. 
+
+According to our DAG, weed harvesting is an exogenous variable (it is not the cause of another variable within the DAG) and there are no backdoor paths between it and juvenile perch abundance. Thus, our minimal adjustment set is empty - we do not need to control for any variable to obtain an unbiased estimate of the difference.
+
+```{r}
+mod_perch_harvest <- glmmTMB(perch_abun ~ as.factor(weed_harvest), family = poisson(link = "log"), data = exercise_data)
+
+summary(mod_perch_harvest)
+```
+
+The second coefficient is the estimand. However, this is the difference between the two "treatments" on the log scale which makes it difficult to communicate to stakeholders. Let's use a more principled approach to obtain our estimand.
+
+```{r}
+avg_comparisons(mod_perch_harvest, variables = "weed_harvest", type = "response", comparison = "difference") |> 
+  ggplot(aes(x = estimate, xmax = conf.high, xmin = conf.low, y = NA)) +
+  geom_pointrange(color = "white", linewidth = 2, lineend = "round", size = 2, pch = 21, stroke = 3) +
+    labs(y = NULL, x = "Average difference in mean perch abundance") +
+    theme(axis.text.y = element_blank(),
+          axis.line.y = element_blank()) +
+
+avg_comparisons(mod_perch_harvest, variables = "weed_harvest", type = "response", comparison = "ratio") |> 
+  ggplot(aes(x = estimate, xmax = conf.high, xmin = conf.low, y = NA)) +
+  geom_pointrange(color = "white", linewidth = 2, lineend = "round", size = 2, pch = 21, stroke = 3) +
+    labs(y = NULL, x = "Average multiplicative difference in mean perch abundance") +
+    theme(axis.text.y = element_blank(),
+          axis.line.y = element_blank())
+```
+We can see that the contrast between the two treatment is essentially zero both on the count scale and on the multiplicative scale.
+
+Let's investigate why. We can go down the causal path between weed harvest and perch abundance to quantify the cascading effect of weed harvesting.
+
+
+```{r}
+mod_density_harvest <- glmmTMB(pondweed_density ~ as.factor(weed_harvest), family = Gamma(link = "log"), data = exercise_data)
+
+avg_comparisons(mod_density_harvest, variables = "weed_harvest", type = "response", comparison = "difference") |> 
+  ggplot(aes(x = estimate, xmax = conf.high, xmin = conf.low, y = NA)) +
+  geom_pointrange(color = "white", linewidth = 2, lineend = "round", size = 2, pch = 21, stroke = 3) +
+    labs(y = NULL, x = "Average difference in mean pondweed density") +
+    theme(axis.text.y = element_blank(),
+          axis.line.y = element_blank()) +
+
+avg_comparisons(mod_density_harvest, variables = "weed_harvest", type = "response", comparison = "ratio") |> 
+  ggplot(aes(x = estimate, xmax = conf.high, xmin = conf.low, y = NA)) +
+  geom_pointrange(color = "white", linewidth = 2, lineend = "round", size = 2, pch = 21, stroke = 3) +
+    labs(y = NULL, x = "Average multiplicative difference in mean pondweed density") +
+    theme(axis.text.y = element_blank(),
+          axis.line.y = element_blank())
+```
+
+We can see here that weed harvesting does have a substantial effect in reducing pondweed density. 
+
+Let's quantify and visualize the how this indirectly affects zooplankton abundance.
+
+We will re-use `mod_zooplankton` that has already been fit. 
+
+
+```{r}
+predictions(mod_zooplankton, newdata = datagrid(pondweed_density = seq(from = min(exercise_data$pondweed_density), to = max(exercise_data$pondweed_density), length.out = 30))) |>
+  ggplot(aes(x = pondweed_density, y = estimate, ymin = conf.low, ymax = conf.high)) +
+  geom_line(linewidth = 3, lineend = "round", color = "white") +
+  geom_ribbon(alpha = 0.2, fill = "white") +
+  labs(y = "Zooplankton abundance") -> p_zooplankton_pondweed
+
+p_zooplankton_pondweed
+```
+
+We will now generate predictions from this model only along the predicted average values of pondweed density predicted by the two "treatments".
+
+```{r}
+COLS <- alpha(colorRampPalette(c("seashell","tomato3"))(30),0.8)
+
+avg_predictions(mod_density_harvest, variables = "weed_harvest", type = "response") |>
+  select(estimate, weed_harvest) |>
+  pivot_wider(names_from = "weed_harvest", values_from = "estimate") |>
+  reframe(pondweed_density = seq(from = `0`, to = `1`, length.out = 30)) -> pred_weed_density
+
+predictions(mod_zooplankton, newdata = datagrid(pondweed_density = pred_weed_density$pondweed_density)) |>
+  as_tibble() |>
+   mutate(weed_harvest = seq(from = 1, to = 0, length.out = 30))-> pred_zooplankton_weed
+
+
+p_zooplankton_pondweed +
+  geom_line(data = pred_zooplankton_weed, aes(y = estimate, x = pondweed_density, color = weed_harvest, linewidth = weed_harvest), lineend = "round") +
+  scale_color_gradientn(colours = COLS, name = "Weed harvest") +
+  guides(linewidth = "none") 
+```
+
+What we see here is the indirect effect of weed harvesting on zooplankton abundance. Harvesting makes average pondweed density drop from 4.39 to 1.74 but for the range of values between these two pondweed densities, zooplankton abundance is predicted to be generally low compared to its predicted mean at higher values of pondweed density.
+
+We can now look at the downstream effect of harvesting on perch abundance through zooplankton abundance.
+
+We will re-use `mod_zooplankton` that has already been fit. 
+```{r}
+predictions(mod_perch, newdata = datagrid(zooplankton = seq(from = min(exercise_data$zooplankton), to = max(exercise_data$zooplankton), length.out = 30))) |>
+  ggplot(aes(x = zooplankton, y = estimate, ymin = conf.low, ymax = conf.high)) +
+  geom_line(linewidth = 3, lineend = "round", color = "white") +
+  geom_ribbon(alpha = 0.2, fill = "white") +
+  labs(y = "Perch abundance") -> p_perch_zooplankton
+
+p_perch_zooplankton
+```
+
+We now add the predicted average zooplankton values that were obtained from the average pondweed densities predicted by weed harvesting
+
+```{r}
+
+predictions(mod_perch, newdata = datagrid(zooplankton = pred_zooplankton_weed$estimate)) |>
+  as_tibble() |>
+  left_join(pred_zooplankton_weed |> select(estimate, weed_harvest) |> rename(zooplankton = estimate))-> pred_perch_zooplankton
+
+
+p_perch_zooplankton +
+  geom_line(data = pred_perch_zooplankton, aes(y = estimate, x = zooplankton, color = weed_harvest, linewidth = weed_harvest), lineend = "round") +
+  scale_color_gradientn(colours = COLS, name = "Weed harvest") +
+  guides(linewidth = "none") 
+```
+
+We can now see that weed harvesting's indirect effect on perch abundance through pondweed density and zooplankton abundance in negligeable. We already knew this from the model that estimated the total effect of weed harvesting on perch abundance but this exercise has allowed us to target the mechanism behind that observed lack of effect. Although weed harvesting has a none zero average effect on pondweed density, its average effect is not large enough to meaningfully impact zooplankton abundance and thus affect juvenile perch abundance. Remember, from our DAG, there are other drivers of pondweed density that could have more meaningful downstream effects on juvenile perch abundance. 
+
+
+
+

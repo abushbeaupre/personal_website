@@ -1,0 +1,177 @@
+---
+title: "Introduction to Causal Inference in Ecology — Pre-Workshop Handout"
+subtitle: "Install the packages and get familiar with the tools before we meet"
+author: "Your name here"
+date: 12-07-2026
+format:
+  html:
+    toc: true
+    code-fold: false
+execute:
+  echo: true
+  warning: false
+---
+
+## What this handout is for
+
+This is a **short, pre-workshop** document — please work through it before the session. It only does two things:
+
+1.  Gets `R` set up with every package we'll use, so workshop time goes to causal thinking, not troubleshooting installs.
+2.  Introduces the coding conventions and functions you'll see on repeat during the workshop, so they look familiar rather than new.
+
+**You do not need to master anything here.** The goal of the workshop is to teach you how to draw your causal assumptions as a DAG and use it to decide which variables belong in a model — that's the skill you're here to build. Everything below is scaffolding to get you there faster.
+
+## A note on simulated data
+
+Every example in this workshop uses **simulated** data: we invent a "true" causal structure (which variable causes which, and by how much), generate fake data from it with functions like `rnorm()` or `rpois()`, and then fit models to see which ones recover the truth — and which ones produce convincing-looking but spurious effects.
+
+We do this on purpose: in causal inference, simulation is the only way to *know* the right answer, so it's the only way to see that controlling for the wrong variable (a collider, say) really does manufacture an effect out of nothing.
+
+**You are not expected to understand every line of the simulation code.** Skim it, get the gist ("okay, temperature drives both flowering and bird arrival, but flowering doesn't affect birds"), and move on. What matters is what comes *after* the simulation: the DAG, which variables go in the model, and how to report the resulting effect.
+
+## Before you start: install packages
+
+Run the chunk below **once** to install everything you need. It's written to avoid the most common `glmmTMB` installation failures:
+
+- **Binary vs. source mismatch**: `glmmTMB` links against `TMB` and `Matrix`, which must be built with compatible ABI versions. Installing all three together from the same repository snapshot (rather than upgrading one in isolation) avoids "package was installed with a different version" load-time errors.
+- **Stale compiled objects after an R or `Matrix` upgrade**: if you've upgraded R recently and see an error like `Error: package or namespace load failed for 'glmmTMB' ... unable to load shared object`, reinstalling `TMB` and `glmmTMB` from source (via `install.packages(type = "source")`) usually fixes it.
+- **Missing compiler toolchain**: source installs of `TMB`/`glmmTMB` need a working C++ compiler. On Windows this means Rtools; on macOS, Xcode command line tools. The check below tells you if compilation is unavailable *before* you hit a cryptic error.
+
+```{r}
+#| label: install-packages
+#| eval: false
+
+required_pkgs <- c("tidyverse", "tidylog", "glmmTMB", "marginaleffects", "patchwork",
+                    "performance", "ggdag", "dagitty", "TMB", "Matrix")
+
+# Reinstalling Matrix/TMB/glmmTMB together (rather than one at a time) avoids the
+# most common cause of glmmTMB load failures: an ABI mismatch between glmmTMB's
+# compiled code and the Matrix/TMB versions it was linked against.
+missing_pkgs <- required_pkgs[!vapply(required_pkgs, requireNamespace, logical(1), quietly = TRUE)]
+
+if (length(missing_pkgs) > 0) {
+  install.packages(missing_pkgs)
+}
+
+# Verify glmmTMB actually loads and can fit a trivial model - this is the step
+# that catches ABI mismatches that "successful" installation can still leave behind.
+glmmtmb_ok <- tryCatch({
+  library(glmmTMB)
+  test_fit <- glmmTMB(mpg ~ wt, data = mtcars)
+  TRUE
+}, error = function(e) {
+  message("glmmTMB failed to load/fit: ", conditionMessage(e))
+  FALSE
+})
+
+if (!glmmtmb_ok) {
+  message("Reinstalling TMB and glmmTMB from source to resolve a likely ABI mismatch...")
+  install.packages(c("TMB", "glmmTMB"), type = "source")
+
+  # Re-check after the source reinstall
+  glmmtmb_ok <- tryCatch({
+    library(glmmTMB)
+    glmmTMB(mpg ~ wt, data = mtcars)
+    TRUE
+  }, error = function(e) {
+    message("Still failing: ", conditionMessage(e))
+    message("If this persists, check that you have a working C++ compiler installed ",
+            "(Rtools on Windows, Xcode command line tools on macOS), then restart R and re-run this chunk.")
+    FALSE
+  })
+}
+
+stopifnot("glmmTMB did not install/load successfully - see messages above" = glmmtmb_ok)
+```
+
+If the chunk reports failure and the suggested fixes don't resolve it, email me *before* the workshop (not the morning of) so we have time to sort it out.
+
+## Setup
+
+Run this at the start of every session (after the install chunk above has succeeded once). The workshop setup also defines a `plot_dag()` helper for nicer-looking DAGs; here we just use `ggdag`'s built-in `ggdag()`.
+
+```{r}
+#| label: setup
+library(tidyverse)       # Data manipulation and plotting
+library(tidylog)         # Print a log of data manipulations done with tidyverse
+library(glmmTMB)         # Generalized linear (mixed) models
+library(marginaleffects) # Compute marginal/conditional effects
+library(patchwork)       # Combine multiple plots
+library(performance)     # Model checks (check_model, check_collinearity)
+library(ggdag)           # Draw DAGs
+library(dagitty)         # Represent and query DAGs
+
+theme_set(theme_minimal(base_size = 14))
+
+set.seed(333)
+```
+
+## Quick check: does `glmmTMB` actually run?
+
+Run the chunk below to see `glmmTMB` work end-to-end on a tiny built-in dataset (`mtcars`) — a model summary with coefficients, standard errors, and p-values should print below the code.
+
+```{r}
+#| label: glmmtmb-check
+test_mod <- glmmTMB(mpg ~ wt, data = mtcars, family = gaussian())
+summary(test_mod)
+```
+
+And a quick check that the DAG packages work — you should see a three-node fork, and `{ temperature }` as the adjustment set:
+
+```{r}
+#| label: dag-check
+dag_test <- dagify(
+  bird_arrival ~ temperature,
+  flowering ~ temperature,
+  exposure = "flowering",
+  outcome = "bird_arrival"
+)
+
+ggdag(dag_test) + theme_dag()
+adjustmentSets(dag_test)
+```
+
+If either chunk errors out, re-run the install chunk above, restart R, and try again before the workshop. If you still see an error afterward, email me with the exact message.
+
+## Coding style & functions used throughout
+
+Here's a quick reference for the conventions and workhorse functions used repeatedly in the workshop. Treat this as a glossary to skim now and flip back to later — not something to memorize.
+
+**The native pipe, `|>`.** Read `data |> mutate(...) |> ggplot(...)` left-to-right as "take `data`, *and then* apply `mutate()`, *and then* pass the result to `ggplot()`".
+
+**Simulating data.** `tibble()` plus random-draw functions, each following a known causal structure:
+
+- `rnorm(n, mean, sd)` — continuous variables (temperature, chick mass)
+- `rbinom(n, size = 1, prob)` — presence/absence or a binary treatment
+- `rpois(n, lambda)` — counts (insects, zooplankton, perch)
+- `rgamma(n, shape, rate)` — positive continuous variables (water depth, pondweed density)
+
+**DAGs with `ggdag` and `dagitty`.**
+
+- `dagify(child ~ parent1 + parent2, exposure = "x", outcome = "y", latent = "u")` — write a DAG with formula syntax; each `~` lists a variable's direct causes
+- `plot_dag()` (workshop helper) / `ggdag()` — draw it
+- `adjustmentSets(dag)` — which variables to control for to estimate the exposure's effect (`effect = "direct"` for the direct effect)
+- `paths(dag, Z = ...)` — list the paths between exposure and outcome, and whether each is open after conditioning on `Z`
+
+**Fitting models with `glmmTMB()`.** `glmmTMB(response ~ predictors, data = ..., family = ...)` with `gaussian()`, `binomial`, `poisson(link = "log")` or `Gamma(link = "log")`. *Which* predictors go in is decided by the DAG.
+
+**The `marginaleffects` package.** Turns coefficients into interpretable quantities:
+
+- `predictions()` / `avg_predictions(model, variables = "x")` — model-implied outcome across values of `x`
+- `avg_comparisons(model, variables = "x", comparison = "difference")` — average change in the outcome for a change in `x` (also `"ratio"`)
+- `slopes()` — model-implied derivative of the outcome with respect to a predictor
+- `datagrid(x = seq(...))` — the covariate grid at which predictions are evaluated
+
+**Other helpers.** `fixef(model)$cond` extracts coefficients; `confint(model)` gives confidence intervals; `performance::check_collinearity()` returns VIFs.
+
+**`set.seed()`.** Makes simulations reproducible — same seed, same numbers.
+
+## What to actually focus on before the workshop
+
+Given everything above, here's where your pre-reading time is best spent:
+
+1.  **Get the install chunk to run successfully.** This is the one non-negotiable item — do it now, not the morning of the workshop.
+2.  **Read the DAG bullet points twice.** `dagify()`, `adjustmentSets()` and `paths()` are how we'll make — and check — every decision about what goes in a model. If you have five spare minutes, look up the four "elemental confounds" (fork, pipe, collider, descendant).
+3.  **Don't worry about memorizing the simulations.** You'll see `rnorm()`, `rpois()` and specific coefficients doing the work of inventing birds, bees and perch — the point is to produce data with a known causal structure, not to teach simulation itself.
+
+See you at the workshop — bring a research question of your own, since the homework is to draw its DAG.
