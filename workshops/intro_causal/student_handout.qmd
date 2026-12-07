@@ -578,7 +578,7 @@ mediation_data <- tibble(
 
 ## Two models
 
-We need one model for the mediator (insects, as a function of fragmentation and elevation, which closes the backdoor through elevation) and one for the outcome (birds, as a function of fragmentation and insects).
+We need one model for the mediator (insects, as a function of fragmentation and elevation, which closes the backdoor through elevation) and one for the outcome (birds, as a function of fragmentation and insects). This approach is essentially what **structural equation models (SEMs)** do — fitting multiple linked regression equations to estimate a network of causal paths — though there are many SEM details we won't cover here, and this two-model approach shouldn't be mistaken for a full SEM.
 
 ```{r}
 #| label: mediation-models
@@ -653,7 +653,7 @@ p_bird_insect +
   theme(legend.position = "bottom", legend.direction = "horizontal")
 ```
 
-The colored segment is the slice of the insect → bird curve that fragmentation actually moves us along.
+The colored segment is the slice of the insect → bird curve that fragmentation actually moves us along. Because fragmentation is not the sole cause of insect abundance, it doesn't predict all of insect abundance, so its indirect effect is tempered compared to the direct effect of insect abundance.
 
 ## The total effect
 
@@ -729,6 +729,8 @@ Using `dag_mediation` and `mediation_data`:
 2.  The estimand determines the model: condition on the mediator for the **direct** effect, leave it out for the **total**
 3.  Indirect effects can be visualized by **chaining** predictions: exposure → mediator model → outcome model
 4.  Backdoor paths still have to be closed for every estimand — let `adjustmentSets()` check your reasoning
+
+A full manuscript and real-world case studies on this method of visualizing indirect effects are available at [abushbeaupre.github.io/indirect_viz](https://abushbeaupre.github.io/indirect_viz/), if you'd like to see it applied to more complicated systems than this one.
 
 # Part 3 — Case study: flowing through an ecosystem
 
@@ -957,6 +959,7 @@ Both models use a log link, so each coefficient is a log-rate-ratio and their **
 
 ```{r}
 #| label: frontdoor-bootstrap
+#| message: false
 b_zoo <- fixef(mod_zooplankton)$cond["pondweed_density"]
 b_perch <- fixef(mod_perch)$cond["zooplankton"]
 frontdoor_coef <- b_zoo * b_perch

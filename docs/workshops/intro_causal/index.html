@@ -950,6 +950,7 @@ $open
 <li><code>mod_mediator</code>: fragmentation → insects (elevation closes the backdoor)</li>
 <li><code>mod_outcome</code>: direct effects of fragmentation <strong>and</strong> insects on birds</li>
 </ul>
+<p>This is essentially what <strong>structural equation models (SEMs)</strong> do — fitting linked equations for each causal step — though we won’t cover the full SEM machinery here.</p>
 </section>
 <section id="fragmentation-insects" class="slide level2 fig-slide">
 <h2>Fragmentation → insects</h2>
@@ -1029,7 +1030,7 @@ $open
 </details>
 
 </div>
-<img data-src="index_files/figure-revealjs/unnamed-chunk-27-1.png" width="768" class="r-stretch"><p>The colored segment: the slice of the insect → bird curve that fragmentation actually moves us along.</p>
+<img data-src="index_files/figure-revealjs/unnamed-chunk-27-1.png" width="768" class="r-stretch"><p>The colored segment: the slice of the insect → bird curve that fragmentation actually moves us along. Because fragmentation is not the sole cause of insect abundance, it doesn’t predict all of insect abundance, so its indirect effect is tempered compared to the direct effect of insect abundance.</p>
 </section>
 <section id="the-total-effect" class="slide level2">
 <h2>The total effect</h2>
@@ -1136,6 +1137,7 @@ $open
 <li>Indirect effects can be visualized by <strong>chaining</strong> predictions: exposure → mediator model → outcome model</li>
 <li>Backdoor paths still have to be closed for every estimand — let <code>adjustmentSets()</code> check your reasoning</li>
 </ol>
+<p><em>Further reading: a full manuscript and real-world case studies on this method of visualizing indirect effects are available at <a href="https://abushbeaupre.github.io/indirect_viz/">abushbeaupre.github.io/indirect_viz</a>.</em></p>
 </section></section>
 <section>
 <section id="part-3-case-study-flowing-through-an-ecosystem" class="title-slide slide level1 center">

@@ -15,15 +15,11 @@ format:
     fig-height: 7
     out-width: "100%"
 ---
-types of effects
-DAGs
-model selection vs DAGS
-confounding
-g-computation
-counterfactuals
-propensity scores
 
-https://royalsocietypublishing.org/rspb/article/292/2051/20250963/234733/Let-s-DAG-in-how-directed-acyclic-graphs-can-help  
+# Introduction
+ In this post, I will cover the basics of causal inference in ecology, including the use of directed acyclic graphs (DAGs)[^dag] to represent causal relationships, common issues regarding model selection, and the role of confounding variables[^confounder]. We will also cover effect types such as direct[^direct-effect], indirect[^indirect-effect], total[^total-effect], and average causal effects[^average-causal-effect]. The intention is to help develop causal thinking into our quantitative analyses.
+
+ ## Setup
 ```{r}
 #| output: false
 #| warning: false
@@ -106,15 +102,13 @@ update_geom_defaults("point", list(shape = 1, size = 3, alpha = 0.8, color = "wh
 options(marginaleffects_safe = FALSE)
 
 set.seed(333)
-```
-
-In this post, I will cover the basics of causal inference in ecology, including the use of directed acyclic graphs (DAGs)[^dag] to represent causal relationships, common issues regarding model selection, and the role of confounding variables[^confounder]. We will also cover effect types such as direct[^direct-effect], indirect[^indirect-effect], total[^total-effect], and average causal effects[^average-causal-effect]. The intention is to help develop causal thinking into our quantitative analyses. 
+``` 
 
 First off, let's define different research objectives. One objective may be to explore a dataset to understand the relationships between variables. One may be interested in looking at how certain variables affect a certain response variable in order to generate new hypotheses about a given phenomenon. This kind of objective is often termed "exploratory analyses" and is often thought of as not needing causal thinking about the mechanisms of a given system which I would argue is completely wrong; how can we generate hypotheses from observed relationships without thinking about causes and their effects? Another objective may be to predict a response variable based on a set of predictor variables. For example, we may want to predict the distribution of a given species for a given set of predictor variable. In this case, it may not be necessary to understand the causal relationships leading to how a species is distributed across a landscape but thinking causally about what affects a species distribution may help us in determining what predictor variables to include in our model. Finally, we may be interested in estimating the causal effect[^causal-effect] of a given variable on a response variable. In this case, we are interested in understanding how a change in a given variable affects a response variable while holding all other variables constant. This is often the most difficult objective to achieve and requires careful consideration of the causal relationships between variables. In all cases, thinking causally about the relationships between variables is beneficial.
 
 A causal effect is often thought of as the effect of a treatment[^treatment] on an outcome[^outcome] in the context of a randomized trial[^randomized-trial]. For example, we may be interested in the effect of a given fertilizer on plant growth. In this case, the fertilizer is the treatment and plant growth is the outcome. If our study is well designed, we can estimate the causal effect of the fertilizer on plant growth by comparing the growth of plants that received the fertilizer to those that did not. However, in many cases, we are interested in estimating causal effects from observational data[^observational-data] where we do not have control over the treatment assignment. In these cases, we need to be careful about confounding variables that may affect both the treatment and the outcome. For example, if we are interested in the effect of a given fertilizer on plant growth but we do not control for soil quality, we may find that plants that received the fertilizer grew better than those that did not, but this may be due to differences in soil quality rather than the effect of the fertilizer. In this case, soil quality is a confounding variable that needs to be accounted for in our analysis.
 
-The foundation of this post is heavily inspired by Richard McElreath's Statistical Rethinking course (LINK). However, I do not assume that he would necessarily agree with everything I mention.
+The foundation of this post is heavily inspired by Richard McElreath's Statistical Rethinking course (https://www.youtube.com/playlist?list=PLDcUM9US4XdNOlqSyhe38US8mFgmqzI14). However, I do not assume that he would necessarily agree with everything I mention.
 
 One of the hallmarks of causal inference is the use of Directed Acyclic Graphs (DAGs) which are a graphical representation of causal assumptions in which variables are connected by arrows denoting hypothesized causal relationships. DAGs are used to clarify assumptions, identify potential sources of bias, and determine which variables should be controlled for when estimating causal effects. A DAG should be viewed as a formal representation of biological knowledge rather than a summary of measured variables. The process begins by clearly identifying the causal question of interest, including the exposure[^exposure], outcome, and any plausible mediating variables[^mediator]. Variables are then added based on ecological theory, previous empirical studies, expert knowledge, and natural-history information.
 
@@ -122,11 +116,13 @@ Arrows should represent hypothesized causal relationships rather than statistica
 
 Once drafted, the DAG should be checked for logical and biological consistency. Directed cycles are not permitted, temporal ordering should be respected, and major hypothesized causes relevant to the research question should be represented. Importantly, variables should not be included solely because they were measured, nor should causal relationships be omitted simply because relevant data are unavailable.
 
-The primary purpose of a DAG is not to prove causation but rather to make causal assumptions explicit. These assumptions can then be used to determine which variables should be controlled for when estimating total effects, direct effects, or indirect effects. Readers interested in more comprehensive treatments of DAG construction are referred to Pearl et al. (2016), Shipley (2016) and Arif & MacNeil (2023).
+The primary purpose of a DAG is not to prove causation but rather to make causal assumptions explicit. These assumptions can then be used to determine which variables should be controlled for when estimating total effects, direct effects, or indirect effects. Readers interested in more comprehensive treatments of DAG construction are referred to Pearl et al. (2016), Shipley (2026) and Arif & MacNeil (2023).
 
 An example DAG may look like this:
 
 ```{r}
+#| echo: false
+#| message: false
 dagify(
   perch_abun ~ zooplankton + water_depth + seepage,
   zooplankton ~ pondweed_density,
@@ -159,6 +155,8 @@ As McElreath teaches, we only need to know the four "elemental confounds"[^eleme
 The DAG below represents the data-generating process[^data-generating-process] we are about to simulate: Z is a common cause[^fork] of both X and Y, but X has no causal effect on Y at all. Any association we observe between X and Y is therefore entirely attributable to confounding by Z.
 
 ```{r}
+#| echo: false
+#| message: false
 dag_pure_fork <- dagify(
   Y ~ Z,
   X ~ Z,
@@ -172,6 +170,8 @@ plot_dag(dag_pure_fork)
 Let's add some ecology to this. Suppose that we measure bird migration arrival dates, spring ephemeral flowering dates and spring temperature. Suppose also that these birds don't eat the insects that visit the flowers such that there is no causal link between spring ephemeral flowering dates and migratory bird arrival. 
 
 ```{r}
+#| echo: false
+#| message: false
 dag_eco_fork <- dagify(
   bird_arrival ~ temperature,
   flowering ~ temperature,
@@ -232,6 +232,8 @@ We can see that in mod_fork_1, the effect of flowering on bird_arrival is differ
 The next elemental confound is the pipe[^pipe]. In this case, the exposure (variable for which we want a causal effect) causes an outcome (the response variable) through its effect on a mediator. For example, the frequency at which bird parents feed their chicks increases chick mass which in turn increases fledging probability.
   
 ```{r}
+#| echo: false
+#| message: false
 dag_pipe <- dagify(
   chick_mass ~ feed_freq,
   fledge_prob ~ chick_mass,
@@ -290,6 +292,8 @@ The collider[^collider] and descendent (the next elemental confound) are two con
 Suppose a situation in which we are interested in bee gut parasite infections. We might ask do deeper flower corollas harbor more parasites or force bees into different handling behaviors that increase infection probability? Because catching bees mid-air is hard, field ecologists often sample flowers with high visitation activity to net bees efficiently, or control for visitation rate in a regression of infection status on flower depth. However, deeper flowers hold larger nectar volumes, attracting more foraging visits and parasite-infected bees suffer energetic stress and impaired motor learning, reducing their foraging visitation rate. A DAG in which corolla depth has no effect on flower visitation (as an extreme example) would look like this:
 
 ```{r}
+#| echo: false
+#| message: false
 dag_collider <- dagify(
   flower_visitation ~ corolla_depth,
   flower_visitation ~ gut_parasite,
@@ -373,6 +377,8 @@ The fourth elemental confound is the descendant[^descendant]. As its name sugges
 Let's keep with the previous example and add some complexity.
 
 ```{r}
+#| echo: false
+#| message: false
 dag_descendent_collider <- dagify(
   flower_visitation ~ corolla_depth,
   flower_visitation ~ gut_parasite,
@@ -403,16 +409,16 @@ Let's compare the predicted effect of corolla depth on gut parasite presence acr
 ```{r}
 bind_rows(
   avg_predictions(mod_collider1, variables = "corolla_depth") |>
-    mutate(model = "Controlling for collider\n(flower visitation)"),
+    mutate(model = "Collider"),
   avg_predictions(mod_descendent1, variables = "corolla_depth") |>
-    mutate(model = "Controlling for descendant\n(seed set)"),
+    mutate(model = "Descendant"),
   avg_predictions(mod_collider2, variables = "corolla_depth") |>
-    mutate(model = "Not controlling")
+    mutate(model = "Nothing")
 ) |>
   ggplot(aes(corolla_depth, estimate, color = model, fill = model)) +
   geom_ribbon(aes(ymin = conf.low, ymax = conf.high), color = NA, alpha = 0.15) +
   geom_line(linewidth = 2, lineend = "round") +
-  labs(y = "Gut parasite presence", color = "Model", fill = "Model",
+  labs(y = "Gut parasite presence", color = "Model controling for", fill = "Model controling for",
        title = "Predicted effect of corolla depth\non gut parasite presence") +
   black_theme
 ```
@@ -434,11 +440,13 @@ The practical upshot is that the same action, conditioning on a variable, can ei
 
 # Going with the flow: total, direct and indirect effects
 
-So far we've only asked whether an association between two variables is real or spurious. But when a variable truly causes an outcome, that effect can travel along more than one path at once: directly, or indirectly through a mediator. Let's work through an ecological example, continuing with a pipe structure, but keeping track of the direct and indirect pieces separately rather than just blocking or unblocking the pipe.
+So far we've only asked whether an association between two variables is real or spurious. But when a variable truly causes an outcome, that effect can travel along more than one path at once: directly, or indirectly through a mediator. Let's work through an example, continuing with a pipe structure, but keeping track of the direct and indirect pieces separately rather than just blocking or unblocking the pipe.
 
 Suppose we're studying generalist birds in a fragmented landscape. Habitat fragmentation can affect bird presence directly (e.g. edge habitat offering more nesting opportunities for a generalist) and indirectly, by boosting insect abundance, a food source, perhaps because fragmented edges favor insect-friendly vegetation. Elevation is a confounder of fragmentation and insect abundance, both of which tend to decline at higher elevations in this hypothetical system; critically, elevation has no direct effect on bird presence once fragmentation and insect abundance are accounted for, since this is a generalist species unaffected by elevation itself.
 
 ```{r}
+#| echo: false
+#| message: false
 dag_mediation <- dagify(
   insect_abundance ~ fragmentation + elevation,
   bird_presence ~ fragmentation + insect_abundance,
@@ -454,7 +462,7 @@ dag_mediation <- dagify(
 plot_dag(dag_mediation)
 ```
 
-Fragmentation is therefore both a confounded exposure (elevation sits upstream of it) and a pipe into bird presence, split into a direct arrow and an indirect one running through insect abundance. We simulate accordingly, keeping the variable names generic (`C`, `E`, `M`, `O`) to match the DAG's roles of confounder, exposure, mediator and outcome:
+Fragmentation is therefore both a confounded exposure (elevation sits upstream of it) and a pipe into bird presence, split into a direct arrow and an indirect one running through insect abundance. We simulate accordingly.
 
 ```{r}
 n_med <- 3000
@@ -472,7 +480,7 @@ mediation_data <- tibble(
 )
 ```
 
-We need two models to tease apart the two paths: one for the mediator (insect abundance) as a function of fragmentation and elevation, and one for the outcome (bird presence) as a function of both fragmentation and insect abundance.
+We need two models to tease apart the two paths: one for the mediator (insect abundance) as a function of fragmentation and elevation, and one for the outcome (bird presence) as a function of both fragmentation and insect abundance. This approach is essentially what structural equation models do. There are however many details to SEMs that will not be covered here and I won't claim that this is an SEM.
 
 ```{r}
 mod_mediator <- glmmTMB(insect_abundance ~ fragmentation + elevation, family = poisson, data = mediation_data)
@@ -556,12 +564,14 @@ p_bird_insect +
   theme(legend.position = "bottom", legend.direction = "horizontal")
 ```
 
+The white-to-red line show the indirect effect of fragmentation on bird presence through insect abundance. As fragmentation is not the sole cause of insect abundance, it does not predict all of insect abundance and so, its indirect effect is tampered compared to the direct effect of insect abundance.
+
 Both the direct path and the mediated path push bird presence up as fragmentation increases: directly through whatever mechanism skips insects entirely, indirectly through the boost in insect prey. Neither path alone is "the" effect of fragmentation; the total effect on bird presence is their sum.
 
-To get the total effect of fragmentation, we remove the mediator from the model entirely. This leaves the pipe through insect abundance open, so the fitted effect of fragmentation now combines both the direct path and the indirect path running through insect abundance.
+To get the total effect of fragmentation, we remove the mediator from the model entirely. This leaves the pipe through insect abundance open, so the fitted effect of fragmentation now combines both the direct path and the indirect path running through insect abundance. But hold up! As we are not controling for insect abundance, elevation is a confounder between fragmentation and bird presence - the resting state of insect abundance (the mediator) is to be open so it lets information flow from elevation to bird presence.
 
 ```{r}
-mod_total <- glmmTMB(bird_presence ~ fragmentation, family = binomial, data = mediation_data)
+mod_total <- glmmTMB(bird_presence ~ fragmentation + elevation, family = binomial, data = mediation_data)
 summary(mod_total)
 ```
 
@@ -604,9 +614,13 @@ p_indirect <- p_bird_insect +
 
 The total effect curve rises more steeply with fragmentation than the direct effect alone, since it is folding in the extra boost that flows through insect abundance. This illustrates why it matters which effect a model actually estimates: controlling for the mediator isolates the direct effect, leaving the indirect contribution out of the picture, whereas omitting the mediator recovers the total effect but obscures the mechanism driving it.
 
+Shameless plug: If the reader is interested in this method of visualizing indirect effects, you are welcome to visit the website that hosts the manuscript describing the method and real world case studies (that are way more complicated than this one) in which the method was used. https://abushbeaupre.github.io/indirect_viz/ 
+
 # Flowing through an ecosystem: a case study
 
 ```{r}
+#| echo: false
+#| message: false
 set.seed(333)
 n <- 600
 tibble(
@@ -624,6 +638,8 @@ tibble(
 In this case study, we will go through an analysis workflow to quantify and describe various causal pathways within a given system. We are interested in how submerged pondweed density affects juvenile yellow perch abundance. Our proposed mechanism is that dense macrophyte beds provide complex three-dimensional habitat that supports high densities of epiphytic and littoral crustacean zooplankton compared to bare sediment. Because larval and age-0 yellow perch rely on abundant zooplankton to grow rapidly past predation size thresholds during their first summer, higher zooplankton availability directly increases juvenile survival. Here is the start of the DAG:
 
 ```{r}
+#| echo: false
+#| message: false
 dagify(
   perch_abun ~ zooplankton,
   zooplankton ~ pondweed_density,
@@ -642,6 +658,8 @@ If our estimand is the *total* effect of pondweed density on perch abundance, co
 Before we fit these models, we need to take more time to think about the rest of the causal structure within our system.In real lakes, pondweed density is not distributed randomly across depth gradients. Underwater light attenuates exponentially with depth, restricting dense rooted pondweed beds to shallow littoral benches. Simultaneously, shallow nearshore zones physically exclude large, deep-water piscivores (such as adult northern pike and walleye), providing bathymetric refuge that directly boosts juvenile perch survival.
 
 ```{r}
+#| echo: false
+#| message: false
 dagify(
   perch_abun ~ zooplankton + water_depth,
   zooplankton ~ pondweed_density,
@@ -661,6 +679,8 @@ Now, if we want the total effect of pondweed density on juvenile perch abundance
 But wait, there's more! Even at identical water depths, littoral zones vary due to an unmeasured hydrogeological process: diffuse groundwater nutrient and thermal seepage. Subsurface groundwater discharge delivers dissolved phosphorus, nitrate, and inorganic carbon directly into lakebed sediments, stimulating localized pondweed proliferation. At the same time, cold groundwater upwelling creates localized thermal micro-refugia that protect juvenile fish from lethal heat stress during midsummer heatwaves.
 
 ```{r}
+#| echo: false
+#| message: false
 dagify(
   perch_abun ~ zooplankton + water_depth + seepage,
   zooplankton ~ pondweed_density,
@@ -678,6 +698,8 @@ dagify(
 We would thus want to control for seepage as it is a confounder. Seepage itself, however, is difficult to measure directly so we choose not to do so. This thus converts seepage to a *latent* variable[^latent-variable] - a variable that exists but is unmeasured directly. Instead, we figure that a proxy[^proxy-variable] that would be more easily measured in our sampling protocol is the count of external black-spot lesions on juvenile perch which are formed by black dermal cysts of the trematode *Uvulifer ambloplitis*. Planorbid snails (*Helisoma spp.*), are the obligate intermediate host that sheds infectious cercariae at a rate that is governed by local thermal regimes. We figure that this parasite's load is a direct descedent of seepage and could therefore close the biasing path[^biasing-path] of pondweed density <- seepage -> juvenile perch abundance. 
 
 ```{r}
+#| echo: false
+#| message: false
 dagify(
   perch_abun ~ zooplankton + water_depth + seepage,
   zooplankton ~ pondweed_density,
@@ -715,6 +737,8 @@ Great, we see that juvenile perch abundance increases with pondweed density. We 
 A few months later, we receive an email from a colleague that has actually spent the time looking over our DAG and is aware of collider biases. This colleague suggests that since submerged plants harbor planorbid snails, and higher local juvenile yellow perch survival and schooling density increase host–parasite encounter rates (plus the fact that black-spot cysts are non-lethal to yellow perch), parasite load is actually also a collider between pondweed density and juvenile perch abundance. In its natural state, the collider stays closed and thus blocks information flow between the two variables. However, once we control for it, we open up the gates of information flow and thus induce a spurious association between the variables. 
 
 ```{r}
+#| echo: false
+#| message: false
 dagify(
   perch_abun ~ zooplankton + water_depth + seepage,
   zooplankton ~ pondweed_density,
@@ -737,6 +761,8 @@ In our attempt to close the backdoor path[^backdoor-path] of pondweed_density <-
 Luckily, we are living in a world where we can turn back the clock to the experimental design stage of our study and rethink about how we can close the backdoor path of seepage. Because measuring volumetric groundwater seepage directly across an entire shoreline requires specialized seepage meters, ecologists routinely drop a handheld multiparameter sonde at each survey quadrat to calculate a Lakebed Seepage Index —combining benthic specific conductance (in μS/cm at 25°C, reflecting mineral-rich groundwater) with the sediment–water temperature differential (reflecting cool upwelling). Because this composite hydrogeological index tracks the underlying groundwater discharge flux without directly altering plant physiology or fish survival within normal freshwater ranges (100–350 μS/cm), the index acts as a clean indicator of seepage.
 
 ```{r}
+#| echo: false
+#| message: false
 dagify(
   perch_abun ~ zooplankton + water_depth + seepage,
   zooplankton ~ pondweed_density,
@@ -792,6 +818,8 @@ We have now effectively closed the backdoor path using a better indicator variab
 An alternative fix
 
 ```{r}
+#| echo: false
+#| message: false
 dagify(
   perch_abun ~ zooplankton + water_depth + seepage,
   zooplankton ~ pondweed_density,
@@ -810,18 +838,19 @@ dagify(
 ```
 Let's suppose that we could not return in the past and also suppose that the above DAG is true, making the (rather strong) assumptions that water depth and seepage does not directly affect zooplankton abundance. We could obtain an unbiased estimate of the total effect of pondweed density on juvenile perch abundance using the frontdoor criterion[^frontdoor-criterion]. This consists of breaking down the path between pondweed density and perch abundance by estimating the effect of pondweed density on zooplankton abundance and the effect of zooplankton on juvenile perch abundance. Because there are no open backdoor paths between these two sets of variables, we can estimate those relationships without bias and then combine the two relationships to obtain the effect of pondweed density on juvenile perch abundance.
 
-Avoiding the backdoor by going through the frontdoor
+## Avoiding the backdoor by going through the frontdoor
 
 ```{r}
 mod_zooplankton <- glmmTMB(zooplankton ~ pondweed_density, family = poisson(link = "log"), data = exercise_data)
 mod_perch <-  glmmTMB(perch_abun ~ zooplankton, family = poisson(link = "log"), data = exercise_data)
 ```
 
-The frontdoor criterion combines these two unbiased pieces (pondweed density -> zooplankton, and zooplankton -> perch abundance) into a single total effect of pondweed density on perch abundance. Because both models use a log link, the coefficients are each log-rate-ratios, so the *product* of the two coefficients gives the total effect of pondweed density on perch abundance on the log scale: each one-unit increase in pondweed density multiplies zooplankton abundance by $e^{\beta_1}$, which in turn multiplies perch abundance by $e^{\beta_2}$, so the combined multiplicative effect is $e^{\beta_1 \beta_2 \cdot \text{pondweed\_density}}$.
+The frontdoor criterion combines these two unbiased pieces (pondweed density -> zooplankton, and zooplankton -> perch abundance) into a single total effect of pondweed density on perch abundance. Because both models use a log link, the coefficients are each log-rate-ratios, so the *product* of the two coefficients gives the total effect of pondweed density on perch abundance on the log scale: each one-unit increase in pondweed density multiplies zooplankton abundance by $e^{\beta_1}$, which in turn multiplies perch abundance by $e^{\beta_2}$, so the combined multiplicative effect is $e^{\beta_1 \beta_2 \cdot \text{pondweed\_density}}$. Note that this calculation is only possible because both regressions use the same link function. Things would be different if they did not and I think I will cover this in another post.
 
 We get a confidence interval for this product via a nonparametric bootstrap: resample the data with replacement, refit both models, and multiply their coefficients, repeating many times to build a distribution of the product.
 
 ```{r}
+#| message: false
 b_zoo <- fixef(mod_zooplankton)$cond["pondweed_density"]
 b_perch <- fixef(mod_perch)$cond["zooplankton"]
 frontdoor_coef <- b_zoo * b_perch
@@ -870,6 +899,7 @@ Any valid (reference pondweed density, reference perch abundance) pair anchors t
 $$\widehat{\text{perch\_abun}} = \overline{\text{perch\_abun}} \times e^{\hat\beta \,(\text{pondweed\_density} - \overline{\text{pondweed\_density}})}$$
 
 ```{r}
+#| message: false
 mean_perch <- mean(exercise_data$perch_abun)
 mean_pondweed <- mean(exercise_data$pondweed_density)
 pondweed_grid <- seq(min(exercise_data$pondweed_density), max(exercise_data$pondweed_density), length.out = 30)
@@ -914,11 +944,13 @@ bind_rows(frontdoor_curve, seepage_curve) |>
 
 As expected, the two predicted curves are now quite similar across the whole range of pondweed density, and the frontdoor interval is again noticeably narrower than the seepage-adjusted one for the reason discussed above.
 
-Adding to the DAG
+## Adding to the DAG
 
 To finish up our example, suppose that in many recreational lakes, municipalities or lake associations conduct early-season mechanical weed harvesting near shorelines, physically shearing macrophyte stems and reducing summer plant biomass. 
 
 ```{r}
+#| echo: false
+#| message: false
 dagify(
   perch_abun ~ zooplankton + water_depth + seepage,
   zooplankton ~ pondweed_density,
@@ -1057,12 +1089,14 @@ p_perch_zooplankton +
 
 We can now see that weed harvesting's indirect effect on perch abundance through pondweed density and zooplankton abundance in negligeable. We already knew this from the model that estimated the total effect of weed harvesting on perch abundance but this exercise has allowed us to target the mechanism behind that observed lack of effect. Although weed harvesting has a none zero average effect on pondweed density, its average effect is not large enough to meaningfully impact zooplankton abundance and thus affect juvenile perch abundance. Remember, from our DAG, there are other drivers of pondweed density that could have more meaningful downstream effects on juvenile perch abundance. 
 
-# Bonus tangeant: Colinearity and model selection
+# Bonus tangent: Colinearity and model selection
 
 
 Let's now simulate a dataset in which Z causes both X and Y and X has an effect on Y. The DAG below represents this data-generating process: Z remains a confounder of X and Y, but now X also has a genuine causal effect on Y. 
 
 ```{r}
+#| echo: false
+#| message: false
 dag_confound <- dagify(
   Y ~ X + Z,
   X ~ Z,
@@ -1209,6 +1243,8 @@ Collinearity between X and Z is not the only thing that affects the precision of
 The DAG for this scenario extends the one above by adding W1 and W2 as additional, independent causes of Y. Note that W1 and W2 point only into Y: they share no arrows with X or Z, which is precisely what makes them precision covariates rather than confounders.
 
 ```{r}
+#| echo: false
+#| message: false
 dag_precision <- dagify(
   Y ~ X + Z + W1 + W2,
   X ~ Z,
@@ -1330,6 +1366,22 @@ bind_rows(
 
 All three models retain Z and give estimates consistent with the true effect, but model A (no precision covariates) has the widest confidence interval, since it leaves all the variance due to W1-W5 unexplained in the residual. Model B, with all 30 candidate covariates, narrows the interval substantially, but does so by estimating 30 additional coefficients from only `r n` observations — a considerable overfitting risk in general, even where it happens to work out here. Model C, using only the covariates selected by forward AICc selection (which, in this simulation, recovers most of the 5 true covariates along with a few spurious ones, with Z and X forced in at every step), achieves comparable precision to model B while estimating far fewer parameters. This illustrates the tradeoff at the center of adding precision covariates: including candidates indiscriminately risks overfitting, while a principled, even if simple, selection step can recover most of the available precision gain with a considerably more parsimonious model — so long as that selection step is restricted to covariates whose inclusion does not depend on our causal assumptions, leaving variables like Z, whose role is determined by the DAG rather than by model fit, untouched.
 
+I would, however, not necessarily advise to use this method of variable selection in case it accidentaly opens up backdoor paths that were not anticipated. I leave this tangent in this post because I know of some research groups that highly emphasize model selection as a means of reducing model complexity to preserve parsimony.
+
+# Conclusion
+A lot of different information was included in this post. I would recommend spending some time with each concept and exploring the litterature on the topic. The most important takeaway though would be the fact that information flows through a system and there are a multitude of strategies to either reduce or increase this flow, depending on the research objectives.
+
+# Suggested reading/viewing
+Arel-Bundock, Vincent. 2026. Model to Meaning. CRC Press.
+Arel-Bundock, Vincent, Noah Greifer, and Andrew Heiss. 2024. ‘How to Interpret Statistical Models Using Marginaleffects for R and Python’. Journal of Statistical Software 111 (9). https://doi.org/10.18637/jss.v111.i09.
+Arif, Suchinta, and M. Aaron MacNeil. 2023. ‘Applying the Structural Causal Model Framework for Observational Causal Inference in Ecology’. Ecological Monographs 93 (1): e1554. https://doi.org/10.1002/ecm.1554.
+Cinelli, Carlos, Andrew Forney, and Judea Pearl. 2022. ‘A Crash Course in Good and Bad Controls’. SSRN Electronic Journal, ahead of print. https://doi.org/10.2139/ssrn.3689437.
+Pearl, Judea, Madelyn Glymour, and Nicholas P. Jewell. 2016. Causal Inference in Statistics. A Primer. John Wiley & Sons, Ltd.
+Shipley, Bill. 2026. Cause and Correlation in Biology. 3rd edn. Cambridge University Press.
+Siegel, Katherine, and Laura E. Dee. 2025. ‘Foundations and Future Directions for Causal Inference in Ecological Research’. Ecology Letters 28 (1): e70053. https://doi.org/10.1111/ele.700
+
+Statistical Rethinking: https://www.youtube.com/playlist?list=PLDcUM9US4XdNOlqSyhe38US8mFgmqzI14 
+
 [^dag]: A directed acyclic graph: a diagram of hypothesized causal relationships in which arrows point from causes to effects and no path loops back on itself.
 [^confounder]: A variable that causes both the exposure and the outcome, creating a spurious association between them unless it is controlled for.
 [^direct-effect]: The part of the exposure's effect on the outcome that does not pass through any measured mediator.
@@ -1366,114 +1418,4 @@ All three models retain Z and give estimates consistent with the true effect, bu
 [^collinearity]: Strong correlation among predictors, which inflates the uncertainty of their estimated effects without by itself biasing them.
 [^exogenous-variable]: A variable with no causes represented in the DAG (no arrows pointing into it).
 [^precision-covariate]: A cause of the outcome that is unrelated to the exposure, included to reduce residual variance and narrow confidence intervals without affecting bias.
-
-# Glossary
-
-**Activated state**
-: The behaviour of a variable once it is conditioned on (e.g. included in a model), which flips its resting state by blocking or opening the flow of information.
-
-**Adjustment set**
-: A set of variables that, when conditioned on, blocks all backdoor paths between exposure and outcome.
-
-**Ancestor**
-: A variable that causes another variable, directly or through a chain of arrows, in a DAG.
-
-**Average causal effect**
-: The causal effect of an exposure averaged over all units in a population, e.g. the mean difference in outcome if everyone versus no one were exposed.
-
-**Backdoor path**
-: A non-causal path between exposure and outcome that starts with an arrow pointing into the exposure.
-
-**Biasing path**
-: A non-causal path between exposure and outcome that, when open, creates a spurious association.
-
-**Causal effect**
-: The change in an outcome that would result from intervening to change another variable, all else being equal.
-
-**Collider**
-: A variable caused by two others ($X \rightarrow Z \leftarrow Y$), which blocks information flow unless it is conditioned on.
-
-**Collider bias**
-: A spurious association between two variables created by conditioning on, or selectively sampling by, a common effect of both.
-
-**Collinearity**
-: Strong correlation among predictors, which inflates the uncertainty of their estimated effects without by itself biasing them.
-
-**Conditioning**
-: Accounting for a variable's value, e.g. by including it in a regression, stratifying on it, or sampling based on it.
-
-**Confounder**
-: A variable that causes both the exposure and the outcome, creating a spurious association between them unless it is controlled for.
-
-**Data-generating process**
-: The true causal mechanism that produces the observed data, which a DAG attempts to represent.
-
-**Descendant**
-: A variable caused by another variable, so that conditioning on it partially conditions on that ancestor.
-
-**Directed acyclic graph (DAG)**
-: A diagram of hypothesized causal relationships in which arrows point from causes to effects and no path loops back on itself.
-
-**Direct effect**
-: The part of the exposure's effect on the outcome that does not pass through any measured mediator.
-
-**Elemental confounds**
-: The four basic three-variable structures (fork, pipe, collider and descendant) from which every DAG can be built.
-
-**Estimand**
-: The precise quantity, such as a specific causal effect, that an analysis aims to estimate.
-
-**Exogenous variable**
-: A variable with no causes represented in the DAG (no arrows pointing into it).
-
-**Exposure**
-: The variable whose causal effect on the outcome we want to estimate.
-
-**Fork (common cause)**
-: A structure in which one variable is a common cause of two others ($X \leftarrow Z \rightarrow Y$), inducing an association between them.
-
-**Frontdoor criterion**
-: A strategy that recovers an exposure's effect despite unmeasured confounding by chaining unconfounded estimates of exposure→mediator and mediator→outcome.
-
-**Indirect effect**
-: The part of the exposure's effect on the outcome that is transmitted through one or more mediators.
-
-**Latent variable**
-: A variable that exists in the causal system but is not directly measured.
-
-**Mediator**
-: A variable that lies on a causal path between exposure and outcome, transmitting part of the exposure's effect.
-
-**Minimal adjustment set**
-: The smallest set of variables that must be conditioned on to block all backdoor paths without opening new biasing paths.
-
-**Observational data**
-: Data collected without the researcher controlling which units receive the exposure, so confounding must be addressed analytically.
-
-**Outcome**
-: The response variable whose causal dependence on the exposure we want to estimate.
-
-**Pipe (chain)**
-: A structure in which the exposure affects the outcome through an intermediate variable ($X \rightarrow Z \rightarrow Y$).
-
-**Precision covariate**
-: A cause of the outcome that is unrelated to the exposure, included to reduce residual variance and narrow confidence intervals without affecting bias.
-
-**Proxy variable**
-: A measured variable used as a stand-in for an unmeasured one, typically because it is caused by (a descendant of) that variable.
-
-**Randomized trial**
-: A study in which treatment is assigned at random, so that, on average, no other variable can cause both treatment and outcome.
-
-**Resting state**
-: The behaviour of a variable when it is not conditioned on: forks, pipes and their descendants let information flow, while colliders block it.
-
-**Structural equation modeling (SEM)**
-: A framework that fits multiple linked regression equations simultaneously to estimate networks of causal paths, often including latent variables.
-
-**Total effect**
-: The overall effect of the exposure on the outcome, combining all direct and indirect causal paths.
-
-**Treatment**
-: The variable whose value is deliberately manipulated or assigned in a study, often used interchangeably with exposure.
 

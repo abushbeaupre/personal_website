@@ -939,7 +939,7 @@ window.Quarto = {
 </section>
 <section id="two-models" class="level2">
 <h2 class="anchored" data-anchor-id="two-models">Two models</h2>
-<p>We need one model for the mediator (insects, as a function of fragmentation and elevation, which closes the backdoor through elevation) and one for the outcome (birds, as a function of fragmentation and insects).</p>
+<p>We need one model for the mediator (insects, as a function of fragmentation and elevation, which closes the backdoor through elevation) and one for the outcome (birds, as a function of fragmentation and insects). This approach is essentially what <strong>structural equation models (SEMs)</strong> do — fitting multiple linked regression equations to estimate a network of causal paths — though there are many SEM details we won’t cover here, and this two-model approach shouldn’t be mistaken for a full SEM.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>mod_mediator <span class="ot">&lt;-</span> <span class="fu">glmmTMB</span>(insect_abundance <span class="sc">~</span> fragmentation <span class="sc">+</span> elevation, <span class="at">family =</span> poisson, <span class="at">data =</span> mediation_data)</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>mod_outcome <span class="ot">&lt;-</span> <span class="fu">glmmTMB</span>(bird_presence <span class="sc">~</span> fragmentation <span class="sc">+</span> insect_abundance, <span class="at">family =</span> binomial, <span class="at">data =</span> mediation_data)</span>
@@ -1065,7 +1065,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
 </div>
-<p>The colored segment is the slice of the insect → bird curve that fragmentation actually moves us along.</p>
+<p>The colored segment is the slice of the insect → bird curve that fragmentation actually moves us along. Because fragmentation is not the sole cause of insect abundance, it doesn’t predict all of insect abundance, so its indirect effect is tempered compared to the direct effect of insect abundance.</p>
 </section>
 <section id="the-total-effect" class="level2">
 <h2 class="anchored" data-anchor-id="the-total-effect">The total effect</h2>
@@ -1130,6 +1130,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <li>Indirect effects can be visualized by <strong>chaining</strong> predictions: exposure → mediator model → outcome model</li>
 <li>Backdoor paths still have to be closed for every estimand — let <code>adjustmentSets()</code> check your reasoning</li>
 </ol>
+<p>A full manuscript and real-world case studies on this method of visualizing indirect effects are available at <a href="https://abushbeaupre.github.io/indirect_viz/">abushbeaupre.github.io/indirect_viz</a>, if you’d like to see it applied to more complicated systems than this one.</p>
 </section>
 </section>
 <section id="part-3-case-study-flowing-through-an-ecosystem" class="level1">

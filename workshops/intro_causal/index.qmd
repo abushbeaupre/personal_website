@@ -629,6 +629,8 @@ mod_outcome <- glmmTMB(bird_presence ~ fragmentation + insect_abundance, family 
 - `mod_mediator`: fragmentation → insects (elevation closes the backdoor)
 - `mod_outcome`: direct effects of fragmentation **and** insects on birds
 
+This is essentially what **structural equation models (SEMs)** do — fitting linked equations for each causal step — though we won't cover the full SEM machinery here.
+
 ## Fragmentation → insects {.fig-slide}
 
 ```{r}
@@ -698,7 +700,7 @@ p_bird_insect +
   theme(legend.position = "bottom", legend.direction = "horizontal")
 ```
 
-The colored segment: the slice of the insect → bird curve that fragmentation actually moves us along.
+The colored segment: the slice of the insect → bird curve that fragmentation actually moves us along. Because fragmentation is not the sole cause of insect abundance, it doesn't predict all of insect abundance, so its indirect effect is tempered compared to the direct effect of insect abundance.
 
 ## The total effect
 
@@ -782,6 +784,8 @@ Elevation opens a backdoor (fragmentation ← elevation → insects → birds): 
 2.  The estimand determines the model: condition on the mediator for the **direct** effect, leave it out for the **total**
 3.  Indirect effects can be visualized by **chaining** predictions: exposure → mediator model → outcome model
 4.  Backdoor paths still have to be closed for every estimand — let `adjustmentSets()` check your reasoning
+
+*Further reading: a full manuscript and real-world case studies on this method of visualizing indirect effects are available at [abushbeaupre.github.io/indirect_viz](https://abushbeaupre.github.io/indirect_viz/).*
 
 # Part 3 — Case study: flowing through an ecosystem
 
@@ -1050,6 +1054,7 @@ Both legs are log-rate-ratios → their **product** is the total effect on the l
 ## Frontdoor: bootstrap CI
 
 ```{r}
+#| message: false
 set.seed(2671)
 n_boot <- 2000
 boot_product <- map_dbl(1:n_boot, function(i) {
