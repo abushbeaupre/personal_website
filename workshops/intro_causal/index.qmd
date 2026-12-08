@@ -3,7 +3,7 @@ title: "Introduction to Causal Inference in Ecology"
 subtitle: "DAGs, the four elemental confounds, direct/indirect/total effects, and adjustment sets for ecological data analysis"
 author: "Allen Bush-Beaupré"
 date: 12-07-2026
-image: workshop_announcement.png
+image: extending-glms.png
 categories: [tutorial, causal inference, DAGs, marginaleffects, glmm, statistics, R, workshop]
 format:
   revealjs:

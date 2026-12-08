@@ -28,28 +28,21 @@
   overflow-x: auto;
 }
 
-/* On slides that also show a figure, the code is collapsed by default
-   (via `#| code-fold: true` on the chunk) so the plot gets nearly the
-   full slide. When expanded, cap the code so it doesn't push the figure
-   off-slide, but keep it the same size as regular slide text (reveal's
-   default body text is ~32-36px) rather than shrinking it further. Add
-   class="fig-slide" to the slide heading (e.g. `## Title {.fig-slide}`)
-   for any slide whose code chunk produces a plot. */
-.reveal .slide.fig-slide div.sourceCode pre,
-.reveal .slide.fig-slide div.sourceCode pre code {
-  font-size: 24px;
-  line-height: 1.15;
-}
-
+/* On slides that also show a figure, hide the code entirely (folded code
+   block + its "Code" disclosure triangle) so the plot gets the whole
+   slide. Add class="fig-slide" to the slide heading (e.g.
+   `## Title {.fig-slide}`) for any slide whose code chunk produces a
+   plot. */
 .reveal .slide.fig-slide details[class="code-fold"] {
-  max-height: 30vh;
-  overflow-y: auto;
+  display: none;
 }
 
 .reveal .slide.fig-slide .cell {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
+  width: 100%;
 }
 
 /* Quarto/pandoc emits figures as plain <img class="r-stretch"> with no
@@ -58,14 +51,16 @@
    target. reveal.js's r-stretch plugin also sets inline width/height via
    JS at runtime based on available space, which is why figures were
    ending up at different visual sizes depending on how much vertical
-   room the code block above them left. Force every figure to the same
-   fixed height regardless of that JS, using !important to win over the
-   inline style. */
+   room the code block above them left. Force every figure to a large,
+   fixed, centered size regardless of that JS, using !important to win
+   over the inline style. */
 .reveal .slide.fig-slide img.r-stretch {
-  height: 45vh !important;
+  display: block;
+  height: 70vh !important;
   width: auto !important;
-  max-width: 100% !important;
+  max-width: 95% !important;
   max-height: none !important;
+  margin: 0 auto !important;
 }
 
 /* Dedicated slides for a single printed table (predictions()/slopes()/
