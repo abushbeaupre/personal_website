@@ -200,9 +200,11 @@
   </style>
 <meta property="og:title" content="Introduction to Causal Inference in Ecology – Allen Bush-Beaupré">
 <meta property="og:description" content="Research Scientist in ecological statistics and agricultural entomology at Université de Sherbrooke. Research in integrated pest management, statistical modeling, and reproducible science.">
-<meta property="og:image" content="https://www.allenbushbeaupre.com/workshops/intro_causal/workshop_announcement.png">
+<meta property="og:image" content="https://www.allenbushbeaupre.com/workshops/intro_causal/extending-glms.png">
 <meta property="og:site_name" content="Allen Bush-Beaupré">
 <meta property="og:locale" content="en_US">
+<meta property="og:image:height" content="400">
+<meta property="og:image:width" content="1000">
 </head>
 <body class="quarto-dark">
   <div class="reveal">
@@ -1607,7 +1609,8 @@ $open
 <span id="cb65-12"><a aria-label="12"></a>  <span class="fu">geom_pointrange</span>(<span class="at">color =</span> <span class="st">"white"</span>, <span class="at">linewidth =</span> <span class="dv">2</span>, <span class="at">lineend =</span> <span class="st">"round"</span>, <span class="at">size =</span> <span class="dv">2</span>, <span class="at">pch =</span> <span class="dv">21</span>, <span class="at">stroke =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
 <span id="cb65-13"><a aria-label="13"></a>    <span class="fu">labs</span>(<span class="at">y =</span> <span class="cn">NULL</span>, <span class="at">x =</span> <span class="st">"Average multiplicative difference in mean perch abundance"</span>) <span class="sc">+</span></span>
 <span id="cb65-14"><a aria-label="14"></a>    <span class="fu">theme</span>(<span class="at">axis.text.y =</span> <span class="fu">element_blank</span>(),</span>
-<span id="cb65-15"><a aria-label="15"></a>          <span class="at">axis.line.y =</span> <span class="fu">element_blank</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb65-15"><a aria-label="15"></a>          <span class="at">axis.line.y =</span> <span class="fu">element_blank</span>()) <span class="sc">+</span></span>
+<span id="cb65-16"><a aria-label="16"></a>  <span class="fu">plot_layout</span>(<span class="at">ncol =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 
 </div>
@@ -1671,21 +1674,6 @@ $open
 <li>The <strong>frontdoor criterion</strong> can recover a total effect despite unmeasured confounding, via an unconfounded mediator</li>
 <li>For an <strong>exogenous</strong> treatment with no backdoor paths, the adjustment set is empty; chaining predictions explains <em>why</em> an effect is (or isn’t) there</li>
 </ol>
-</section></section>
-<section>
-<section id="bonus-collinearity-precision-covariates-and-model-selection" class="title-slide slide level1 center">
-<h1>Bonus — Collinearity, precision covariates and model selection</h1>
-
-</section>
-<section id="bonus-in-one-slide" class="slide level2 smaller">
-<h2>Bonus in one slide</h2>
-<ul>
-<li><strong>Collinearity</strong> between exposure and a confounder inflates uncertainty (high VIF) but does <strong>not</strong> bias the estimate. High VIF is <strong>not</strong> a reason to drop a confounder: omitting it costs <em>bias</em>, keeping it costs <em>precision</em></li>
-<li><strong>Precision covariates</strong>: causes of <span class="math inline">\(Y\)</span> unrelated to <span class="math inline">\(X\)</span> — not needed for unbiasedness, but they soak up residual variance and <strong>narrow</strong> the confidence interval</li>
-<li><strong>Model selection</strong> (e.g.&nbsp;forward AICc) may be used to choose among <em>precision covariates only</em>; confounders identified by the DAG are <strong>forced in</strong>, never selected out</li>
-<li>Never use AIC to choose between models that imply <strong>different causal assumptions</strong></li>
-</ul>
-<p>Simulations for all of this are in the <a href="../../posts/intro_causal/index.html">bonus section of the blog post</a>.</p>
 </section>
 <section id="exercise-6-homework" class="slide level2">
 <h2>Exercise 6 / Homework</h2>

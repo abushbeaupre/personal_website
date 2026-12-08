@@ -1,0 +1,177 @@
+---
+title: "Introduction à l'inférence causale en écologie — Document préparatoire"
+subtitle: "Installez les librairies et familiarisez-vous avec les outils avant notre rencontre"
+author: "Votre nom ici"
+date: 12-07-2026
+format:
+  html:
+    toc: true
+    code-fold: false
+execute:
+  echo: true
+  warning: false
+---
+
+## À quoi sert ce document
+
+Ceci est un **court document préparatoire** — veuillez le parcourir avant la séance. Il sert à deux choses seulement :
+
+1.  Préparer votre installation de `R` avec toutes les librairies dont nous aurons besoin, afin que le temps de l'atelier soit consacré à la réflexion causale, et non au dépannage d'installations.
+2.  Présenter les conventions de code et les fonctions que vous verrez revenir tout au long de l'atelier, pour qu'elles vous soient familières plutôt que nouvelles.
+
+**Vous n'avez pas besoin de tout maîtriser ici.** L'objectif de l'atelier est de vous apprendre à représenter vos hypothèses causales sous forme de DAG (graphe orienté acyclique) et à vous en servir pour décider quelles variables doivent faire partie d'un modèle — c'est la compétence que vous venez développer. Tout ce qui suit n'est qu'un échafaudage pour vous y amener plus rapidement.
+
+## Une remarque sur les données simulées
+
+Chaque exemple de cet atelier utilise des données **simulées** : nous inventons une « vraie » structure causale (quelle variable cause quelle autre, et dans quelle mesure), nous générons des données fictives à partir de celle-ci avec des fonctions comme `rnorm()` ou `rpois()`, puis nous ajustons des modèles pour voir lesquels retrouvent la vérité — et lesquels produisent des effets d'apparence convaincante, mais fallacieux.
+
+Nous faisons cela délibérément : en inférence causale, la simulation est la seule façon de *connaître* la bonne réponse, et donc la seule façon de constater que contrôler pour la mauvaise variable (un collisionneur, par exemple) fabrique réellement un effet à partir de rien.
+
+**Vous n'êtes pas tenus de comprendre chaque ligne du code de simulation.** Survolez-le, saisissez l'idée générale (« d'accord, la température influence à la fois la floraison et l'arrivée des oiseaux, mais la floraison n'a pas d'effet sur les oiseaux »), et passez à la suite. Ce qui compte, c'est ce qui vient *après* la simulation : le DAG, les variables à inclure dans le modèle, et la façon de rapporter l'effet obtenu.
+
+## Avant de commencer : installer les librairies
+
+Exécutez le bloc ci-dessous **une seule fois** pour installer tout ce dont vous avez besoin. Il est écrit pour éviter les échecs d'installation les plus fréquents de `glmmTMB` :
+
+- **Incompatibilité binaire vs source** : `glmmTMB` est lié à `TMB` et `Matrix`, qui doivent être compilés avec des versions ABI compatibles. Installer les trois ensemble à partir du même instantané de dépôt (plutôt que de mettre à jour un seul à la fois) évite les erreurs de chargement du type « package was installed with a different version ».
+- **Objets compilés périmés après une mise à jour de R ou de `Matrix`** : si vous avez récemment mis à jour R et que vous voyez une erreur du type `Error: package or namespace load failed for 'glmmTMB' ... unable to load shared object`, réinstaller `TMB` et `glmmTMB` à partir des sources (via `install.packages(type = "source")`) règle généralement le problème.
+- **Chaîne de compilation manquante** : les installations à partir des sources de `TMB`/`glmmTMB` nécessitent un compilateur C++ fonctionnel. Sous Windows, cela signifie Rtools; sous macOS, les outils en ligne de commande de Xcode. Le test ci-dessous vous indique si la compilation est indisponible *avant* que vous ne rencontriez une erreur cryptique.
+
+```{r}
+#| label: install-packages
+#| eval: false
+
+required_pkgs <- c("tidyverse", "tidylog", "glmmTMB", "marginaleffects", "patchwork",
+                    "performance", "ggdag", "dagitty", "TMB", "Matrix")
+
+# Réinstaller Matrix/TMB/glmmTMB ensemble (plutôt qu'un à la fois) évite la cause
+# la plus fréquente des échecs de chargement de glmmTMB : une incompatibilité ABI entre
+# le code compilé de glmmTMB et les versions de Matrix/TMB avec lesquelles il a été lié.
+missing_pkgs <- required_pkgs[!vapply(required_pkgs, requireNamespace, logical(1), quietly = TRUE)]
+
+if (length(missing_pkgs) > 0) {
+  install.packages(missing_pkgs)
+}
+
+# Vérifier que glmmTMB se charge réellement et peut ajuster un modèle trivial - c'est l'étape
+# qui détecte les incompatibilités ABI qu'une installation « réussie » peut quand même laisser.
+glmmtmb_ok <- tryCatch({
+  library(glmmTMB)
+  test_fit <- glmmTMB(mpg ~ wt, data = mtcars)
+  TRUE
+}, error = function(e) {
+  message("glmmTMB failed to load/fit: ", conditionMessage(e))
+  FALSE
+})
+
+if (!glmmtmb_ok) {
+  message("Reinstalling TMB and glmmTMB from source to resolve a likely ABI mismatch...")
+  install.packages(c("TMB", "glmmTMB"), type = "source")
+
+  # Revérifier après la réinstallation à partir des sources
+  glmmtmb_ok <- tryCatch({
+    library(glmmTMB)
+    glmmTMB(mpg ~ wt, data = mtcars)
+    TRUE
+  }, error = function(e) {
+    message("Still failing: ", conditionMessage(e))
+    message("If this persists, check that you have a working C++ compiler installed ",
+            "(Rtools on Windows, Xcode command line tools on macOS), then restart R and re-run this chunk.")
+    FALSE
+  })
+}
+
+stopifnot("glmmTMB did not install/load successfully - see messages above" = glmmtmb_ok)
+```
+
+Si le bloc signale un échec et que les solutions suggérées ne le résolvent pas, écrivez-moi *avant* l'atelier (pas le matin même) afin que nous ayons le temps de régler la situation.
+
+## Préparation de la session
+
+Exécutez ceci au début de chaque session (une fois que le bloc d'installation ci-dessus a réussi une première fois). La préparation de l'atelier définit aussi une fonction utilitaire `plot_dag()` pour des DAG plus esthétiques; ici, nous utilisons simplement la fonction intégrée `ggdag()` de `ggdag`.
+
+```{r}
+#| label: setup
+library(tidyverse)       # Manipulation de données et graphiques
+library(tidylog)         # Affiche un journal des manipulations faites avec le tidyverse
+library(glmmTMB)         # Modèles linéaires généralisés (mixtes)
+library(marginaleffects) # Calcul d'effets marginaux/conditionnels
+library(patchwork)       # Combiner plusieurs graphiques
+library(performance)     # Diagnostics de modèles (check_model, check_collinearity)
+library(ggdag)           # Dessiner des DAG
+library(dagitty)         # Représenter et interroger des DAG
+
+theme_set(theme_minimal(base_size = 14))
+
+set.seed(333)
+```
+
+## Vérification rapide : est-ce que `glmmTMB` fonctionne bien ?
+
+Exécutez le bloc ci-dessous pour voir `glmmTMB` fonctionner de bout en bout sur un petit jeu de données intégré (`mtcars`) — un résumé de modèle avec coefficients, erreurs-types et valeurs-p devrait s'afficher sous le code.
+
+```{r}
+#| label: glmmtmb-check
+test_mod <- glmmTMB(mpg ~ wt, data = mtcars, family = gaussian())
+summary(test_mod)
+```
+
+Et une vérification rapide que les librairies de DAG fonctionnent — vous devriez voir une fourche à trois nœuds, et `{ temperature }` comme ensemble d'ajustement :
+
+```{r}
+#| label: dag-check
+dag_test <- dagify(
+  bird_arrival ~ temperature,
+  flowering ~ temperature,
+  exposure = "flowering",
+  outcome = "bird_arrival"
+)
+
+ggdag(dag_test) + theme_dag()
+adjustmentSets(dag_test)
+```
+
+Si l'un ou l'autre des blocs produit une erreur, réexécutez le bloc d'installation ci-dessus, redémarrez R, et réessayez avant l'atelier. Si l'erreur persiste, écrivez-moi avec le message exact.
+
+## Conventions de code et fonctions utilisées tout au long
+
+Voici un aide-mémoire rapide des conventions et des fonctions incontournables utilisées à répétition pendant l'atelier. Considérez ceci comme un glossaire à survoler maintenant et à consulter plus tard — pas quelque chose à mémoriser.
+
+**Le pipe natif, `|>`.** Lisez `data |> mutate(...) |> ggplot(...)` de gauche à droite comme « prendre `data`, *et ensuite* appliquer `mutate()`, *et ensuite* transmettre le résultat à `ggplot()` ».
+
+**Simuler des données.** `tibble()` combiné à des fonctions de tirage aléatoire, chacune suivant une structure causale connue :
+
+- `rnorm(n, mean, sd)` — variables continues (température, masse des oisillons)
+- `rbinom(n, size = 1, prob)` — présence/absence ou traitement binaire
+- `rpois(n, lambda)` — comptages (insectes, zooplancton, perchaudes)
+- `rgamma(n, shape, rate)` — variables continues positives (profondeur d'eau, densité de potamots)
+
+**Les DAG avec `ggdag` et `dagitty`.**
+
+- `dagify(child ~ parent1 + parent2, exposure = "x", outcome = "y", latent = "u")` — écrire un DAG avec la syntaxe de formule; chaque `~` énumère les causes directes d'une variable
+- `plot_dag()` (fonction utilitaire de l'atelier) / `ggdag()` — le dessiner
+- `adjustmentSets(dag)` — les variables pour lesquelles contrôler afin d'estimer l'effet de l'exposition (`effect = "direct"` pour l'effet direct)
+- `paths(dag, Z = ...)` — énumère les chemins entre l'exposition et la variable réponse, et indique si chacun est ouvert après conditionnement sur `Z`
+
+**Ajuster des modèles avec `glmmTMB()`.** `glmmTMB(reponse ~ predicteurs, data = ..., family = ...)` avec `gaussian()`, `binomial`, `poisson(link = "log")` ou `Gamma(link = "log")`. *Quels* prédicteurs inclure, c'est le DAG qui le décide.
+
+**La librairie `marginaleffects`.** Convertit les coefficients en quantités interprétables :
+
+- `predictions()` / `avg_predictions(model, variables = "x")` — la valeur de la variable réponse prédite par le modèle selon les valeurs de `x`
+- `avg_comparisons(model, variables = "x", comparison = "difference")` — changement moyen de la variable réponse pour un changement de `x` (aussi `"ratio"`)
+- `slopes()` — la dérivée de la variable réponse par rapport à un prédicteur, selon le modèle
+- `datagrid(x = seq(...))` — la grille de covariables à laquelle les prédictions sont évaluées
+
+**Autres fonctions utiles.** `fixef(model)$cond` extrait les coefficients; `confint(model)` donne les intervalles de confiance; `performance::check_collinearity()` retourne les facteurs d'inflation de la variance (VIF).
+
+**`set.seed()`.** Rend les simulations reproductibles — même graine (seed), mêmes nombres.
+
+## Où concentrer votre attention avant l'atelier
+
+Compte tenu de tout ce qui précède, voici où votre temps de lecture préparatoire est le mieux investi :
+
+1.  **Faire fonctionner le bloc d'installation avec succès.** C'est le seul élément non négociable — faites-le maintenant, pas le matin de l'atelier.
+2.  **Relire deux fois les puces sur les DAG.** `dagify()`, `adjustmentSets()` et `paths()` sont les outils avec lesquels nous prendrons — et vérifierons — chaque décision sur ce qui entre dans un modèle. Si vous avez cinq minutes de libre, renseignez-vous sur les quatre « confusions élémentaires » (fourche, chaîne, collisionneur, descendant).
+3.  **Ne vous souciez pas de mémoriser les simulations.** Vous verrez `rnorm()`, `rpois()` et des coefficients précis faire le travail d'inventer des oiseaux, des abeilles et des perchaudes — le but est de produire des données avec une structure causale connue, pas de vous enseigner la simulation elle-même.
+
+À bientôt à l'atelier — apportez une question de recherche qui vous est propre, puisque le devoir consistera à en dessiner le DAG.

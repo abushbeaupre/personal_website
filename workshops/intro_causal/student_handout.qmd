@@ -25,7 +25,7 @@ Run the chunk below **once** to install everything you need. It's written to avo
 #| eval: false
 
 required_pkgs <- c("tidyverse", "tidylog", "glmmTMB", "marginaleffects", "patchwork",
-                    "performance", "ggdag", "dagitty", "TMB", "Matrix")
+                    "ggdag", "dagitty", "TMB", "Matrix")
 
 # Reinstalling Matrix/TMB/glmmTMB together (rather than one at a time) avoids the
 # most common cause of glmmTMB load failures: an ABI mismatch between glmmTMB's
@@ -78,7 +78,6 @@ library(tidylog)         # Print a log of data manipulations done with tidyverse
 library(glmmTMB)         # Generalized linear (mixed) models
 library(marginaleffects) # Compute marginal/condition effects
 library(patchwork)       # Combine multiple plots
-library(performance)     # Model checks (check_model, check_collinearity)
 library(ggdag)           # Draw DAGs
 library(dagitty)         # Represent DAGs
 
@@ -738,22 +737,12 @@ A full manuscript and real-world case studies on this method of visualizing indi
 
 Does submerged **pondweed density** increase juvenile yellow **perch abundance**? The proposed mechanism: dense macrophyte beds support high densities of crustacean **zooplankton**, and age-0 perch rely on abundant zooplankton to grow past predation size thresholds in their first summer.
 
-Here's the true data-generating process. We'll build the DAG as if we didn't know it.
+Here's the true data-generating process. We'll build the DAG as if we didn't know it. For this case study, the data has already been simulated for you — read it in from `exercise_data.rds` (in the same folder as this handout).
 
 ```{r}
-#| label: ecosystem-simulate
-set.seed(333)
-n <- 600
-tibble(
-    weed_harvest = rbinom(n, size = 1, prob = 0.2),
-    water_depth = rgamma(n, shape = 3, rate = 1),
-    seepage = rnorm(n, mean = 0, sd = 1),
-    pondweed_density = rgamma(n, shape = exp(2.3 - 0.9 * weed_harvest - 0.1 * water_depth + 0.5 * seepage), rate = 2),
-    zooplankton = rpois(n, lambda = exp(-1 + 0.15 * pondweed_density)),
-    perch_abun = rpois(n, lambda = exp(0.9 - 0.1 * water_depth + 0.12 * zooplankton + 0.3 * seepage)),
-    parasite_load = rpois(n, lambda = exp(0.01 + 0.2 * perch_abun + 0.3 * pondweed_density)),
-    s_index = rnorm(n, mean = 140 + 25 * seepage, sd = 5)
-) -> exercise_data
+#| label: ecosystem-read-data
+exercise_data <- readRDS("exercise_data.rds")
+head(exercise_data)
 ```
 
 ## Building the DAG step by step
@@ -966,7 +955,7 @@ frontdoor_coef <- b_zoo * b_perch
 frontdoor_coef
 
 set.seed(2671)
-n_boot <- 2000
+n_boot <- 200
 boot_product <- map_dbl(1:n_boot, function(i) {
   boot_data <- slice_sample(exercise_data, n = nrow(exercise_data), replace = TRUE)
   mz <- glmmTMB(zooplankton ~ pondweed_density, family = poisson(link = "log"), data = boot_data)
@@ -1088,15 +1077,7 @@ Harvesting substantially reduces pondweed, but only within a range where the zoo
 4.  The **frontdoor criterion** can recover a total effect despite unmeasured confounding, via an unconfounded mediator
 5.  For an **exogenous** treatment with no backdoor paths, the adjustment set is empty; chaining predictions explains *why* an effect is (or isn't) there
 
-# Bonus — Collinearity, precision covariates and model selection
-
-This section is a summary; the full simulations are in the blog post.
-
-- **Collinearity** between the exposure and a confounder inflates uncertainty (high VIF), but does **not** bias the estimate. Omitting the confounder costs *bias*; keeping it costs *precision*. High VIF is never a reason to drop a confounder.
-- **Precision covariates** — causes of the outcome unrelated to the exposure — aren't needed for unbiasedness, but they absorb residual variance and narrow the confidence interval.
-- **Model selection** (e.g. forward AICc) may be applied to *candidate precision covariates only*. Confounders identified by the DAG are always forced in, and model selection should never be used to choose between models implying different causal assumptions.
-
-## 🧪 Exercise 6 / Homework
+## Exercise 6 / Homework
 
 Now apply what we learned today to your own data! Draw the DAG for your own research question, identify your estimand, and use `adjustmentSets()` to decide what goes in your model.
 
@@ -1120,109 +1101,145 @@ Now apply what we learned today to your own data! Draw the DAG for your own rese
 Definitions for the key terms used throughout this handout (also available as hover footnotes in the [source blog post](../../posts/intro_causal/index.html)):
 
 **Activated state**
+
 : The behaviour of a variable once it is conditioned on (e.g. included in a model), which flips its resting state by blocking or opening the flow of information.
 
 **Adjustment set**
+
 : A set of variables that, when conditioned on, blocks all backdoor paths between exposure and outcome.
 
 **Ancestor**
+
 : A variable that causes another variable, directly or through a chain of arrows, in a DAG.
 
 **Average causal effect**
+
 : The causal effect of an exposure averaged over all units in a population, e.g. the mean difference in outcome if everyone versus no one were exposed.
 
 **Backdoor path**
+
 : A non-causal path between exposure and outcome that starts with an arrow pointing into the exposure.
 
 **Biasing path**
+
 : A non-causal path between exposure and outcome that, when open, creates a spurious association.
 
 **Causal effect**
+
 : The change in an outcome that would result from intervening to change another variable, all else being equal.
 
 **Collider**
+
 : A variable caused by two others ($X \rightarrow Z \leftarrow Y$), which blocks information flow unless it is conditioned on.
 
 **Collider bias**
+
 : A spurious association between two variables created by conditioning on, or selectively sampling by, a common effect of both.
 
 **Collinearity**
+
 : Strong correlation among predictors, which inflates the uncertainty of their estimated effects without by itself biasing them.
 
 **Conditioning**
+
 : Accounting for a variable's value, e.g. by including it in a regression, stratifying on it, or sampling based on it.
 
 **Confounder**
+
 : A variable that causes both the exposure and the outcome, creating a spurious association between them unless it is controlled for.
 
 **Data-generating process**
+
 : The true causal mechanism that produces the observed data, which a DAG attempts to represent.
 
 **Descendant**
+
 : A variable caused by another variable, so that conditioning on it partially conditions on that ancestor.
 
 **Direct effect**
+
 : The part of the exposure's effect on the outcome that does not pass through any measured mediator.
 
 **Directed acyclic graph (DAG)**
+
 : A diagram of hypothesized causal relationships in which arrows point from causes to effects and no path loops back on itself.
 
 **Elemental confounds**
+
 : The four basic three-variable structures (fork, pipe, collider and descendant) from which every DAG can be built.
 
 **Estimand**
+
 : The precise quantity, such as a specific causal effect, that an analysis aims to estimate.
 
 **Exogenous variable**
+
 : A variable with no causes represented in the DAG (no arrows pointing into it).
 
 **Exposure**
+
 : The variable whose causal effect on the outcome we want to estimate.
 
 **Fork (common cause)**
+
 : A structure in which one variable is a common cause of two others ($X \leftarrow Z \rightarrow Y$), inducing an association between them.
 
 **Frontdoor criterion**
+
 : A strategy that recovers an exposure's effect despite unmeasured confounding by chaining unconfounded estimates of exposure→mediator and mediator→outcome.
 
 **Indirect effect**
+
 : The part of the exposure's effect on the outcome that is transmitted through one or more mediators.
 
 **Latent variable**
+
 : A variable that exists in the causal system but is not directly measured.
 
 **Mediator**
+
 : A variable that lies on a causal path between exposure and outcome, transmitting part of the exposure's effect.
 
 **Minimal adjustment set**
+
 : The smallest set of variables that must be conditioned on to block all backdoor paths without opening new biasing paths.
 
 **Observational data**
+
 : Data collected without the researcher controlling which units receive the exposure, so confounding must be addressed analytically.
 
 **Outcome**
+
 : The response variable whose causal dependence on the exposure we want to estimate.
 
 **Pipe (chain)**
+
 : A structure in which the exposure affects the outcome through an intermediate variable ($X \rightarrow Z \rightarrow Y$), also called a chain.
 
 **Precision covariate**
+
 : A cause of the outcome that is unrelated to the exposure, included to reduce residual variance and narrow confidence intervals without affecting bias.
 
 **Proxy variable**
+
 : A measured variable used as a stand-in for an unmeasured one, typically because it is caused by (a descendant of) that variable.
 
 **Randomized trial**
+
 : A study in which treatment is assigned at random, so that, on average, no other variable can cause both treatment and outcome.
 
 **Resting state**
+
 : The behaviour of a variable when it is not conditioned on: forks, pipes and their descendants let information flow, while colliders block it.
 
 **Structural equation modeling (SEM)**
+
 : A framework that fits multiple linked regression equations simultaneously to estimate networks of causal paths, often including latent variables.
 
 **Total effect**
+
 : The overall effect of the exposure on the outcome, combining all direct and indirect causal paths.
 
 **Treatment**
+
 : The variable whose value is deliberately manipulated or assigned in a study, often used interchangeably with exposure.

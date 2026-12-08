@@ -1193,7 +1193,8 @@ avg_comparisons(mod_perch_harvest, variables = "weed_harvest", type = "response"
   geom_pointrange(color = "white", linewidth = 2, lineend = "round", size = 2, pch = 21, stroke = 3) +
     labs(y = NULL, x = "Average multiplicative difference in mean perch abundance") +
     theme(axis.text.y = element_blank(),
-          axis.line.y = element_blank())
+          axis.line.y = element_blank()) +
+  plot_layout(ncol = 1)
 ```
 
 `weed_harvest` is **exogenous** with no backdoor paths → minimal adjustment set is empty. The effect is ≈ 0.
@@ -1250,17 +1251,6 @@ The harvest-induced drop in pondweed barely moves zooplankton — so perch don't
 3.  A "justified" adjustment set can still be wrong — use `paths()`/`adjustmentSets()` and get a colleague to critique your DAG
 4.  The **frontdoor criterion** can recover a total effect despite unmeasured confounding, via an unconfounded mediator
 5.  For an **exogenous** treatment with no backdoor paths, the adjustment set is empty; chaining predictions explains *why* an effect is (or isn't) there
-
-# Bonus — Collinearity, precision covariates and model selection
-
-## Bonus in one slide {.smaller}
-
-- **Collinearity** between exposure and a confounder inflates uncertainty (high VIF) but does **not** bias the estimate. High VIF is **not** a reason to drop a confounder: omitting it costs *bias*, keeping it costs *precision*
-- **Precision covariates**: causes of $Y$ unrelated to $X$ — not needed for unbiasedness, but they soak up residual variance and **narrow** the confidence interval
-- **Model selection** (e.g. forward AICc) may be used to choose among *precision covariates only*; confounders identified by the DAG are **forced in**, never selected out
-- Never use AIC to choose between models that imply **different causal assumptions**
-
-Simulations for all of this are in the [bonus section of the blog post](../../posts/intro_causal/index.html).
 
 ## Exercise 6 / Homework
 
