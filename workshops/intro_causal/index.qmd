@@ -150,9 +150,62 @@ A few conventions and workhorse functions you'll see on repeat:
 - **`marginaleffects` verbs**:
   - `predictions()` / `avg_predictions()` — model-implied values of $Y$
   - `avg_comparisons()` — average contrast (difference or ratio) for a change in a predictor
-  - `slopes()` — model-implied *effect* (derivative) of a predictor on $Y$
+  - `slopes()` / `avg_slopes()`— model-implied *effect* (derivative) of a predictor on $Y$
   - `datagrid()` — build a covariate grid to evaluate predictions at
 - **`set.seed()`**: called once so every number you see is reproducible
+
+## The `dagitty` functions, in detail
+
+We'll lean on a handful of `dagitty` functions throughout — each one asks a different question of a DAG you've already drawn with `dagify()`.
+
+- **`dagify()`**: builds the DAG object itself from formulas
+- **`adjustmentSets()`**: which variable(s) to condition on
+- **`paths()`**: which paths are open or closed, and why
+- Each takes the DAG object as its first argument, so they chain naturally with what we've already built
+
+## `dagify()`: build the DAG
+
+``` r
+dagify(
+  y ~ x + z,
+  x ~ z,
+  exposure = "x",
+  outcome = "y",
+  latent = "u"
+)
+```
+
+- Each `~` lists a node's **direct causes** — `y ~ x + z` means both `x` and `z` point into `y`
+- `exposure` / `outcome` mark the two variables whose causal relationship we care about (not required, but needed by `adjustmentSets()` and `paths()`)
+- `latent` flags variables that exist but aren't measured (drawn with a circle in `plot_dag()`)
+- Returns a `dagitty` object — the input to every function below
+
+## `adjustmentSets()`: what to control for
+
+``` r
+adjustmentSets(dag, exposure = "x", outcome = "y", effect = "total")
+```
+
+- Finds every **minimal set of variables** that, if conditioned on, blocks all backdoor paths between exposure and outcome without opening any new ones
+- `effect = "total"` (default): adjustment set for the *total* effect
+- `effect = "direct"`: adjustment set for the *direct* effect (also conditions on mediators)
+- Returns `{}` (empty set) when no adjustment is needed, or nothing printed at all when **no valid adjustment set exists** (e.g. an unmeasured confounder with no proxy)
+
+## `paths()`: is this path open or closed?
+
+``` r
+paths(dag, from = "x", to = "y", Z = character())
+```
+
+- Lists **every path** connecting `from` and `to` (causal or biasing), and whether each is `open` at rest
+- `Z` conditions on a set of variables, so you can see how conditioning flips a path's state (e.g. opening a collider, or closing a fork)
+- Use this to *check* a claim about a DAG, rather than just trust `adjustmentSets()`'s answer — especially useful once a DAG has several variables
+
+## `dagitty.net`
+
+- A free, browser-based **point-and-click DAG editor** that mirrors the R package: draw nodes and arrows, mark exposure/outcome, and it computes `adjustmentSets()` and open paths for you, live, with no code
+- Handy for sketching a DAG with a collaborator, or as a first draft before writing `dagify()` code
+- [dagitty.net](https://dagitty.net/)
 
 # Part 1 — DAGs and the four elemental confounds
 
@@ -368,6 +421,7 @@ bind_rows(
   avg_comparisons(mod_pipe1, variables = "feed_freq") |> mutate(model = "mod_pipe1 (direct)"),
   avg_comparisons(mod_pipe2, variables = "feed_freq") |> mutate(model = "mod_pipe2 (total)")
 ) |>
+  as_tibble() |>
   select(model, term, estimate, conf.low, conf.high, p.value)
 
 adjustmentSets(dag_pipe)
@@ -511,16 +565,16 @@ mod_descendent1 <- glmmTMB(gut_parasite ~ corolla_depth + seed_set, family = bin
 #| code-fold: true
 bind_rows(
   avg_predictions(mod_collider1, variables = "corolla_depth") |>
-    mutate(model = "Controlling for collider\n(flower visitation)"),
+    mutate(model = "Collider"),
   avg_predictions(mod_descendent1, variables = "corolla_depth") |>
-    mutate(model = "Controlling for descendant\n(seed set)"),
+    mutate(model = "Descendant"),
   avg_predictions(mod_collider2, variables = "corolla_depth") |>
-    mutate(model = "Not controlling")
+    mutate(model = "Nothing")
 ) |>
   ggplot(aes(corolla_depth, estimate, color = model, fill = model)) +
-  geom_ribbon(aes(ymin = conf.low, ymax = conf.high), color = NA, alpha = 0.15) +
+  geom_ribbon(aes(ymin = conf.low, ymax = conf.high), color = NA, alpha = 0.2) +
   geom_line(linewidth = 2, lineend = "round") +
-  labs(y = "Gut parasite presence", color = "Model", fill = "Model",
+  labs(y = "Gut parasite presence", color = "Controling for", fill = "Controling for",
        title = "Predicted effect of corolla depth\non gut parasite presence") +
   black_theme
 ```
@@ -550,7 +604,7 @@ The only path runs through the collider `flower_visitation`: **closed** at rest.
 ## Recap: the four elemental confounds {.table-slide .smaller}
 
 | Confound | Structure | Resting state | Activated (conditioned on) |
-|---|---|---|---|
+|------------------|------------------|------------------|------------------|
 | Fork | $X \leftarrow Z \rightarrow Y$ | Open: spurious association | Closed: spurious path blocked |
 | Pipe | $X \rightarrow Z \rightarrow Y$ | Open: carries the real effect | Closed: indirect effect removed |
 | Collider | $X \rightarrow Z \leftarrow Y$ | Closed: no association | Open: spurious association |
@@ -773,6 +827,7 @@ bind_rows(
   avg_comparisons(mod_total_elev, variables = "fragmentation") |> mutate(model = "mod_total_elev (total)"),
   avg_comparisons(mod_outcome, variables = "fragmentation") |> mutate(model = "mod_outcome (direct)")
 ) |>
+  as_tibble() |>
   select(model, estimate, conf.low, conf.high)
 ```
 

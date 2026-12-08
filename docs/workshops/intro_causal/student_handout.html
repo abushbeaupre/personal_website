@@ -302,6 +302,7 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#exercise-6-homework" id="toc-exercise-6-homework" class="nav-link" data-scroll-target="#exercise-6-homework">🧪 Exercise 6 / Homework</a></li>
   <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading">Further reading</a></li>
+  <li><a href="#glossary" id="toc-glossary" class="nav-link" data-scroll-target="#glossary">Glossary</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -1541,6 +1542,156 @@ Comparison: mean(1) / mean(0)</code></pre>
 <li>Arif &amp; MacNeil (2023), on DAGs and causal inference in ecology</li>
 <li>“Let’s DAG in: how directed acyclic graphs can help”: <a href="https://royalsocietypublishing.org/rspb/article/292/2051/20250963/234733/Let-s-DAG-in-how-directed-acyclic-graphs-can-help" class="uri">https://royalsocietypublishing.org/rspb/article/292/2051/20250963/234733/Let-s-DAG-in-how-directed-acyclic-graphs-can-help</a></li>
 </ul>
+</section>
+<section id="glossary" class="level2">
+<h2 class="anchored" data-anchor-id="glossary">Glossary</h2>
+<p>Definitions for the key terms used throughout this handout (also available as hover footnotes in the <a href="../../posts/intro_causal/index.html">source blog post</a>):</p>
+<dl>
+<dt><strong>Activated state</strong></dt>
+<dd>
+The behaviour of a variable once it is conditioned on (e.g.&nbsp;included in a model), which flips its resting state by blocking or opening the flow of information.
+</dd>
+<dt><strong>Adjustment set</strong></dt>
+<dd>
+A set of variables that, when conditioned on, blocks all backdoor paths between exposure and outcome.
+</dd>
+<dt><strong>Ancestor</strong></dt>
+<dd>
+A variable that causes another variable, directly or through a chain of arrows, in a DAG.
+</dd>
+<dt><strong>Average causal effect</strong></dt>
+<dd>
+The causal effect of an exposure averaged over all units in a population, e.g.&nbsp;the mean difference in outcome if everyone versus no one were exposed.
+</dd>
+<dt><strong>Backdoor path</strong></dt>
+<dd>
+A non-causal path between exposure and outcome that starts with an arrow pointing into the exposure.
+</dd>
+<dt><strong>Biasing path</strong></dt>
+<dd>
+A non-causal path between exposure and outcome that, when open, creates a spurious association.
+</dd>
+<dt><strong>Causal effect</strong></dt>
+<dd>
+The change in an outcome that would result from intervening to change another variable, all else being equal.
+</dd>
+<dt><strong>Collider</strong></dt>
+<dd>
+A variable caused by two others (<span class="math inline">\(X \rightarrow Z \leftarrow Y\)</span>), which blocks information flow unless it is conditioned on.
+</dd>
+<dt><strong>Collider bias</strong></dt>
+<dd>
+A spurious association between two variables created by conditioning on, or selectively sampling by, a common effect of both.
+</dd>
+<dt><strong>Collinearity</strong></dt>
+<dd>
+Strong correlation among predictors, which inflates the uncertainty of their estimated effects without by itself biasing them.
+</dd>
+<dt><strong>Conditioning</strong></dt>
+<dd>
+Accounting for a variable’s value, e.g.&nbsp;by including it in a regression, stratifying on it, or sampling based on it.
+</dd>
+<dt><strong>Confounder</strong></dt>
+<dd>
+A variable that causes both the exposure and the outcome, creating a spurious association between them unless it is controlled for.
+</dd>
+<dt><strong>Data-generating process</strong></dt>
+<dd>
+The true causal mechanism that produces the observed data, which a DAG attempts to represent.
+</dd>
+<dt><strong>Descendant</strong></dt>
+<dd>
+A variable caused by another variable, so that conditioning on it partially conditions on that ancestor.
+</dd>
+<dt><strong>Direct effect</strong></dt>
+<dd>
+The part of the exposure’s effect on the outcome that does not pass through any measured mediator.
+</dd>
+<dt><strong>Directed acyclic graph (DAG)</strong></dt>
+<dd>
+A diagram of hypothesized causal relationships in which arrows point from causes to effects and no path loops back on itself.
+</dd>
+<dt><strong>Elemental confounds</strong></dt>
+<dd>
+The four basic three-variable structures (fork, pipe, collider and descendant) from which every DAG can be built.
+</dd>
+<dt><strong>Estimand</strong></dt>
+<dd>
+The precise quantity, such as a specific causal effect, that an analysis aims to estimate.
+</dd>
+<dt><strong>Exogenous variable</strong></dt>
+<dd>
+A variable with no causes represented in the DAG (no arrows pointing into it).
+</dd>
+<dt><strong>Exposure</strong></dt>
+<dd>
+The variable whose causal effect on the outcome we want to estimate.
+</dd>
+<dt><strong>Fork (common cause)</strong></dt>
+<dd>
+A structure in which one variable is a common cause of two others (<span class="math inline">\(X \leftarrow Z \rightarrow Y\)</span>), inducing an association between them.
+</dd>
+<dt><strong>Frontdoor criterion</strong></dt>
+<dd>
+A strategy that recovers an exposure’s effect despite unmeasured confounding by chaining unconfounded estimates of exposure→mediator and mediator→outcome.
+</dd>
+<dt><strong>Indirect effect</strong></dt>
+<dd>
+The part of the exposure’s effect on the outcome that is transmitted through one or more mediators.
+</dd>
+<dt><strong>Latent variable</strong></dt>
+<dd>
+A variable that exists in the causal system but is not directly measured.
+</dd>
+<dt><strong>Mediator</strong></dt>
+<dd>
+A variable that lies on a causal path between exposure and outcome, transmitting part of the exposure’s effect.
+</dd>
+<dt><strong>Minimal adjustment set</strong></dt>
+<dd>
+The smallest set of variables that must be conditioned on to block all backdoor paths without opening new biasing paths.
+</dd>
+<dt><strong>Observational data</strong></dt>
+<dd>
+Data collected without the researcher controlling which units receive the exposure, so confounding must be addressed analytically.
+</dd>
+<dt><strong>Outcome</strong></dt>
+<dd>
+The response variable whose causal dependence on the exposure we want to estimate.
+</dd>
+<dt><strong>Pipe (chain)</strong></dt>
+<dd>
+A structure in which the exposure affects the outcome through an intermediate variable (<span class="math inline">\(X \rightarrow Z \rightarrow Y\)</span>), also called a chain.
+</dd>
+<dt><strong>Precision covariate</strong></dt>
+<dd>
+A cause of the outcome that is unrelated to the exposure, included to reduce residual variance and narrow confidence intervals without affecting bias.
+</dd>
+<dt><strong>Proxy variable</strong></dt>
+<dd>
+A measured variable used as a stand-in for an unmeasured one, typically because it is caused by (a descendant of) that variable.
+</dd>
+<dt><strong>Randomized trial</strong></dt>
+<dd>
+A study in which treatment is assigned at random, so that, on average, no other variable can cause both treatment and outcome.
+</dd>
+<dt><strong>Resting state</strong></dt>
+<dd>
+The behaviour of a variable when it is not conditioned on: forks, pipes and their descendants let information flow, while colliders block it.
+</dd>
+<dt><strong>Structural equation modeling (SEM)</strong></dt>
+<dd>
+A framework that fits multiple linked regression equations simultaneously to estimate networks of causal paths, often including latent variables.
+</dd>
+<dt><strong>Total effect</strong></dt>
+<dd>
+The overall effect of the exposure on the outcome, combining all direct and indirect causal paths.
+</dd>
+<dt><strong>Treatment</strong></dt>
+<dd>
+The variable whose value is deliberately manipulated or assigned in a study, often used interchangeably with exposure.
+</dd>
+</dl>
 
 
 </section>

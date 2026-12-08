@@ -564,7 +564,7 @@ p_bird_insect +
   theme(legend.position = "bottom", legend.direction = "horizontal")
 ```
 
-The white-to-red line show the indirect effect of fragmentation on bird presence through insect abundance. As fragmentation is not the sole cause of insect abundance, it does not predict all of insect abundance and so, its indirect effect is tampered compared to the direct effect of insect abundance.
+The white-to-red line show the indirect effect of fragmentation on bird presence through insect abundance. As fragmentation is not the sole cause of insect abundance, it does not predict all of insect abundance and so, its indirect effect is tampered compared to the direct effect of insect abundance. Hopefully, the concept of information flow through variables in a DAG is becoming more intuitive now. It is exactly that concept that led me to develop this visualization method. Once we get used to this idea, seeing how variables have downstream effects becomes intuitive.
 
 Both the direct path and the mediated path push bird presence up as fragmentation increases: directly through whatever mechanism skips insects entirely, indirectly through the boost in insect prey. Neither path alone is "the" effect of fragmentation; the total effect on bird presence is their sum.
 
