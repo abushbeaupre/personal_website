@@ -526,13 +526,14 @@ Allen Bush-Beaupré
 <section id="the-fork-simulate" class="slide level2">
 <h2>The fork: simulate</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>n <span class="ot">&lt;-</span> <span class="dv">1000</span></span>
-<span id="cb8-2"><a aria-label="2"></a></span>
-<span id="cb8-3"><a aria-label="3"></a>data_fork <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb8-4"><a aria-label="4"></a>    <span class="at">temperature =</span> <span class="fu">rnorm</span>(n, <span class="at">mean =</span> <span class="dv">0</span>, <span class="at">sd =</span> <span class="dv">1</span>),</span>
-<span id="cb8-5"><a aria-label="5"></a>    <span class="at">flowering =</span>  <span class="fu">rnorm</span>(n, <span class="at">mean =</span> <span class="dv">0</span> <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> temperature, <span class="at">sd =</span> <span class="dv">1</span>),</span>
-<span id="cb8-6"><a aria-label="6"></a>    <span class="at">bird_arrival =</span> <span class="fu">rnorm</span>(n, <span class="at">mean =</span> <span class="dv">0</span> <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> temperature, <span class="at">sd =</span> <span class="dv">1</span>)</span>
-<span id="cb8-7"><a aria-label="7"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">333</span>)</span>
+<span id="cb8-2"><a aria-label="2"></a>n <span class="ot">&lt;-</span> <span class="dv">1000</span></span>
+<span id="cb8-3"><a aria-label="3"></a></span>
+<span id="cb8-4"><a aria-label="4"></a>data_fork <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb8-5"><a aria-label="5"></a>    <span class="at">temperature =</span> <span class="fu">rnorm</span>(n, <span class="at">mean =</span> <span class="dv">0</span>, <span class="at">sd =</span> <span class="dv">1</span>),</span>
+<span id="cb8-6"><a aria-label="6"></a>    <span class="at">flowering =</span>  <span class="fu">rnorm</span>(n, <span class="at">mean =</span> <span class="dv">0</span> <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> temperature, <span class="at">sd =</span> <span class="dv">1</span>),</span>
+<span id="cb8-7"><a aria-label="7"></a>    <span class="at">bird_arrival =</span> <span class="fu">rnorm</span>(n, <span class="at">mean =</span> <span class="dv">0</span> <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> temperature, <span class="at">sd =</span> <span class="dv">1</span>)</span>
+<span id="cb8-8"><a aria-label="8"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>True effect of flowering on bird arrival: <strong>zero</strong>.</p>
 </section>
@@ -606,14 +607,15 @@ Allen Bush-Beaupré
 <section id="the-pipe-simulate-and-fit" class="slide level2">
 <h2>The pipe: simulate and fit</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>pipe_data <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb12-2"><a aria-label="2"></a>  <span class="at">feed_freq =</span> <span class="fu">rpois</span>(n, <span class="at">lambda =</span> <span class="dv">2</span>),</span>
-<span id="cb12-3"><a aria-label="3"></a>  <span class="at">chick_mass =</span> <span class="fu">rnorm</span>(n, <span class="at">mean =</span> <span class="fl">0.5</span> <span class="sc">*</span> feed_freq, <span class="at">sd =</span> <span class="dv">4</span>),</span>
-<span id="cb12-4"><a aria-label="4"></a>  <span class="at">fledge_prob =</span> <span class="fu">rbinom</span>(n, <span class="at">size =</span> <span class="dv">1</span>, <span class="at">prob =</span> <span class="fu">plogis</span>(<span class="fl">0.5</span> <span class="sc">*</span> chick_mass))</span>
-<span id="cb12-5"><a aria-label="5"></a>)</span>
-<span id="cb12-6"><a aria-label="6"></a></span>
-<span id="cb12-7"><a aria-label="7"></a>mod_pipe1 <span class="ot">&lt;-</span> <span class="fu">glmmTMB</span>(fledge_prob <span class="sc">~</span> feed_freq <span class="sc">+</span> chick_mass, <span class="at">family =</span> binomial, <span class="at">data =</span> pipe_data)</span>
-<span id="cb12-8"><a aria-label="8"></a>mod_pipe2 <span class="ot">&lt;-</span> <span class="fu">glmmTMB</span>(fledge_prob <span class="sc">~</span> feed_freq, <span class="at">family =</span> binomial, <span class="at">data =</span> pipe_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">333</span>)</span>
+<span id="cb12-2"><a aria-label="2"></a>pipe_data <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb12-3"><a aria-label="3"></a>  <span class="at">feed_freq =</span> <span class="fu">rpois</span>(n, <span class="at">lambda =</span> <span class="dv">2</span>),</span>
+<span id="cb12-4"><a aria-label="4"></a>  <span class="at">chick_mass =</span> <span class="fu">rnorm</span>(n, <span class="at">mean =</span> <span class="fl">0.5</span> <span class="sc">*</span> feed_freq, <span class="at">sd =</span> <span class="dv">4</span>),</span>
+<span id="cb12-5"><a aria-label="5"></a>  <span class="at">fledge_prob =</span> <span class="fu">rbinom</span>(n, <span class="at">size =</span> <span class="dv">1</span>, <span class="at">prob =</span> <span class="fu">plogis</span>(<span class="fl">0.5</span> <span class="sc">*</span> chick_mass))</span>
+<span id="cb12-6"><a aria-label="6"></a>)</span>
+<span id="cb12-7"><a aria-label="7"></a></span>
+<span id="cb12-8"><a aria-label="8"></a>mod_pipe1 <span class="ot">&lt;-</span> <span class="fu">glmmTMB</span>(fledge_prob <span class="sc">~</span> feed_freq <span class="sc">+</span> chick_mass, <span class="at">family =</span> binomial, <span class="at">data =</span> pipe_data)</span>
+<span id="cb12-9"><a aria-label="9"></a>mod_pipe2 <span class="ot">&lt;-</span> <span class="fu">glmmTMB</span>(fledge_prob <span class="sc">~</span> feed_freq, <span class="at">family =</span> binomial, <span class="at">data =</span> pipe_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="the-pipe-controlling-vs.-not-controlling-for-the-mediator" class="slide level2 fig-slide">
@@ -676,10 +678,10 @@ Allen Bush-Beaupré
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 6
-  model              term      estimate conf.low conf.high    p.value
-  &lt;chr&gt;              &lt;chr&gt;        &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;      &lt;dbl&gt;
-1 mod_pipe1 (direct) feed_freq  0.00197  -0.0159    0.0198 0.829     
-2 mod_pipe2 (total)  feed_freq  0.0488    0.0282    0.0694 0.00000335</code></pre>
+  model              term      estimate conf.low conf.high   p.value
+  &lt;chr&gt;              &lt;chr&gt;        &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;
+1 mod_pipe1 (direct) feed_freq   0.0137 -0.00399    0.0313 0.129    
+2 mod_pipe2 (total)  feed_freq   0.0436  0.0231     0.0642 0.0000310</code></pre>
 </div>
 <details class="code-fold">
 <summary>Code</summary>
@@ -725,16 +727,17 @@ Allen Bush-Beaupré
 <section id="the-collider-simulate-and-fit" class="slide level2">
 <h2>The collider: simulate and fit</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a>n_col <span class="ot">&lt;-</span> <span class="dv">3000</span></span>
-<span id="cb19-2"><a aria-label="2"></a></span>
-<span id="cb19-3"><a aria-label="3"></a>collider_data <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb19-4"><a aria-label="4"></a>  <span class="at">corolla_depth =</span> <span class="fu">rnorm</span>(n_col, <span class="at">mean =</span> <span class="dv">50</span>, <span class="at">sd =</span> <span class="dv">20</span>),</span>
-<span id="cb19-5"><a aria-label="5"></a>  <span class="at">gut_parasite =</span> <span class="fu">rbinom</span>(n_col, <span class="at">size =</span> <span class="dv">1</span>, <span class="at">prob =</span> <span class="fl">0.5</span>),</span>
-<span id="cb19-6"><a aria-label="6"></a>  <span class="at">flower_visitation =</span> <span class="fu">rpois</span>(n_col, <span class="at">lambda =</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="fl">2.5</span> <span class="sc">+</span> <span class="fl">0.05</span> <span class="sc">*</span> corolla_depth <span class="sc">-</span> <span class="fl">1.5</span> <span class="sc">*</span> gut_parasite))</span>
-<span id="cb19-7"><a aria-label="7"></a>)</span>
-<span id="cb19-8"><a aria-label="8"></a></span>
-<span id="cb19-9"><a aria-label="9"></a>mod_collider1 <span class="ot">&lt;-</span> <span class="fu">glmmTMB</span>(gut_parasite <span class="sc">~</span> corolla_depth <span class="sc">+</span> flower_visitation, <span class="at">family =</span> binomial, <span class="at">data =</span> collider_data)</span>
-<span id="cb19-10"><a aria-label="10"></a>mod_collider2 <span class="ot">&lt;-</span> <span class="fu">glmmTMB</span>(gut_parasite <span class="sc">~</span> corolla_depth, <span class="at">family =</span> binomial, <span class="at">data =</span> collider_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">333</span>)</span>
+<span id="cb19-2"><a aria-label="2"></a>n_col <span class="ot">&lt;-</span> <span class="dv">3000</span></span>
+<span id="cb19-3"><a aria-label="3"></a></span>
+<span id="cb19-4"><a aria-label="4"></a>collider_data <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb19-5"><a aria-label="5"></a>  <span class="at">corolla_depth =</span> <span class="fu">rnorm</span>(n_col, <span class="at">mean =</span> <span class="dv">50</span>, <span class="at">sd =</span> <span class="dv">20</span>),</span>
+<span id="cb19-6"><a aria-label="6"></a>  <span class="at">gut_parasite =</span> <span class="fu">rbinom</span>(n_col, <span class="at">size =</span> <span class="dv">1</span>, <span class="at">prob =</span> <span class="fl">0.5</span>),</span>
+<span id="cb19-7"><a aria-label="7"></a>  <span class="at">flower_visitation =</span> <span class="fu">rpois</span>(n_col, <span class="at">lambda =</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="fl">2.5</span> <span class="sc">+</span> <span class="fl">0.05</span> <span class="sc">*</span> corolla_depth <span class="sc">-</span> <span class="fl">1.5</span> <span class="sc">*</span> gut_parasite))</span>
+<span id="cb19-8"><a aria-label="8"></a>)</span>
+<span id="cb19-9"><a aria-label="9"></a></span>
+<span id="cb19-10"><a aria-label="10"></a>mod_collider1 <span class="ot">&lt;-</span> <span class="fu">glmmTMB</span>(gut_parasite <span class="sc">~</span> corolla_depth <span class="sc">+</span> flower_visitation, <span class="at">family =</span> binomial, <span class="at">data =</span> collider_data)</span>
+<span id="cb19-11"><a aria-label="11"></a>mod_collider2 <span class="ot">&lt;-</span> <span class="fu">glmmTMB</span>(gut_parasite <span class="sc">~</span> corolla_depth, <span class="at">family =</span> binomial, <span class="at">data =</span> collider_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="the-collider-controlling-vs.-not-controlling" class="slide level2 fig-slide">
@@ -831,10 +834,11 @@ Allen Bush-Beaupré
 <section id="the-descendant-simulate-and-fit" class="slide level2">
 <h2>The descendant: simulate and fit</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a>descendent_data <span class="ot">&lt;-</span> collider_data <span class="sc">|&gt;</span></span>
-<span id="cb23-2"><a aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">seed_set =</span> <span class="fu">rpois</span>(n_col, <span class="at">lambda =</span> <span class="fu">exp</span>(<span class="fl">0.5</span> <span class="sc">+</span> <span class="fl">0.3</span> <span class="sc">*</span> flower_visitation)))</span>
-<span id="cb23-3"><a aria-label="3"></a></span>
-<span id="cb23-4"><a aria-label="4"></a>mod_descendent1 <span class="ot">&lt;-</span> <span class="fu">glmmTMB</span>(gut_parasite <span class="sc">~</span> corolla_depth <span class="sc">+</span> seed_set, <span class="at">family =</span> binomial, <span class="at">data =</span> descendent_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">333</span>)</span>
+<span id="cb23-2"><a aria-label="2"></a>descendent_data <span class="ot">&lt;-</span> collider_data <span class="sc">|&gt;</span></span>
+<span id="cb23-3"><a aria-label="3"></a>  <span class="fu">mutate</span>(<span class="at">seed_set =</span> <span class="fu">rpois</span>(n_col, <span class="at">lambda =</span> <span class="fu">exp</span>(<span class="fl">0.5</span> <span class="sc">+</span> <span class="fl">0.3</span> <span class="sc">*</span> flower_visitation)))</span>
+<span id="cb23-4"><a aria-label="4"></a></span>
+<span id="cb23-5"><a aria-label="5"></a>mod_descendent1 <span class="ot">&lt;-</span> <span class="fu">glmmTMB</span>(gut_parasite <span class="sc">~</span> corolla_depth <span class="sc">+</span> seed_set, <span class="at">family =</span> binomial, <span class="at">data =</span> descendent_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="the-descendant-collider-vs.-descendant-vs.-nothing" class="slide level2 fig-slide">
@@ -1003,19 +1007,20 @@ $open
 <section id="simulate" class="slide level2">
 <h2>Simulate</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a>n_med <span class="ot">&lt;-</span> <span class="dv">3000</span></span>
-<span id="cb30-2"><a aria-label="2"></a></span>
-<span id="cb30-3"><a aria-label="3"></a>elevation <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n_med, <span class="dv">0</span>, <span class="dv">1</span>)</span>
-<span id="cb30-4"><a aria-label="4"></a>fragmentation <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n_med, <span class="dv">0</span> <span class="sc">-</span> <span class="fl">0.1</span> <span class="sc">*</span> elevation, <span class="dv">1</span>)</span>
-<span id="cb30-5"><a aria-label="5"></a>insect_abundance <span class="ot">&lt;-</span> <span class="fu">rpois</span>(n_med, <span class="fu">exp</span>(<span class="dv">4</span> <span class="sc">+</span> <span class="fl">0.1</span> <span class="sc">*</span> fragmentation <span class="sc">-</span> <span class="fl">0.01</span> <span class="sc">*</span> elevation))</span>
-<span id="cb30-6"><a aria-label="6"></a>bird_presence <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(n_med, <span class="at">size =</span> <span class="dv">1</span>, <span class="at">prob =</span> <span class="fu">plogis</span>(<span class="sc">-</span><span class="dv">3</span> <span class="sc">+</span> <span class="fl">0.1</span> <span class="sc">*</span> fragmentation <span class="sc">+</span> <span class="fl">0.05</span> <span class="sc">*</span> insect_abundance))</span>
-<span id="cb30-7"><a aria-label="7"></a></span>
-<span id="cb30-8"><a aria-label="8"></a>mediation_data <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb30-9"><a aria-label="9"></a>  <span class="at">elevation =</span> elevation,</span>
-<span id="cb30-10"><a aria-label="10"></a>  <span class="at">fragmentation =</span> fragmentation,</span>
-<span id="cb30-11"><a aria-label="11"></a>  <span class="at">insect_abundance =</span> insect_abundance,</span>
-<span id="cb30-12"><a aria-label="12"></a>  <span class="at">bird_presence =</span> bird_presence</span>
-<span id="cb30-13"><a aria-label="13"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">333</span>)</span>
+<span id="cb30-2"><a aria-label="2"></a>n_med <span class="ot">&lt;-</span> <span class="dv">3000</span></span>
+<span id="cb30-3"><a aria-label="3"></a></span>
+<span id="cb30-4"><a aria-label="4"></a>elevation <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n_med, <span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb30-5"><a aria-label="5"></a>fragmentation <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n_med, <span class="dv">0</span> <span class="sc">-</span> <span class="fl">0.1</span> <span class="sc">*</span> elevation, <span class="dv">1</span>)</span>
+<span id="cb30-6"><a aria-label="6"></a>insect_abundance <span class="ot">&lt;-</span> <span class="fu">rpois</span>(n_med, <span class="fu">exp</span>(<span class="dv">4</span> <span class="sc">+</span> <span class="fl">0.1</span> <span class="sc">*</span> fragmentation <span class="sc">-</span> <span class="fl">0.01</span> <span class="sc">*</span> elevation))</span>
+<span id="cb30-7"><a aria-label="7"></a>bird_presence <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(n_med, <span class="at">size =</span> <span class="dv">1</span>, <span class="at">prob =</span> <span class="fu">plogis</span>(<span class="sc">-</span><span class="dv">3</span> <span class="sc">+</span> <span class="fl">0.1</span> <span class="sc">*</span> fragmentation <span class="sc">+</span> <span class="fl">0.05</span> <span class="sc">*</span> insect_abundance))</span>
+<span id="cb30-8"><a aria-label="8"></a></span>
+<span id="cb30-9"><a aria-label="9"></a>mediation_data <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb30-10"><a aria-label="10"></a>  <span class="at">elevation =</span> elevation,</span>
+<span id="cb30-11"><a aria-label="11"></a>  <span class="at">fragmentation =</span> fragmentation,</span>
+<span id="cb30-12"><a aria-label="12"></a>  <span class="at">insect_abundance =</span> insect_abundance,</span>
+<span id="cb30-13"><a aria-label="13"></a>  <span class="at">bird_presence =</span> bird_presence</span>
+<span id="cb30-14"><a aria-label="14"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="two-models-one-per-arrow-bundle" class="slide level2">
@@ -1207,9 +1212,9 @@ $open
 <pre><code># A tibble: 3 × 4
   model                    estimate conf.low conf.high
   &lt;chr&gt;                       &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
-1 mod_total (no elevation)   0.0958   0.0790    0.113 
-2 mod_total_elev (total)     0.0965   0.0796    0.113 
-3 mod_outcome (direct)       0.0387   0.0170    0.0604</code></pre>
+1 mod_total (no elevation)   0.0900  0.0733     0.107 
+2 mod_total_elev (total)     0.0889  0.0719     0.106 
+3 mod_outcome (direct)       0.0142 -0.00735    0.0357</code></pre>
 </div>
 </div>
 <p>Elevation opens a backdoor (fragmentation ← elevation → insects → birds): the DAG asks for it in the total-effect model. Here its effect on insects is tiny (−0.01), so the bias is small — but it’s the DAG, not the size of the bias, that decides.</p>
