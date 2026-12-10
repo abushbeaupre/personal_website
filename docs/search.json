@@ -3994,7 +3994,7 @@
     "href": "workshops/intro_causal/index.html#wrap-up-and-further-reading",
     "title": "Introduction to Causal Inference in Ecology",
     "section": "Wrap-up and further reading",
-    "text": "Wrap-up and further reading\n\nFull write-up with additional detail, glossary and the collinearity/model-selection bonus: Introduction to causal inference in ecology\nmarginaleffects documentation: https://marginaleffects.com/\nMcElreath, Statistical Rethinking (book and lecture series): https://github.com/rmcelreath/stat_rethinking_2024\nPearl, Glymour & Jewell (2016), Causal Inference in Statistics: A Primer\nShipley (2016), Cause and Correlation in Biology (3rd ed.)\nArif & MacNeil (2023), on DAGs and causal inference in ecology\n“Let’s DAG in”: https://royalsocietypublishing.org/rspb/article/292/2051/20250963/234733/Let-s-DAG-in-how-directed-acyclic-graphs-can-help"
+    "text": "Wrap-up and further reading\n\nFull write-up with additional detail, glossary and the collinearity/model-selection bonus: Introduction to causal inference in ecology\nmarginaleffects documentation: https://marginaleffects.com/\nMcElreath, Statistical Rethinking (book and lecture series): https://github.com/rmcelreath/stat_rethinking_2024\nPearl, Glymour & Jewell (2016), Causal Inference in Statistics: A Primer\nShipley (2026), Cause and Correlation in Biology (3rd ed.)\nArif & MacNeil (2023), on DAGs and causal inference in ecology\n“Let’s DAG in”: https://royalsocietypublishing.org/rspb/article/292/2051/20250963/234733/Let-s-DAG-in-how-directed-acyclic-graphs-can-help"
   },
   {
     "objectID": "workshops/intro_causal/student_handout.html",

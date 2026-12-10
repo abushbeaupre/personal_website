@@ -1270,6 +1270,6 @@ Now apply what we learned today to your data! Draw the DAG for your own research
 - `marginaleffects` documentation: <https://marginaleffects.com/>
 - McElreath, *Statistical Rethinking* (book and lecture series): <https://github.com/rmcelreath/stat_rethinking_2024>
 - Pearl, Glymour & Jewell (2016), *Causal Inference in Statistics: A Primer*
-- Shipley (2016), *Cause and Correlation in Biology* (3rd ed.)
+- Shipley (2026), *Cause and Correlation in Biology* (3rd ed.)
 - Arif & MacNeil (2023), on DAGs and causal inference in ecology
 - "Let's DAG in": <https://royalsocietypublishing.org/rspb/article/292/2051/20250963/234733/Let-s-DAG-in-how-directed-acyclic-graphs-can-help>
