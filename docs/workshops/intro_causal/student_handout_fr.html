@@ -794,7 +794,7 @@ window.Quarto = {
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>descendent_data <span class="ot">&lt;-</span> collider_data <span class="sc">|&gt;</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">seed_set =</span> <span class="fu">rpois</span>(n_col, <span class="at">lambda =</span> <span class="fu">exp</span>(<span class="fl">0.5</span> <span class="sc">+</span> <span class="fl">0.4</span> <span class="sc">*</span> flower_visitation)))</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">seed_set =</span> <span class="fu">rpois</span>(n_col, <span class="at">lambda =</span> <span class="fu">exp</span>(<span class="fl">0.5</span> <span class="sc">+</span> <span class="fl">0.2</span> <span class="sc">*</span> flower_visitation)))</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>mod_descendent1 <span class="ot">&lt;-</span> <span class="fu">glmmTMB</span>(gut_parasite <span class="sc">~</span> corolla_depth <span class="sc">+</span> seed_set, <span class="at">family =</span> binomial, <span class="at">data =</span> descendent_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -957,14 +957,14 @@ Formula:          insect_abundance ~ fragmentation + elevation
 Data: mediation_data
 
       AIC       BIC    logLik -2*log(L)  df.resid 
-  20386.2   20404.2  -10190.1   20380.2      2997 
+  20356.9   20374.9  -10175.4   20350.9      2997 
 
 
 Conditional model:
                Estimate Std. Error z value Pr(&gt;|z|)    
-(Intercept)    3.996482   0.002484  1609.2  &lt; 2e-16 ***
-fragmentation  0.098086   0.002457    39.9  &lt; 2e-16 ***
-elevation     -0.010622   0.002485    -4.3 1.92e-05 ***
+(Intercept)    3.999061   0.002480  1612.6  &lt; 2e-16 ***
+fragmentation  0.102517   0.002494    41.1  &lt; 2e-16 ***
+elevation     -0.011071   0.002492    -4.4 8.91e-06 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
@@ -975,14 +975,14 @@ Formula:          bird_presence ~ fragmentation + insect_abundance
 Data: mediation_data
 
       AIC       BIC    logLik -2*log(L)  df.resid 
-   3945.3    3963.3   -1969.7    3939.3      2997 
+   3949.1    3967.1   -1971.5    3943.1      2997 
 
 
 Conditional model:
-                 Estimate Std. Error z value Pr(&gt;|z|)    
-(Intercept)      -3.03084    0.29738 -10.192   &lt;2e-16 ***
-fragmentation     0.07750    0.04725   1.640    0.101    
-insect_abundance  0.05089    0.00537   9.477   &lt;2e-16 ***
+                  Estimate Std. Error z value Pr(&gt;|z|)    
+(Intercept)      -2.583071   0.295974  -8.727  &lt; 2e-16 ***
+fragmentation     0.115425   0.048416   2.384   0.0171 *  
+insect_abundance  0.041069   0.005329   7.707 1.29e-14 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
