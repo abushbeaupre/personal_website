@@ -527,7 +527,7 @@ Allen Bush-Beaupré
 <h2>The fork: simulate</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">333</span>)</span>
-<span id="cb8-2"><a aria-label="2"></a>n <span class="ot">&lt;-</span> <span class="dv">1000</span></span>
+<span id="cb8-2"><a aria-label="2"></a>n <span class="ot">&lt;-</span> <span class="dv">3000</span></span>
 <span id="cb8-3"><a aria-label="3"></a></span>
 <span id="cb8-4"><a aria-label="4"></a>data_fork <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
 <span id="cb8-5"><a aria-label="5"></a>    <span class="at">temperature =</span> <span class="fu">rnorm</span>(n, <span class="at">mean =</span> <span class="dv">0</span>, <span class="at">sd =</span> <span class="dv">1</span>),</span>
@@ -678,10 +678,10 @@ Allen Bush-Beaupré
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 6
-  model              term      estimate conf.low conf.high   p.value
-  &lt;chr&gt;              &lt;chr&gt;        &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;
-1 mod_pipe1 (direct) feed_freq   0.0137 -0.00399    0.0313 0.129    
-2 mod_pipe2 (total)  feed_freq   0.0436  0.0231     0.0642 0.0000310</code></pre>
+  model              term      estimate conf.low conf.high       p.value
+  &lt;chr&gt;              &lt;chr&gt;        &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;         &lt;dbl&gt;
+1 mod_pipe1 (direct) feed_freq  0.00262 -0.00699    0.0122 0.593        
+2 mod_pipe2 (total)  feed_freq  0.0364   0.0243     0.0485 0.00000000385</code></pre>
 </div>
 <details class="code-fold">
 <summary>Code</summary>

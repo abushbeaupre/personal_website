@@ -301,7 +301,7 @@ plot_dag(dag_eco_fork)
 
 ```{r}
 set.seed(333)
-n <- 1000
+n <- 3000
 
 data_fork <- tibble(
     temperature = rnorm(n, mean = 0, sd = 1),

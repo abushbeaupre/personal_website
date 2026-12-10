@@ -262,7 +262,7 @@ Nous simulons en conséquence — remarquez que `flowering` n'apparaît pas dans
 ```{r}
 #| label: fork-simulate
 set.seed(333)
-n <- 1000
+n <- 3000
 
 data_fork <- tibble(
     temperature = rnorm(n, mean = 0, sd = 1),

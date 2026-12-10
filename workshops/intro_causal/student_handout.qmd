@@ -262,7 +262,7 @@ We simulate accordingly — note that `flowering` does not appear in `bird_arriv
 ```{r}
 #| label: fork-simulate
 set.seed(333)
-n <- 1000
+n <- 3000
 
 data_fork <- tibble(
     temperature = rnorm(n, mean = 0, sd = 1),
