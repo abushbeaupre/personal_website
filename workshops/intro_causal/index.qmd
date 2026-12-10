@@ -571,7 +571,7 @@ plot_dag(dag_descendent_collider)
 
 ```{r}
 descendent_data <- collider_data |>
-  mutate(seed_set = rpois(n_col, lambda = exp(0.5 + 0.2 * flower_visitation)))
+  mutate(seed_set = rpois(n_col, lambda = exp(0.5 + 0.3 * flower_visitation)))
 
 mod_descendent1 <- glmmTMB(gut_parasite ~ corolla_depth + seed_set, family = binomial, data = descendent_data)
 ```

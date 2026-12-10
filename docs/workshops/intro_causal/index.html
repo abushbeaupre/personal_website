@@ -832,7 +832,7 @@ Allen Bush-Beaupré
 <h2>The descendant: simulate and fit</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a>descendent_data <span class="ot">&lt;-</span> collider_data <span class="sc">|&gt;</span></span>
-<span id="cb23-2"><a aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">seed_set =</span> <span class="fu">rpois</span>(n_col, <span class="at">lambda =</span> <span class="fu">exp</span>(<span class="fl">0.5</span> <span class="sc">+</span> <span class="fl">0.2</span> <span class="sc">*</span> flower_visitation)))</span>
+<span id="cb23-2"><a aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">seed_set =</span> <span class="fu">rpois</span>(n_col, <span class="at">lambda =</span> <span class="fu">exp</span>(<span class="fl">0.5</span> <span class="sc">+</span> <span class="fl">0.3</span> <span class="sc">*</span> flower_visitation)))</span>
 <span id="cb23-3"><a aria-label="3"></a></span>
 <span id="cb23-4"><a aria-label="4"></a>mod_descendent1 <span class="ot">&lt;-</span> <span class="fu">glmmTMB</span>(gut_parasite <span class="sc">~</span> corolla_depth <span class="sc">+</span> seed_set, <span class="at">family =</span> binomial, <span class="at">data =</span> descendent_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -1207,9 +1207,9 @@ $open
 <pre><code># A tibble: 3 × 4
   model                    estimate conf.low conf.high
   &lt;chr&gt;                       &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
-1 mod_total (no elevation)   0.0827  0.0652     0.100 
-2 mod_total_elev (total)     0.0816  0.0640     0.0991
-3 mod_outcome (direct)       0.0270  0.00475    0.0493</code></pre>
+1 mod_total (no elevation)   0.0958   0.0790    0.113 
+2 mod_total_elev (total)     0.0965   0.0796    0.113 
+3 mod_outcome (direct)       0.0387   0.0170    0.0604</code></pre>
 </div>
 </div>
 <p>Elevation opens a backdoor (fragmentation ← elevation → insects → birds): the DAG asks for it in the total-effect model. Here its effect on insects is tiny (−0.01), so the bias is small — but it’s the DAG, not the size of the bias, that decides.</p>
