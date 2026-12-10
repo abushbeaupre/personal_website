@@ -468,7 +468,7 @@ plot_dag(dag_collider)
 ## The collider: simulate and fit
 
 ```{r}
-n_col <- 1000
+n_col <- 3000
 
 collider_data <- tibble(
   corolla_depth = rnorm(n_col, mean = 50, sd = 20),

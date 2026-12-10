@@ -723,7 +723,7 @@ Allen Bush-Beaupré
 <section id="the-collider-simulate-and-fit" class="slide level2">
 <h2>The collider: simulate and fit</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a>n_col <span class="ot">&lt;-</span> <span class="dv">1000</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a>n_col <span class="ot">&lt;-</span> <span class="dv">3000</span></span>
 <span id="cb19-2"><a aria-label="2"></a></span>
 <span id="cb19-3"><a aria-label="3"></a>collider_data <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
 <span id="cb19-4"><a aria-label="4"></a>  <span class="at">corolla_depth =</span> <span class="fu">rnorm</span>(n_col, <span class="at">mean =</span> <span class="dv">50</span>, <span class="at">sd =</span> <span class="dv">20</span>),</span>
@@ -1192,9 +1192,9 @@ $open
 <pre><code># A tibble: 3 × 4
   model                    estimate conf.low conf.high
   &lt;chr&gt;                       &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
-1 mod_total (no elevation)   0.0853  0.0686     0.102 
-2 mod_total_elev (total)     0.0864  0.0697     0.103 
-3 mod_outcome (direct)       0.0135 -0.00786    0.0348</code></pre>
+1 mod_total (no elevation)   0.0835  0.0664     0.101 
+2 mod_total_elev (total)     0.0823  0.0651     0.0995
+3 mod_outcome (direct)       0.0181 -0.00355    0.0397</code></pre>
 </div>
 </div>
 <p>Elevation opens a backdoor (fragmentation ← elevation → insects → birds): the DAG asks for it in the total-effect model. Here its effect on insects is tiny (−0.01), so the bias is small — but it’s the DAG, not the size of the bias, that decides.</p>
