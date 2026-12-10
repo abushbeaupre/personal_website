@@ -413,6 +413,19 @@ Allen Bush-Beaupré
 <li><a href="https://dagitty.net/">dagitty.net</a></li>
 </ul>
 </section>
+<section id="inspiration-for-this-workshop" class="slide level2 fig-slide">
+<h2>Inspiration for this workshop</h2>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img data-src="shipley.png"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img data-src="rethinking.png"></p>
+</div>
+</div>
+</div>
+</section>
 <section>
 <section id="part-1-dags-and-the-four-elemental-confounds" class="title-slide slide level1 center">
 <h1>Part 1 — DAGs and the four elemental confounds</h1>
@@ -715,7 +728,7 @@ Allen Bush-Beaupré
 <span id="cb19-3"><a aria-label="3"></a>collider_data <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
 <span id="cb19-4"><a aria-label="4"></a>  <span class="at">corolla_depth =</span> <span class="fu">rnorm</span>(n_col, <span class="at">mean =</span> <span class="dv">50</span>, <span class="at">sd =</span> <span class="dv">20</span>),</span>
 <span id="cb19-5"><a aria-label="5"></a>  <span class="at">gut_parasite =</span> <span class="fu">rbinom</span>(n_col, <span class="at">size =</span> <span class="dv">1</span>, <span class="at">prob =</span> <span class="fl">0.5</span>),</span>
-<span id="cb19-6"><a aria-label="6"></a>  <span class="at">flower_visitation =</span> <span class="fu">rpois</span>(n_col, <span class="at">lambda =</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="dv">1</span> <span class="sc">+</span> <span class="fl">0.03</span> <span class="sc">*</span> corolla_depth <span class="sc">-</span> <span class="fl">0.6</span> <span class="sc">*</span> gut_parasite))</span>
+<span id="cb19-6"><a aria-label="6"></a>  <span class="at">flower_visitation =</span> <span class="fu">rpois</span>(n_col, <span class="at">lambda =</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="fl">2.5</span> <span class="sc">+</span> <span class="fl">0.05</span> <span class="sc">*</span> corolla_depth <span class="sc">-</span> <span class="fl">1.5</span> <span class="sc">*</span> gut_parasite))</span>
 <span id="cb19-7"><a aria-label="7"></a>)</span>
 <span id="cb19-8"><a aria-label="8"></a></span>
 <span id="cb19-9"><a aria-label="9"></a>mod_collider1 <span class="ot">&lt;-</span> <span class="fu">glmmTMB</span>(gut_parasite <span class="sc">~</span> corolla_depth <span class="sc">+</span> flower_visitation, <span class="at">family =</span> binomial, <span class="at">data =</span> collider_data)</span>
@@ -933,8 +946,8 @@ $open
 </ol>
 </section></section>
 <section>
-<section id="part-2-direct-indirect-and-total-effects" class="title-slide slide level1 center">
-<h1>Part 2 — Direct, indirect and total effects</h1>
+<section id="part-2-going-with-the-flow-direct-indirect-and-total-effects" class="title-slide slide level1 center">
+<h1>Part 2 — Going with the flow: Direct, indirect and total effects</h1>
 
 </section>
 <section id="more-than-one-path" class="slide level2">
@@ -1179,9 +1192,9 @@ $open
 <pre><code># A tibble: 3 × 4
   model                    estimate conf.low conf.high
   &lt;chr&gt;                       &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
-1 mod_total (no elevation)   0.0878  0.0711     0.104 
-2 mod_total_elev (total)     0.0869  0.0701     0.104 
-3 mod_outcome (direct)       0.0203 -0.00100    0.0416</code></pre>
+1 mod_total (no elevation)   0.0853  0.0686     0.102 
+2 mod_total_elev (total)     0.0864  0.0697     0.103 
+3 mod_outcome (direct)       0.0135 -0.00786    0.0348</code></pre>
 </div>
 </div>
 <p>Elevation opens a backdoor (fragmentation ← elevation → insects → birds): the DAG asks for it in the total-effect model. Here its effect on insects is tiny (−0.01), so the bias is small — but it’s the DAG, not the size of the bias, that decides.</p>
@@ -1686,7 +1699,7 @@ $open
 <li><code>marginaleffects</code> documentation: <a href="https://marginaleffects.com/" class="uri">https://marginaleffects.com/</a></li>
 <li>McElreath, <em>Statistical Rethinking</em> (book and lecture series): <a href="https://github.com/rmcelreath/stat_rethinking_2024" class="uri">https://github.com/rmcelreath/stat_rethinking_2024</a></li>
 <li>Pearl, Glymour &amp; Jewell (2016), <em>Causal Inference in Statistics: A Primer</em></li>
-<li>Shipley (2016), <em>Cause and Correlation in Biology</em> (2nd ed.)</li>
+<li>Shipley (2016), <em>Cause and Correlation in Biology</em> (3rd ed.)</li>
 <li>Arif &amp; MacNeil (2023), on DAGs and causal inference in ecology</li>
 <li>“Let’s DAG in”: <a href="https://royalsocietypublishing.org/rspb/article/292/2051/20250963/234733/Let-s-DAG-in-how-directed-acyclic-graphs-can-help" class="uri">https://royalsocietypublishing.org/rspb/article/292/2051/20250963/234733/Let-s-DAG-in-how-directed-acyclic-graphs-can-help</a></li>
 </ul>

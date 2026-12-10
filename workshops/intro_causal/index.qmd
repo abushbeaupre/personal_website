@@ -207,6 +207,14 @@ paths(dag, from = "x", to = "y", Z = character())
 - Handy for sketching a DAG with a collaborator, or as a first draft before writing `dagify()` code
 - [dagitty.net](https://dagitty.net/)
 
+## Inspiration for this workshop {.fig-slide}
+
+::: {layout-ncol="2"}
+![](shipley.png)
+
+![](rethinking.png)
+:::
+
 # Part 1 — DAGs and the four elemental confounds
 
 ## Three research objectives
@@ -465,7 +473,7 @@ n_col <- 1000
 collider_data <- tibble(
   corolla_depth = rnorm(n_col, mean = 50, sd = 20),
   gut_parasite = rbinom(n_col, size = 1, prob = 0.5),
-  flower_visitation = rpois(n_col, lambda = exp(-1 + 0.03 * corolla_depth - 0.6 * gut_parasite))
+  flower_visitation = rpois(n_col, lambda = exp(-2.5 + 0.05 * corolla_depth - 1.5 * gut_parasite))
 )
 
 mod_collider1 <- glmmTMB(gut_parasite ~ corolla_depth + flower_visitation, family = binomial, data = collider_data)
@@ -618,7 +626,7 @@ The only path runs through the collider `flower_visitation`: **closed** at rest.
 4.  **Colliders** are closed at rest — conditioning on them (or their **descendants**) manufactures associations
 5.  The same action — adding a variable — can rescue or sabotage an analysis, depending on its position in the DAG
 
-# Part 2 — Direct, indirect and total effects
+# Part 2 — Going with the flow: Direct, indirect and total effects
 
 ## More than one path
 
@@ -1262,6 +1270,6 @@ Now apply what we learned today to your data! Draw the DAG for your own research
 - `marginaleffects` documentation: <https://marginaleffects.com/>
 - McElreath, *Statistical Rethinking* (book and lecture series): <https://github.com/rmcelreath/stat_rethinking_2024>
 - Pearl, Glymour & Jewell (2016), *Causal Inference in Statistics: A Primer*
-- Shipley (2016), *Cause and Correlation in Biology* (2nd ed.)
+- Shipley (2016), *Cause and Correlation in Biology* (3rd ed.)
 - Arif & MacNeil (2023), on DAGs and causal inference in ecology
 - "Let's DAG in": <https://royalsocietypublishing.org/rspb/article/292/2051/20250963/234733/Let-s-DAG-in-how-directed-acyclic-graphs-can-help>

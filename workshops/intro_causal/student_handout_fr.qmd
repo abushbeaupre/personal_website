@@ -395,7 +395,7 @@ n_col <- 1000
 collider_data <- tibble(
   corolla_depth = rnorm(n_col, mean = 50, sd = 20),
   gut_parasite = rbinom(n_col, size = 1, prob = 0.5),
-  flower_visitation = rpois(n_col, lambda = exp(-1 + 0.03 * corolla_depth - 0.6 * gut_parasite))
+  flower_visitation = rpois(n_col, lambda = exp(-2.5 + 0.05 * corolla_depth - 1.5 * gut_parasite))
 )
 
 mod_collider1 <- glmmTMB(gut_parasite ~ corolla_depth + flower_visitation, family = binomial, data = collider_data)
