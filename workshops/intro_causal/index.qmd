@@ -386,13 +386,15 @@ mod_pipe2 <- glmmTMB(fledge_prob ~ feed_freq, family = binomial, data = pipe_dat
 
 ```{r}
 #| code-fold: true
-avg_predictions(mod_pipe1, variables = "feed_freq") |>
+avg_predictions(mod_pipe1, type = "link", variables = "feed_freq") |>
+  mutate(estimate = plogis(estimate), conf.low = plogis(conf.low), conf.high = plogis(conf.high)) |>
   ggplot(aes(feed_freq, estimate)) +
   geom_ribbon(aes(ymin = conf.low, ymax = conf.high), fill = "white", alpha = 0.3) +
   geom_line(color = "white", linewidth = 2, lineend = "round") +
   labs(y = "Fledgeling probability", title = "Controlling for chick mass") +
   theme(plot.title = element_text(size = 12)) +
-avg_predictions(mod_pipe2, variables = "feed_freq") |>
+avg_predictions(mod_pipe2, type = "link", variables = "feed_freq") |>
+  mutate(estimate = plogis(estimate), conf.low = plogis(conf.low), conf.high = plogis(conf.high)) |>
   ggplot(aes(feed_freq, estimate)) +
   geom_ribbon(aes(ymin = conf.low, ymax = conf.high), fill = "white", alpha = 0.3) +
   geom_line(color = "white", linewidth = 2, lineend = "round") +
@@ -484,13 +486,15 @@ mod_collider2 <- glmmTMB(gut_parasite ~ corolla_depth, family = binomial, data =
 
 ```{r}
 #| code-fold: true
-avg_predictions(mod_collider1, variables = "corolla_depth") |>
+avg_predictions(mod_collider1, type = "link", variables = "corolla_depth") |>
+  mutate(estimate = plogis(estimate), conf.low = plogis(conf.low), conf.high = plogis(conf.high)) |>
   ggplot(aes(corolla_depth, estimate)) +
   geom_ribbon(aes(ymin = conf.low, ymax = conf.high), fill = "white", alpha = 0.3) +
   geom_line(color = "white", linewidth = 2, lineend = "round") +
   labs(y = "Gut parasite presence", title = "Controlling for flower visitation") +
   theme(plot.title = element_text(size = 12)) +
-avg_predictions(mod_collider2, variables = "corolla_depth") |>
+avg_predictions(mod_collider2, type = "link", variables = "corolla_depth") |>
+  mutate(estimate = plogis(estimate), conf.low = plogis(conf.low), conf.high = plogis(conf.high)) |>
   ggplot(aes(corolla_depth, estimate)) +
   geom_ribbon(aes(ymin = conf.low, ymax = conf.high), fill = "white", alpha = 0.3) +
   geom_line(color = "white", linewidth = 2, lineend = "round") +
@@ -522,7 +526,12 @@ collider_data |>
 
 mod_collided <- glmmTMB(gut_parasite ~ corolla_depth, family = binomial, data = collided_data)
 
-avg_predictions(mod_collided, variables = "corolla_depth") |>
+avg_predictions(
+  mod_collided,
+  type = "link",
+  variables = list(corolla_depth = seq(min(collided_data$corolla_depth), max(collided_data$corolla_depth), length.out = 30))
+) |>
+  mutate(estimate = plogis(estimate), conf.low = plogis(conf.low), conf.high = plogis(conf.high)) |>
   ggplot(aes(corolla_depth, estimate)) +
   geom_ribbon(aes(ymin = conf.low, ymax = conf.high), fill = "white", alpha = 0.3) +
   geom_line(color = "white", linewidth = 2, lineend = "round") +
@@ -572,13 +581,14 @@ mod_descendent1 <- glmmTMB(gut_parasite ~ corolla_depth + seed_set, family = bin
 ```{r}
 #| code-fold: true
 bind_rows(
-  avg_predictions(mod_collider1, variables = "corolla_depth") |>
+  avg_predictions(mod_collider1, type = "link", variables = "corolla_depth") |>
     mutate(model = "Collider"),
-  avg_predictions(mod_descendent1, variables = "corolla_depth") |>
+  avg_predictions(mod_descendent1, type = "link", variables = "corolla_depth") |>
     mutate(model = "Descendant"),
-  avg_predictions(mod_collider2, variables = "corolla_depth") |>
+  avg_predictions(mod_collider2, type = "link", variables = "corolla_depth") |>
     mutate(model = "Nothing")
 ) |>
+  mutate(estimate = plogis(estimate), conf.low = plogis(conf.low), conf.high = plogis(conf.high)) |>
   ggplot(aes(corolla_depth, estimate, color = model, fill = model)) +
   geom_ribbon(aes(ymin = conf.low, ymax = conf.high), color = NA, alpha = 0.2) +
   geom_line(linewidth = 2, lineend = "round") +
@@ -697,8 +707,9 @@ This is essentially what **structural equation models (SEMs)** do — fitting li
 
 ```{r}
 #| code-fold: true
-pred_insect_fragmentation <- predictions(mod_mediator, vcov = TRUE,
-                                          newdata = datagrid(fragmentation = seq(from = min(mediation_data$fragmentation), to = max(mediation_data$fragmentation), length.out = 3000)))
+pred_insect_fragmentation <- predictions(mod_mediator, type = "link", vcov = TRUE,
+                                          newdata = datagrid(fragmentation = seq(from = min(mediation_data$fragmentation), to = max(mediation_data$fragmentation), length.out = 3000))) |>
+  mutate(estimate = exp(estimate), conf.low = exp(conf.low), conf.high = exp(conf.high))
 
 p_insect_fragmentation <- ggplot(data = pred_insect_fragmentation) +
   geom_line(aes(y = estimate, x = fragmentation), color = "white", linewidth = 2, lineend = "round") +
@@ -711,8 +722,9 @@ p_insect_fragmentation
 
 ```{r}
 #| code-fold: true
-pred_bird_fragmentation <- predictions(mod_outcome, vcov = TRUE,
-                                        newdata = datagrid(fragmentation = seq(from = min(mediation_data$fragmentation), to = max(mediation_data$fragmentation), length.out = 30)))
+pred_bird_fragmentation <- predictions(mod_outcome, type = "link", vcov = TRUE,
+                                        newdata = datagrid(fragmentation = seq(from = min(mediation_data$fragmentation), to = max(mediation_data$fragmentation), length.out = 30))) |>
+  mutate(estimate = plogis(estimate), conf.low = plogis(conf.low), conf.high = plogis(conf.high))
 
 p_bird_fragmentation <- ggplot(data = pred_bird_fragmentation) +
   geom_line(aes(y = estimate, x = fragmentation), color = "white", linewidth = 2, lineend = "round") +
@@ -727,8 +739,9 @@ Holding insect abundance fixed (at its mean).
 
 ```{r}
 #| code-fold: true
-pred_bird_insect <- predictions(mod_outcome, vcov = TRUE,
-                                 newdata = datagrid(insect_abundance = seq(from = min(mediation_data$insect_abundance), to = max(mediation_data$insect_abundance), length.out = 30)))
+pred_bird_insect <- predictions(mod_outcome, type = "link", vcov = TRUE,
+                                 newdata = datagrid(insect_abundance = seq(from = min(mediation_data$insect_abundance), to = max(mediation_data$insect_abundance), length.out = 30))) |>
+  mutate(estimate = plogis(estimate), conf.low = plogis(conf.low), conf.high = plogis(conf.high))
 
 p_bird_insect <- ggplot(data = pred_bird_insect) +
   geom_line(aes(y = estimate, x = insect_abundance), color = "white", linewidth = 2, lineend = "round") +
@@ -742,9 +755,10 @@ p_bird_insect
 Feed the **predicted** insect abundances (from the fragmentation grid) into the outcome model:
 
 ```{r}
-pred_bird_mediated <- predictions(mod_outcome, vcov = TRUE, newdata = datagrid(insect_abundance = pred_insect_fragmentation$estimate))
+pred_bird_mediated <- predictions(mod_outcome, type = "link", vcov = TRUE, newdata = datagrid(insect_abundance = pred_insect_fragmentation$estimate))
 
 pred_bird_mediated <- pred_bird_mediated |>
+  mutate(estimate = plogis(estimate), conf.low = plogis(conf.low), conf.high = plogis(conf.high)) |>
   select(-fragmentation) |>
   mutate(fragmentation = pred_insect_fragmentation$fragmentation)
 ```
@@ -771,8 +785,9 @@ Remove the mediator → the pipe through insects stays **open**:
 ```{r}
 mod_total <- glmmTMB(bird_presence ~ fragmentation, family = binomial, data = mediation_data)
 
-pred_bird_total <- predictions(mod_total, vcov = TRUE,
-                                newdata = datagrid(fragmentation = seq(from = min(mediation_data$fragmentation), to = max(mediation_data$fragmentation), length.out = 30)))
+pred_bird_total <- predictions(mod_total, type = "link", vcov = TRUE,
+                                newdata = datagrid(fragmentation = seq(from = min(mediation_data$fragmentation), to = max(mediation_data$fragmentation), length.out = 30))) |>
+  mutate(estimate = plogis(estimate), conf.low = plogis(conf.low), conf.high = plogis(conf.high))
 
 p_bird_total <- ggplot(data = pred_bird_total) +
   geom_line(aes(y = estimate, x = fragmentation), color = "white", linewidth = 2, lineend = "round") +
@@ -966,7 +981,8 @@ Black-spot trematode load on perch: snail hosts shed cercariae at a rate governe
 mod_perch_parasite <- glmmTMB(perch_abun ~ water_depth + pondweed_density + scale(parasite_load), family = poisson(link = "log"), data = exercise_data)
 # Note: parasite_load is heavy-tailed, so scale() it rather than using the raw variable
 
-avg_predictions(mod_perch_parasite, variables = "pondweed_density") |>
+avg_predictions(mod_perch_parasite, type = "link", variables = "pondweed_density") |>
+    mutate(estimate = exp(estimate), conf.low = exp(conf.low), conf.high = exp(conf.high)) |>
     ggplot(aes(x = pondweed_density, y = estimate)) +
     geom_line(color = "slategray1", linewidth = 2, lineend = "round") +
     geom_ribbon(aes(ymin = conf.low, ymax = conf.high), fill = "slategray1", alpha = 0.2) +
@@ -1073,10 +1089,11 @@ mod_perch_seepage <- glmmTMB(perch_abun ~ water_depth + pondweed_density + seepa
 ```{r}
 #| code-fold: true
 bind_rows(
-  avg_predictions(mod_perch_parasite, variables = "pondweed_density") |> mutate(model = "parasite"),
-  avg_predictions(mod_perch_index, variables = "pondweed_density") |> mutate(model = "S index"),
-  avg_predictions(mod_perch_seepage, variables = "pondweed_density") |> mutate(model = "seepage")
+  avg_predictions(mod_perch_parasite, type = "link", variables = "pondweed_density") |> mutate(model = "parasite"),
+  avg_predictions(mod_perch_index, type = "link", variables = "pondweed_density") |> mutate(model = "S index"),
+  avg_predictions(mod_perch_seepage, type = "link", variables = "pondweed_density") |> mutate(model = "seepage")
 ) |>
+    mutate(estimate = exp(estimate), conf.low = exp(conf.low), conf.high = exp(conf.high)) |>
     ggplot(aes(x = pondweed_density, y = estimate)) +
     geom_line(aes(color = model), linewidth = 2, lineend = "round") +
     geom_ribbon(aes(ymin = conf.low, ymax = conf.high, fill = model), alpha = 0.2) +
@@ -1229,19 +1246,22 @@ Harvesting substantially reduces pondweed density...
 #| code-fold: true
 COLS <- alpha(colorRampPalette(c("seashell","tomato3"))(30),0.8)
 
-predictions(mod_zooplankton, newdata = datagrid(pondweed_density = seq(from = min(exercise_data$pondweed_density), to = max(exercise_data$pondweed_density), length.out = 30))) |>
+predictions(mod_zooplankton, type = "link", newdata = datagrid(pondweed_density = seq(from = min(exercise_data$pondweed_density), to = max(exercise_data$pondweed_density), length.out = 30))) |>
+  mutate(estimate = exp(estimate), conf.low = exp(conf.low), conf.high = exp(conf.high)) |>
   ggplot(aes(x = pondweed_density, y = estimate, ymin = conf.low, ymax = conf.high)) +
   geom_line(linewidth = 3, lineend = "round", color = "white") +
   geom_ribbon(alpha = 0.2, fill = "white") +
   labs(y = "Zooplankton abundance") -> p_zooplankton_pondweed
 
-avg_predictions(mod_density_harvest, variables = "weed_harvest", type = "response") |>
+avg_predictions(mod_density_harvest, type = "link", variables = "weed_harvest") |>
+  mutate(estimate = exp(estimate)) |>
   select(estimate, weed_harvest) |>
   pivot_wider(names_from = "weed_harvest", values_from = "estimate") |>
   reframe(pondweed_density = seq(from = `0`, to = `1`, length.out = 30)) -> pred_weed_density
 
-predictions(mod_zooplankton, newdata = datagrid(pondweed_density = pred_weed_density$pondweed_density)) |>
+predictions(mod_zooplankton, type = "link", newdata = datagrid(pondweed_density = pred_weed_density$pondweed_density)) |>
   as_tibble() |>
+  mutate(estimate = exp(estimate), conf.low = exp(conf.low), conf.high = exp(conf.high)) |>
    mutate(weed_harvest = seq(from = 1, to = 0, length.out = 30))-> pred_zooplankton_weed
 
 p_zooplankton_pondweed +
