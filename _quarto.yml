@@ -1,6 +1,17 @@
 project:
   type: website
   output-dir: docs
+  render:
+    - "*.qmd"
+    - "**/*.qmd"
+    - "!classes/bio311_2027/chapters/**"
+    - "!classes/bio311_2027/slides/**"
+    - "!classes/bio311_2027/exercises/**"
+    - "!classes/bio311_2027/handouts/**"
+    - "!classes/bio311_2027/_book/**"
+    - "!classes/bio311_2027/PROJECT_LOG.md"
+    - "!classes/bio311_2027/SKILLS.md"
+    - "!classes/bio311_2027/COURSE_SPECS.md"
 
 website:
   title: "Allen Bush-Beaupré"

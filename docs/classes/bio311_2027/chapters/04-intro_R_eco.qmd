@@ -1,0 +1,188 @@
+---
+title: "Chapter 04: Introduction to R, Part 1 (Life Science Case Study)"
+---
+
+## Overview
+
+So far, we have managed data and calculated summary statistics (mean, median, mode, variance, standard deviation) by hand and in Excel. Starting today, we move into **R**, the programming language we will use for the rest of the course. This chapter covers the basic building blocks that every R user needs: running code, creating objects, R's core data types, and vectors. We will revisit our life science case study, but instead of a spreadsheet, our data will live inside R.
+
+## Learning Objectives
+
+By the end of this chapter, you should be able to:
+
+- Explain the difference between the **console** and a **script**, and why we write scripts.
+- Use R as a calculator and explain the order of operations.
+- Create objects with the assignment operator (`<-`) and explain what an object is.
+- Identify R's basic data types: numeric, character, logical, and factor.
+- Create, index, and perform operations on **vectors**.
+- Use built-in functions (e.g., `mean()`, `sum()`, `length()`) and understand the general `function(argument)` syntax.
+- Install and load a package with `install.packages()` and `library()`.
+
+## Why Learn R?
+
+Excel is excellent for small, simple datasets and quick calculations, but it has real limits for scientific work:
+
+- It is hard to reproduce exactly what you did (clicking buttons leaves no record).
+- It becomes unwieldy with large datasets or repeated analyses.
+- Many statistical methods (the ones we'll use later in this course: comparing groups, regression, GLMs) are not built in.
+
+R solves these problems. Because we *write code* instead of clicking buttons, every analysis is a reproducible recipe: anyone (including future-you) can re-run it and get the same answer.
+
+## The Console vs. a Script
+
+- The **console** is where R immediately evaluates code you type, one line at a time. It's good for quick checks, but nothing you type there is saved.
+- A **script** (a `.R` or `.qmd` file) is a text file of commands you can save, edit, and re-run from top to bottom. **Always work in a script**, and send lines to the console to run them (in RStudio: `Ctrl+Enter` on Windows, `Cmd+Enter` on Mac).
+
+::: {.callout-note}
+This course uses **RStudio** exclusively. Make sure RStudio (not base R, and not another editor) is the program you open for every class and assignment.
+:::
+
+::: {.callout-tip}
+Treat your script as a lab notebook: it should contain everything needed to reproduce your analysis from raw data to final result.
+:::
+
+## R as a Calculator
+
+R understands standard arithmetic and the usual order of operations (PEMDAS):
+
+```{r}
+2 + 2
+10 / 4
+(3 + 5) * 2
+2^3        # exponent
+10 %% 3    # remainder (modulo)
+```
+
+## Objects and Assignment
+
+In R, we store values in **objects** using the assignment operator `<-` (read as "gets"). This is one of the most important concepts in R: almost everything we do involves creating and manipulating objects.
+
+```{r}
+site_count <- 12
+site_count
+```
+
+A few rules and conventions:
+
+- Object names are case-sensitive (`Site_count` is different from `site_count`).
+- Names must start with a letter and cannot contain spaces; use `_` or `.` instead (e.g., `plot_area`).
+- Use descriptive names (`mean_temp`, not `x`) — your code should be readable by a human, not just by R.
+- `=` can also assign, but `<-` is the R convention; we will use `<-` throughout this course.
+
+Once an object exists, you can use it in further calculations:
+
+```{r}
+plot_area_m2 <- 100
+num_plots <- 15
+total_area_m2 <- plot_area_m2 * num_plots
+total_area_m2
+```
+
+## Basic Data Types
+
+Every value in R has a **type**. The four you will encounter constantly:
+
+| Type | Example | Used for |
+| :--- | :--- | :--- |
+| `numeric` | `23.5`, `7` | Measurements, counts |
+| `character` | `"oak"`, `"site_A"` | Text, labels, species names |
+| `logical` | `TRUE`, `FALSE` | Yes/no conditions |
+| `factor` | `"low"`, `"medium"`, `"high"` (as categories) | Categorical variables with fixed levels |
+
+Check an object's type with `class()`:
+
+```{r}
+class(site_count)
+class("Quercus alba")
+class(TRUE)
+```
+
+## Vectors: R's Fundamental Building Block
+
+A **vector** is a sequence of values of the *same type*. Even a single number in R (like `site_count` above) is technically a vector of length 1. We build vectors with `c()` (short for "combine"):
+
+```{r}
+tree_heights_m <- c(12.3, 15.1, 9.8, 20.4, 11.0)
+tree_heights_m
+```
+
+```{r}
+species <- c("oak", "maple", "oak", "pine", "maple")
+species
+```
+
+### Indexing: Accessing Elements
+
+Use square brackets `[ ]` with a position (starting at 1, not 0) to pull out specific elements:
+
+```{r}
+tree_heights_m[1]     # the first value
+tree_heights_m[2:4]   # the 2nd through 4th values
+tree_heights_m[-1]    # everything except the first value
+```
+
+You can also index with a logical condition, which is extremely useful for filtering:
+
+```{r}
+tree_heights_m[tree_heights_m > 12]
+```
+
+### Vectorized Operations
+
+R applies arithmetic to an entire vector at once — no loop required:
+
+```{r}
+tree_heights_cm <- tree_heights_m * 100
+tree_heights_cm
+```
+
+## Functions
+
+A **function** takes input(s) (arguments) and returns an output. The general pattern is `function_name(argument1, argument2, ...)`. We've already used a few: `c()`, `class()`. Some common summary functions:
+
+```{r}
+mean(tree_heights_m)
+sd(tree_heights_m)
+length(tree_heights_m)
+sum(tree_heights_m)
+sort(tree_heights_m)
+```
+
+::: {.callout-note}
+Every function has **documentation**. Type `?mean` in the console to see what arguments a function accepts and what it returns.
+:::
+
+## Missing Data: `NA`
+
+Real data often has missing values, represented in R as `NA`. Many functions require you to explicitly tell them how to handle `NA`:
+
+```{r}
+canopy_cover <- c(45, 60, NA, 72)
+mean(canopy_cover)                    # returns NA
+mean(canopy_cover, na.rm = TRUE)      # NA removed before computing the mean
+```
+
+## Packages
+
+Base R comes with a lot of built-in functionality, but most of our course will use the **tidyverse**, a collection of packages designed for data wrangling and visualization. A package only needs to be *installed* once per computer, but must be *loaded* with `library()` every new R session:
+
+```{r}
+#| eval: false
+install.packages("tidyverse")  # only needed once
+```
+
+```{r}
+library(tidyverse)
+```
+
+## Summary
+
+| Concept | Key Syntax |
+| :--- | :--- |
+| Assignment | `x <- 5` |
+| Vector | `c(1, 2, 3)` |
+| Indexing | `x[1]`, `x[x > 2]` |
+| Function call | `mean(x)`, `mean(x, na.rm = TRUE)` |
+| Load a package | `library(tidyverse)` |
+
+In the next chapter, we continue our R introduction — focusing on **data frames**, the structure used to hold full datasets (rows and columns) — using our health science case study.
