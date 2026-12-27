@@ -1,0 +1,22 @@
+/*-- scss:defaults --*/
+// Default Reveal.js theme for all BIO311 slide decks: black background, white text.
+$body-bg: #000000;
+$body-color: #ffffff;
+$presentation-heading-color: #ffffff;
+$link-color: #8ecaff;
+$code-block-bg: #1a1a1a;
+$code-color: #f2f2f2;
+
+/*-- scss:rules --*/
+.reveal .slides section,
+.reveal .slides section * {
+  color: #ffffff;
+}
+
+.reveal a {
+  color: #8ecaff;
+}
+
+.reveal .slide-background {
+  background-color: #000000;
+}

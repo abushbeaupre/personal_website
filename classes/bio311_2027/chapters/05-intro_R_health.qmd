@@ -1,0 +1,197 @@
+---
+title: "Chapter 05: Introduction to R, Part 2 (Health Science Case Study)"
+---
+
+## Overview
+
+In Chapter 04, we introduced the console vs. scripts, objects, basic data types, vectors, functions, and packages, using our life science case study. In this chapter, we continue our R introduction with our health science case study, focusing on **data frames** — the structure R uses to store a full dataset — and the basic tools for exploring and wrangling one.
+
+## Learning Objectives
+
+By the end of this chapter, you should be able to:
+
+- Explain what a data frame is and how it relates to a spreadsheet.
+- Read a `.csv` file into R.
+- Inspect a data frame's structure, dimensions, and column names.
+- Select columns and filter rows of a data frame.
+- Create a new column using `mutate()`.
+- Compute grouped summaries with `group_by()` and `summarize()`.
+- Recognize and avoid a few common beginner errors.
+
+## Data Frames
+
+A **data frame** is R's version of a spreadsheet: a rectangular table where each **column** is a variable (and holds one data type), and each **row** is an observation (e.g., one patient). It is the structure you will use for almost every dataset in this course.
+
+We will load our health science dataset directly from a `.csv` file. Suppose we have `data/clinic_patients.csv`:
+
+```{r}
+#| eval: false
+library(tidyverse)
+patients <- read_csv("data/clinic_patients.csv")
+```
+
+::: {.callout-note}
+The code chunks below use a small example data frame created directly in R so the chapter can run on its own; once your specific dataset is finalized, these chunks will instead read from `data/`.
+:::
+
+```{r}
+library(tidyverse)
+
+patients <- tibble(
+  patient_id   = 1:6,
+  age          = c(34, 61, 45, 29, 72, 50),
+  sex          = c("F", "M", "F", "M", "F", "M"),
+  systolic_bp  = c(118, 142, 130, 121, 155, 138),
+  treatment    = c("control", "treatment", "control", "treatment", "control", "treatment")
+)
+```
+
+## Inspecting a Data Frame
+
+Before doing anything else with a new dataset, look at it:
+
+```{r}
+patients               # print the whole data frame (fine for small data)
+head(patients)          # first 6 rows
+glimpse(patients)       # compact summary of columns and types
+dim(patients)            # rows, columns
+names(patients)          # column names
+```
+
+## Selecting Columns: `select()`
+
+Use `select()` to keep (or drop) specific columns:
+
+```{r}
+patients |> select(patient_id, age, systolic_bp)
+```
+
+```{r}
+patients |> select(-patient_id)   # drop a column
+```
+
+::: {.callout-tip}
+The `|>` symbol is the **pipe**. Read `x |> f()` as "take `x`, then do `f()`." Piping lets us chain steps together in the order we think about them, instead of nesting functions inside each other.
+:::
+
+## Filtering Rows: `filter()`
+
+Use `filter()` to keep rows that meet a condition:
+
+```{r}
+patients |> filter(treatment == "treatment")
+```
+
+```{r}
+patients |> filter(age > 50 & sex == "F")
+```
+
+Common comparison operators: `==` (equal to), `!=` (not equal to), `>`, `<`, `>=`, `<=`, and combine conditions with `&` (and) / `|` (or).
+
+::: {.callout-warning}
+A common beginner mistake is using a single `=` instead of `==` when checking equality. `=` assigns; `==` compares.
+:::
+
+## Creating New Columns: `mutate()`
+
+Use `mutate()` to add a new column, often computed from existing ones:
+
+```{r}
+patients |> mutate(bp_category = if_else(systolic_bp >= 130, "elevated", "normal"))
+```
+
+## Grouped Summaries: `group_by()` + `summarize()`
+
+This is one of the most useful patterns in all of data analysis: split the data into groups, then compute a summary statistic within each group.
+
+```{r}
+patients |> 
+  group_by(treatment) |> 
+  summarize(
+    mean_bp = mean(systolic_bp),
+    sd_bp   = sd(systolic_bp),
+    n       = n()
+  )
+```
+
+This single pipeline answers a question we will return to repeatedly this semester: *does an outcome differ, on average, between groups?*
+
+## Putting It Together: A Full Pipeline
+
+```{r}
+patients |> 
+  filter(age >= 40) |> 
+  mutate(bp_category = if_else(systolic_bp >= 130, "elevated", "normal")) |> 
+  group_by(treatment, bp_category) |> 
+  summarize(n = n(), .groups = "drop")
+```
+
+Read this as: *take the patients data, keep only those 40 and older, label each as elevated/normal blood pressure, then count how many fall into each treatment × category combination.*
+
+## Common Beginner Errors
+
+- **Case sensitivity:** `Age` and `age` are different columns to R.
+- **Forgetting to load a package:** if a function is "not found," check whether `library(tidyverse)` has been run this session.
+- **Confusing `=` and `==`:** assignment vs. comparison (see warning above).
+- **Mismatched parentheses or quotes:** R will often tell you the console is still waiting for more input (a `+` prompt instead of `>`); check that every `(` and `"` has a matching close.
+
+## Summary
+
+| Task | Function |
+| :--- | :--- |
+| Read data | `read_csv("path/to/file.csv")` |
+| Inspect | `head()`, `glimpse()`, `dim()`, `names()` |
+| Keep columns | `select()` |
+| Keep rows | `filter()` |
+| Add a column | `mutate()` |
+| Grouped summary | `group_by()` + `summarize()` |
+| Chain steps | `|>` (the pipe) |
+
+## Quarto Documents: Writing Code and Prose Together
+
+Everything in this course — including this very page — is written as a **Quarto document** (a file ending in `.qmd`). A Quarto document mixes:
+
+- **Prose**, written in plain text with simple Markdown formatting (`#` for headings, `**bold**`, `*italics*`, etc.), and
+- **Code chunks**, delimited by three backticks, that R actually runs.
+
+A code chunk looks like this:
+
+````
+```{r}
+mean(c(1, 2, 3))
+```
+````
+
+When you create a new Quarto document in RStudio (**File > New File > Quarto Document...**), RStudio gives you a short YAML header at the top (title, author, format) followed by example chunks you can edit or delete.
+
+::: {.callout-important}
+**Every class exercise and assignment in this course must be written as a `.qmd` file and submitted as its rendered `.html` file.** You will not submit raw `.R` scripts or `.csv` files on their own — your Quarto document should contain your code, its output, and your written interpretation, all in one place.
+:::
+
+### Rendering: Turning a `.qmd` into an `.html` You Can Submit
+
+"Rendering" runs every code chunk in your document, captures its output (printed results, tables, plots), and weaves everything into a single, shareable file — in our case, HTML.
+
+**To render in RStudio, use the point-and-click method:**
+
+1. Open your `.qmd` file in RStudio.
+2. Make sure the output format in the YAML header is set to HTML:
+   ```yaml
+   ---
+   title: "My Exercise"
+   format: html
+   ---
+   ```
+3. Click the **Render** button at the top of the source editor pane (it has a blue arrow/yarn icon, next to a drop-down arrow).
+4. RStudio will run every chunk top to bottom and open a preview of the resulting HTML page.
+5. An `.html` file with the same name as your `.qmd` file is saved in the same folder. **This is the file you submit.**
+
+::: {.callout-warning}
+Render your document **before** submitting, every time, even if you already "ran" the code chunks individually while working. Rendering starts from a clean R session and runs top to bottom — this is what guarantees your document is reproducible. If a chunk has an error, rendering will stop and show you exactly where, which is also the best way to catch mistakes before submitting.
+:::
+
+::: {.callout-tip}
+If Render is greyed out or missing, check that the file is saved with a `.qmd` extension and that the `format: html` line is present in the YAML header.
+:::
+
+With these R basics in hand — in both our life science and health contexts — we are ready to move on to formally **comparing means and variances** between groups.

@@ -1,0 +1,37 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "Quantitative Methods"
+  author: "Allen Bush-Beaupré"
+  date: today
+  chapters:
+    - index.qmd
+    - chapters/01-course_intro.qmd
+    - chapters/02-summary_statistics_health.qmd
+    - chapters/03-summary_statistics_eco.qmd
+    - chapters/04-intro_R_eco.qmd
+    - chapters/05-intro_R_health.qmd
+    - chapters/06-placeholder.qmd
+    - chapters/07-placeholder.qmd
+    - chapters/08-placeholder.qmd
+    - chapters/09-placeholder.qmd
+    - chapters/10-placeholder.qmd
+    - chapters/11-placeholder.qmd
+    - chapters/12-placeholder.qmd
+
+format:
+  html:
+    theme:
+      - darkly
+      - custom.scss
+    toc: true
+    code-fold: false
+    code-copy: true
+
+execute:
+  freeze: auto
+  echo: true
+  warning: false
+  message: false
