@@ -1,6 +1,8 @@
 project:
   type: website
   output-dir: docs
+  post-render:
+    - "bash sync_bio311_book.sh"
   render:
     - "*.qmd"
     - "**/*.qmd"

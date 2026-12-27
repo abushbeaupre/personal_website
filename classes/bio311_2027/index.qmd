@@ -16,7 +16,7 @@ parallel case studies — one in **health science**, one in **life science** —
 complexity from class to class and converge near the end of the semester.
 
 For full course information (instructor contact, office hours, grading, policies), see the
-[Syllabus](chapters/01-course_intro.qmd).
+[Syllabus](chapters/01-course_intro.html){target="_blank"}.
 
 ## How to Use Course Materials
 
@@ -35,11 +35,11 @@ One chapter corresponds to one class session. The case-study track alternates be
 
 | Class | Topic | Track | Chapter | Slides | Handout |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1 | Course introduction & the quantitative workflow | — | [Chapter](chapters/01-course_intro.qmd) | [Slides](slides/01-course_intro-slides.qmd) | — |
-| 2 | Data management in Excel; descriptive statistics | Health | [Chapter](chapters/02-summary_statistics_health.qmd) | — | — |
-| 3 | Data management in Excel; descriptive statistics | Life Science | [Chapter](chapters/03-summary_statistics_eco.qmd) | — | — |
-| 4 | Introduction to R, Part 1: objects, data types, vectors, functions | Life Science | [Chapter](chapters/04-intro_R_eco.qmd) | — | — |
-| 5 | Introduction to R, Part 2: data frames, wrangling, Quarto documents | Health | [Chapter](chapters/05-intro_R_health.qmd) | — | — |
+| 1 | Course introduction & the quantitative workflow | — | [Chapter](chapters/01-course_intro.html){target="_blank"} | [Slides](slides/01-course_intro-slides.html){target="_blank"} | — |
+| 2 | Data management in Excel; descriptive statistics | Health | [Chapter](chapters/02-summary_statistics_health.html){target="_blank"} | — | — |
+| 3 | Data management in Excel; descriptive statistics | Life Science | [Chapter](chapters/03-summary_statistics_eco.html){target="_blank"} | — | — |
+| 4 | Introduction to R, Part 1: objects, data types, vectors, functions | Life Science | [Chapter](chapters/04-intro_R_eco.html){target="_blank"} | — | — |
+| 5 | Introduction to R, Part 2: data frames, wrangling, Quarto documents | Health | [Chapter](chapters/05-intro_R_health.html){target="_blank"} | — | — |
 | 6 | Comparing means and variances | Health | *coming soon* | — | — |
 | 7 | Comparing means and variances | Life Science | *coming soon* | — | — |
 | 8 | Linear regression | Life Science | *coming soon* | — | — |
@@ -66,5 +66,5 @@ dynamic and subject to change as the course progresses.
 | Final report | 30% |
 | Oral presentation | 25% |
 
-See the [Syllabus](chapters/01-course_intro.qmd) for full details on assessment, policies, and
+See the [Syllabus](chapters/01-course_intro.html){target="_blank"} for full details on assessment, policies, and
 tools/software requirements.
