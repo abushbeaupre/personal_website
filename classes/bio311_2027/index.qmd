@@ -9,7 +9,7 @@ image: images/BU_symbol.png
 title-block-banner: true
 ---
 
-![](images/BU_symbol.png){fig-alt="Bishop's University symbol" width="120px"}
+![](images/BU_symbol.png){fig-alt="Bishop's University symbol" width="250px"}
 
 Course site for **BIO311: Quantitative Methods**, Winter 2027. Material is organized around two
 parallel case studies — one in **health science**, one in **life science** — that build in

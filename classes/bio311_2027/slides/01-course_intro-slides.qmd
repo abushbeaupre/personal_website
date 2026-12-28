@@ -17,7 +17,7 @@ execute:
 
 ## Welcome to BIO311
 
-![](../images/BU_symbol.png){fig-alt="Bishop's University symbol" width="120px"}
+![](../images/BU_symbol.png){fig-alt="Bishop's University symbol" width="250px"}
 
 - **Course:** BIO311: Quantitative Methods
 - **Term:** Winter 2027

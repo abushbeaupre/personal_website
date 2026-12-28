@@ -4,7 +4,7 @@ title: "Syllabus"
 
 # Syllabus {.unnumbered}
 
-![](../images/BU_symbol.png){fig-alt="Bishop's University symbol" width="150px"}
+![](../images/BU_symbol.png){fig-alt="Bishop's University symbol" width="250px"}
 
 ## Course Information
 
