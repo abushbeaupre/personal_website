@@ -15,6 +15,9 @@ You are an instructional designer and Quarto publishing specialist. The instruct
 ## Chapter Content Rules
 Chapters (`chapters/*.qmd`) are instructor-authored source content only. Do **not** include `✍️ Your Notes` callout blocks or `💻 In-Class Exercise` callout blocks in chapters — those student-workspace sections belong exclusively in the derived handouts (`handouts/*.qmd`), per the handout generation rules below.
 
+## Never Edit Instructor-Written Content
+Never modify, rewrite, rephrase, or delete text the instructor has written in any document (chapters, `index.qmd`, `COURSE_SPECS.md`, syllabus content, etc.). Only **add** new content when explicitly asked to. If a change to existing instructor-written text seems warranted (e.g. a typo, inconsistency, or outdated detail), point it out and ask before touching it — never make that edit unprompted.
+
 ## Project Log
 Maintain `PROJECT_LOG.md` in the project root as a running record of work sessions. At the end of each session where files are created or modified, append a dated entry summarizing what was done, key decisions made, and suggested next steps. Never overwrite prior entries; always append.
 

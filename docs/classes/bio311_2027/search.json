@@ -14,7 +14,7 @@
     "href": "index.html#how-to-use-course-materials",
     "title": "Quantitative Methods",
     "section": "",
-    "text": "Book Chapters: Read before or after class for complete explanations and worked R examples.\nSlides: Lecture slide decks for in-class use.\nStudent Handouts (.qmd): Download each class’s handout before lecture, open it in RStudio, and fill in the notes and in-class exercise sections live.\nExercises: Weekly .qmd problem sets to practice applying R to real datasets.\nSubmission: Render your .qmd to .html with RStudio’s Render button and submit the resulting .html file.",
+    "text": "Book Chapters: Read before or after class for complete explanations and worked R examples.\nSlides: Lecture slide decks for in-class use.\nStudent Handouts (.qmd): Download each class’s handout before lecture, open it in RStudio, and fill in the notes and in-class exercise sections live.\nSubmission: Render your .qmd to .html with RStudio’s Render button and submit the resulting .html file.",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>BIO311: Quantitative Methods</span>"
     ]
@@ -24,7 +24,7 @@
     "href": "index.html#course-schedule",
     "title": "Quantitative Methods",
     "section": "0.2 Course Schedule",
-    "text": "0.2 Course Schedule\nOne chapter corresponds to one class session. The case-study track alternates between health and life science so that every concept is practiced in both contexts.\n\n\n\nClass\nTopic\nTrack\nChapter\nSlides\nHandout\n\n\n\n\n1\nCourse introduction & the quantitative workflow\n—\nChapter\nSlides\n—\n\n\n2\nData management in Excel; descriptive statistics\nHealth\nChapter\n—\n—\n\n\n3\nData management in Excel; descriptive statistics\nLife Science\nChapter\n—\n—\n\n\n4\nIntroduction to R, Part 1: objects, data types, vectors, functions\nLife Science\nChapter\n—\n—\n\n\n5\nIntroduction to R, Part 2: data frames, wrangling, Quarto documents\nHealth\nChapter\n—\n—\n\n\n6\nComparing means and variances\nHealth\ncoming soon\n—\n—\n\n\n7\nComparing means and variances\nLife Science\ncoming soon\n—\n—\n\n\n8\nLinear regression\nLife Science\ncoming soon\n—\n—\n\n\n9\nLinear regression\nHealth\ncoming soon\n—\n—\n\n\n10\nGeneralized Linear Models (GLMs)\nHealth\ncoming soon\n—\n—\n\n\n11\nGeneralized Linear Models (GLMs)\nLife Science\ncoming soon\n—\n—\n\n\n12\nCase studies converge: a multi-disciplinary synthesis\nLife Science & Health\ncoming soon\n—\n—\n\n\n\nDirected Acyclic Graphs (DAGs) are introduced progressively throughout the semester as a tool for visualizing the assumptions behind each analysis.\n\n\n\n\n\n\nNote\n\n\n\nThis schedule will be refined as remaining chapters, slides, and handouts are finalized. Links marked “coming soon” will be filled in as material is written; this page is otherwise dynamic and subject to change as the course progresses.",
+    "text": "0.2 Course Schedule\nOne chapter corresponds to one class session. The case-study track alternates between health and life science so that every concept is practiced in both contexts.\n\n\n\nClass\nTopic\nTrack\nChapter\nSlides\nHandout\n\n\n\n\n1\nData management in Excel; descriptive statistics\nHealth\nChapter\n—\n—\n\n\n2\nData management in Excel; descriptive statistics\nLife Science\nChapter\n—\n—\n\n\n3\nIntroduction to R, Part 1: objects, data types, vectors, functions\nLife Science\nChapter\n—\n—\n\n\n4\nIntroduction to R, Part 2: data frames, wrangling, Quarto documents\nHealth\nChapter\n—\n—\n\n\n5\nComparing means and variances\nHealth\ncoming soon\n—\n—\n\n\n6\nComparing means and variances\nLife Science\ncoming soon\n—\n—\n\n\n7\nLinear regression\nLife Science\ncoming soon\n—\n—\n\n\n8\nLinear regression\nHealth\ncoming soon\n—\n—\n\n\n9\nGeneralized Linear Models (GLMs)\nHealth\ncoming soon\n—\n—\n\n\n10\nGeneralized Linear Models (GLMs)\nLife Science\ncoming soon\n—\n—\n\n\n11\nCase studies converge: a multi-disciplinary synthesis\nLife Science & Health\ncoming soon\n—\n—\n\n\n\nDirected Acyclic Graphs (DAGs) are introduced progressively throughout the semester as a tool for visualizing the assumptions behind each analysis.\n\n\n\n\n\n\nNote\n\n\n\nThis schedule will be refined as remaining chapters, slides, and handouts are finalized. Links marked “coming soon” will be filled in as material is written; this page is otherwise dynamic and subject to change as the course progresses.",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>BIO311: Quantitative Methods</span>"
     ]
@@ -40,28 +40,38 @@
     ]
   },
   {
-    "objectID": "chapters/01-course_intro.html",
-    "href": "chapters/01-course_intro.html",
+    "objectID": "chapters/syllabus.html",
+    "href": "chapters/syllabus.html",
     "title": "2  Syllabus",
     "section": "",
+    "text": "Syllabus",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Syllabus</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/syllabus.html#course-information",
+    "href": "chapters/syllabus.html#course-information",
+    "title": "2  Syllabus",
+    "section": "2.1 Course Information",
     "text": "2.1 Course Information\nCourse: BIO311: Quantitative Methods Term: Winter 2027 Instructor: Allen Bush-Beaupré Email: abush@ubishops.ca Office Hours: Tuesday & Thursday 11:30 to 14:30 by appointment Course schedule: Tuesday & Thursday 10:00 to 11:30 - in person Prerequisite: BIO208 and PHY101",
     "crumbs": [
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Syllabus</span>"
     ]
   },
   {
-    "objectID": "chapters/01-course_intro.html#course-description",
-    "href": "chapters/01-course_intro.html#course-description",
+    "objectID": "chapters/syllabus.html#course-description",
+    "href": "chapters/syllabus.html#course-description",
     "title": "2  Syllabus",
     "section": "2.2 Course Description",
-    "text": "2.2 Course Description\nWelcome to BIO311: Quantitative Methods in Biology. This winter (2027), we will develop our quantitative thinking in health science and life science. Whatever the field, the application of quantitative reasoning remains relatively the same: we want our study designs to be well thought out so that we can answer our questions, whether those questions are of research or applied interest. Once a sampling design is chosen, we collect data — and managing that data well, though often overlooked, is crucial for everything downstream in the quantitative workflow. Once data is collected and properly stored, we validate, explore, and analyze it. Data analysis is one of the hardest steps, as there is a great variety of methods available; the choice of method should be driven by the research question, not by convention. Finally, once analysis is complete, we must communicate our results effectively to colleagues, stakeholders, and decision-makers — without which all of our hard work is for nothing.\nNo matter whether you go on to do data analysis yourself, you will inevitably encounter statistics in papers you read and presentations you attend. This course aims to make you a more quantitatively literate scientist and citizen.\nThroughout the semester, we will work through two parallel case studies — one in health science, one in life science — that build in complexity from class to class and converge toward the end of the course, illustrating how research is often multi-disciplinary. The main objective of this course is to teach how to use statistics to answer practical questions in life and health sciences. This course focuses on real life datasets. We also pay a particular attention to learn how to draw high quality statistical figures and produce result tables. We critically assess study designs and cover data management methods. This course is in the computer lab and use the free statistical software R.",
+    "text": "2.2 Course Description\nWelcome to BIO311: Quantitative Methods in Biology. This winter (2027), we will develop our quantitative thinking in health science and life science. Whatever the field, the application of quantitative reasoning remains relatively the same: we want our study designs to be well thought out so that we can answer our questions, whether those questions are of research or applied interest. Once a sampling design is chosen, we collect data. Data management, though often overlooked, is crucial for everything downstream in the quantitative workflow. Once data is collected and properly stored, we validate, explore, and analyze it. Data analysis is one of the hardest steps, as there is a great variety of methods available; the choice of method should be driven by the research question, not by convention. Finally, once analysis is complete, we must communicate our results effectively to colleagues, stakeholders, and decision-makers without which all of our hard work is for nothing.\nNo matter whether you go on to do data analysis yourself, you will inevitably encounter statistics in papers you read and presentations you attend. This course aims to make you a more quantitatively literate scientist and citizen.\nThroughout the semester, we will work through case studies in health and life sciences, building in complexity as the course progresses. The simulated case studies will mimic real-world datasets and problems and their topics will be based on your scientific interests and objectives. Make sure to fill out the related questionnaire on Moodle during our first class. The main objective of this course is to teach how to use statistics to answer practical questions in life and health sciences. This course focuses on real life datasets. We also pay a particular attention to learn how to draw high quality statistical figures and produce result tables. We critically assess study designs and cover data management methods. This course is in the computer lab and use the free statistical software R.",
     "crumbs": [
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Syllabus</span>"
     ]
   },
   {
-    "objectID": "chapters/01-course_intro.html#learning-objectives",
-    "href": "chapters/01-course_intro.html#learning-objectives",
+    "objectID": "chapters/syllabus.html#learning-objectives",
+    "href": "chapters/syllabus.html#learning-objectives",
     "title": "2  Syllabus",
     "section": "2.3 Learning Objectives",
     "text": "2.3 Learning Objectives\nBy the end of this course, students will be able to:\n\nDevelop sound quantitative reasoning, even with limited to no prior background in statistics or coding.\nDemonstrate a general, repeatable analytical workflow: study design → data management → analysis → communication of results.\nManage and summarize data (by hand, in Excel, and in R).\nCompute and interpret descriptive statistics (mean, median, mode, variance, standard deviation).\nUse R and RStudio to import, wrangle, visualize, and analyze data.\nCompare means and variances between groups.\nFit and interpret linear regression models.\nFit and interpret Generalized Linear Models (GLMs).",
@@ -70,8 +80,8 @@
     ]
   },
   {
-    "objectID": "chapters/01-course_intro.html#tools-software",
-    "href": "chapters/01-course_intro.html#tools-software",
+    "objectID": "chapters/syllabus.html#tools-software",
+    "href": "chapters/syllabus.html#tools-software",
     "title": "2  Syllabus",
     "section": "2.4 Tools & Software",
     "text": "2.4 Tools & Software\n\nRStudio (required; this course does not use Positron, VS Code, or the plain R console).\nR (we will install/confirm this together in an early class).\nExcel (for the first two classes on data management).\nAll coursework is written as a Quarto document (.qmd), rendered to HTML with RStudio’s point-and-click Render button.",
@@ -80,48 +90,48 @@
     ]
   },
   {
-    "objectID": "chapters/01-course_intro.html#datasets",
-    "href": "chapters/01-course_intro.html#datasets",
+    "objectID": "chapters/syllabus.html#datasets",
+    "href": "chapters/syllabus.html#datasets",
     "title": "2  Syllabus",
     "section": "2.5 Datasets",
-    "text": "2.5 Datasets\nCourse datasets are drawn from realistic health science and life science case studies, generated by the instructor and distributed as .csv files. No dataset requires a prior scientific background to understand.",
+    "text": "2.5 Datasets\nCourse datasets are drawn from realistic health science and life science case studies distributed as .csv files. No dataset requires a prior scientific background to understand.",
     "crumbs": [
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Syllabus</span>"
     ]
   },
   {
-    "objectID": "chapters/01-course_intro.html#course-schedule",
-    "href": "chapters/01-course_intro.html#course-schedule",
+    "objectID": "chapters/syllabus.html#course-schedule",
+    "href": "chapters/syllabus.html#course-schedule",
     "title": "2  Syllabus",
     "section": "2.6 Course Schedule",
-    "text": "2.6 Course Schedule\nOne chapter corresponds to one class session. The case study track alternates between health and life science so that every concept is practiced in both contexts.\n\n\n\nClass\nChapter\nTopic\nCase Study Track\n\n\n\n\n1\n01-course_intro\nCourse introduction & the quantitative workflow\n—\n\n\n2\n02-summary_statistics_health\nData management in Excel; descriptive statistics (mean, median, mode, SD, variance)\nHealth\n\n\n3\n03-summary_statistics_eco\nData management in Excel; descriptive statistics\nLife Science\n\n\n4\n04-intro_R_eco\nIntroduction to R, Part 1: objects, data types, vectors, functions\nLife Science\n\n\n5\n05-intro_R_health\nIntroduction to R, Part 2: data frames, wrangling, Quarto documents\nHealth\n\n\n6\n06-placeholder\nComparing means and variances\nHealth\n\n\n7\n07-placeholder\nComparing means and variances\nLife Science\n\n\n8\n08-placeholder\nLinear regression\nLife Science\n\n\n9\n09-placeholder\nLinear regression\nHealth\n\n\n10\n10-placeholder\nGeneralized Linear Models (GLMs)\nHealth\n\n\n11\n11-placeholder\nGeneralized Linear Models (GLMs)\nLife Science\n\n\n12\n12-placeholder\nCase studies converge: a multi-disciplinary synthesis\nLife Science & Health\n\n\n\nDirected Acyclic Graphs (DAGs) are introduced progressively throughout the semester as a tool for visualizing the assumptions behind each analysis.\n\n\n\n\n\n\nNote\n\n\n\nThis schedule will be refined as remaining chapters are finalized (exact topics for Classes 6–12 and the specific case study contexts). The schedule will be dynamic and subject to change as the course progresses.",
+    "text": "2.6 Course Schedule\nOne chapter corresponds to one class session. The case study track alternates between health and life science so that every concept is practiced in both contexts.\n\n\n\nClass\nChapter\nTopic\nCase Study Track\n\n\n\n\n1\n01-summary_statistics_health\nData management in Excel; descriptive statistics (mean, median, mode, SD, variance)\nHealth\n\n\n2\n02-summary_statistics_eco\nData management in Excel; descriptive statistics\nLife Science\n\n\n3\n03-intro_R_eco\nIntroduction to R, Part 1: objects, data types, vectors, functions\nLife Science\n\n\n4\n04-intro_R_health\nIntroduction to R, Part 2: data frames, wrangling, Quarto documents\nHealth\n\n\n5\n05-placeholder\nComparing means and variances\nHealth\n\n\n6\n06-placeholder\nComparing means and variances\nLife Science\n\n\n7\n07-placeholder\nLinear regression\nLife Science\n\n\n8\n08-placeholder\nLinear regression\nHealth\n\n\n9\n09-placeholder\nGeneralized Linear Models (GLMs)\nHealth\n\n\n10\n10-placeholder\nGeneralized Linear Models (GLMs)\nLife Science\n\n\n11\n11-placeholder\nCase studies converge: a multi-disciplinary synthesis\nLife Science & Health\n\n\n\nDirected Acyclic Graphs (DAGs) are introduced progressively throughout the semester as a tool for visualizing the assumptions behind each analysis.\n\n\n\n\n\n\nNote\n\n\n\nThis schedule will be refined as remaining chapters are finalized (exact topics for Classes 6–12 and the specific case study contexts). The schedule will be dynamic and subject to change as the course progresses.",
     "crumbs": [
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Syllabus</span>"
     ]
   },
   {
-    "objectID": "chapters/01-course_intro.html#assessment-grading",
-    "href": "chapters/01-course_intro.html#assessment-grading",
+    "objectID": "chapters/syllabus.html#assessment-grading",
+    "href": "chapters/syllabus.html#assessment-grading",
     "title": "2  Syllabus",
     "section": "2.7 Assessment & Grading",
-    "text": "2.7 Assessment & Grading\n\n\n\nComponent\nWeight\n\n\n\n\nIn-class exercises (submitted as rendered .html)\n30% (10 x 3%)\n\n\nMilestone report\n15%\n\n\nFinal report\n30%\n\n\nOral presentation\n25%\n\n\n\nMoodle: There is a course website on Moodle. Lecture slides, databases, and scripts will be available on Moodle. Information about course, exams, etc… will be transmitted via email and on Moodle. Emails and Moodle are the two primary ways of sharing information, check your BU email and Moodle regularly!!!\nTerm project: This course is designed to provide you tools to be efficient when being asked to present a report in the context of an Honours program, graduate studies or as an employee. In this class, we will cover all the steps required to present a high-quality report. It is impossible to learn all the techniques and all the software required to analyse all types of data. In this class, you will be asked to learn where to search for information when you face new datasets or new statistics. You will also learn how to present your work orally and by writing.\nReport: You will be asked to search for an open-source database on the topic of your choice in health & life sciences. You will be asked to design and perform statistical analyses on this database and present a report of your work.\nImportant dates for assignments, reports and presentation will be announced regularly, at least one week in advanced of the due date. Moodle dropbox will be regularly added in the corresponding due week.",
+    "text": "2.7 Assessment & Grading\n\n\n\nComponent\nWeight\n\n\n\n\nIn-class exercises (submitted as rendered .html)\n30% (10 x 3%)\n\n\nMilestone report\n15%\n\n\nFinal report\n30%\n\n\nOral presentation\n25%\n\n\n\nMoodle: Lecture slides, databases, and scripts will be available on Moodle. Information about course, exams, etc… will be transmitted via email and on Moodle. Emails and Moodle are the two primary ways of sharing information, check your BU email and Moodle regularly!\nTerm project: This course is designed to provide you tools to be efficient when being asked to present a report in the context of an Honours program, graduate studies or as an employee. In this class, we will cover all the steps required to present a high-quality report. It is impossible to learn all the techniques and all the software required to analyse all types of data. In this class, you will be asked to learn where to search for information when you face new datasets or new statistics. You will also learn how to present your work orally and by writing.\nReport: You will be asked to search for an open-source database on the topic of your choice in health & life sciences. You will be asked to design and perform statistical analyses on this database and present a report of your work.\nImportant dates for assignments, reports and presentation will be announced regularly, at least one week in advanced of the due date. Moodle dropbox will be regularly added in the corresponding due week.",
     "crumbs": [
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Syllabus</span>"
     ]
   },
   {
-    "objectID": "chapters/01-course_intro.html#course-materials-how-to-use-them",
-    "href": "chapters/01-course_intro.html#course-materials-how-to-use-them",
+    "objectID": "chapters/syllabus.html#course-materials-how-to-use-them",
+    "href": "chapters/syllabus.html#course-materials-how-to-use-them",
     "title": "2  Syllabus",
     "section": "2.8 Course Materials & How to Use Them",
-    "text": "2.8 Course Materials & How to Use Them\n\nBook Chapters (this site): Read before or after class for complete explanations and worked R examples.\nStudent Handouts (.qmd): Download each class’s .qmd handout before lecture, open it in RStudio, and fill in the ✍️ Your Notes and 💻 In-Class Exercise sections live.\nExercises: Complete the weekly .qmd problem sets to practice applying R to real datasets.\nSubmission: Render your .qmd to .html using RStudio’s Render button and submit the resulting .html file.",
+    "text": "2.8 Course Materials & How to Use Them\n\nBook Chapters (this site): Read before or after class for complete explanations and worked R examples.\nStudent Handouts (.qmd): Download each class’s .qmd handout before lecture, open it in RStudio, and fill in with your notes and complete the In-Class Exercise sections live.\nSubmission: Render your .qmd to .html using RStudio’s Render button and submit the resulting .html file.",
     "crumbs": [
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Syllabus</span>"
     ]
   },
   {
-    "objectID": "chapters/01-course_intro.html#department-of-biology-and-biochemistry-student-conduct-policy",
-    "href": "chapters/01-course_intro.html#department-of-biology-and-biochemistry-student-conduct-policy",
+    "objectID": "chapters/syllabus.html#department-of-biology-and-biochemistry-student-conduct-policy",
+    "href": "chapters/syllabus.html#department-of-biology-and-biochemistry-student-conduct-policy",
     "title": "2  Syllabus",
     "section": "2.9 Department of Biology and Biochemistry Student Conduct Policy",
     "text": "2.9 Department of Biology and Biochemistry Student Conduct Policy\nAs stated in the Academic Calendar, “Students have the responsibility to attend all lectures and laboratories and to perform punctually all academic assignments in accordance with the standards prescribed by the departments concerned and announced by the instructors at the beginning of the year. Failure to fulfil these requirements may lead to debarment from examinations. Protracted absence from the University may involve debarment from courses.”\nThe Department also would like to include the following stipulations on conduct within each class and laboratory:\n\nstudents must arrive to the classroom or lab at an appropriate time preceding the beginning of each lecture or lab exercise. Failure to respect this could result in the student not being allowed to enter or being asked to leave.\nstudents who arrive late to a lecture for unavoidable reasons must enter the classroom and take a seat in the least obtrusive way.\nonce a lecture has begun, students must stay in their seats and/or room for the entirety of the class, unless the course instructor asks otherwise.\nif a student must leave a lecture prior to the end of class for extenuating reasons, they must notify the course instructor at the beginning of the class.\nstudents must at all times demonstrate respectful behaviour towards the course instructor and fellow students. Failure to do so may result in expulsion from the class in which the disrespectful behaviour is occurring.\n\nBishop’s University Student Classroom Professionalism\nThe University expects students to adhere to certain standards of classroom etiquette. Classroom etiquette refers to the way students should act when in class. Below are a few points:\n\nBe Respectful\nBe on time and stay the entire class\nAddress the professor appropriately\nTurn off your mobile device\nOnly pack-up when class ends\nParticipate fully o Prepare and read ahead of time o Ask questions o Raise your hand o Stay on task o Ask before using technology (Laptops /tablets, recording devices, etc.)",
@@ -130,8 +140,8 @@
     ]
   },
   {
-    "objectID": "chapters/01-course_intro.html#mental-health",
-    "href": "chapters/01-course_intro.html#mental-health",
+    "objectID": "chapters/syllabus.html#mental-health",
+    "href": "chapters/syllabus.html#mental-health",
     "title": "2  Syllabus",
     "section": "2.10 Mental Health",
     "text": "2.10 Mental Health\nThe University values the mental health and wellbeing of its students. Professional counsellors are available to help students deal with personal concerns related to adapting to University life, family problems, relationships, difficulties with drugs & alcohol, depression, anxiety and other matters, all of which are handled in complete confidentiality.",
@@ -140,8 +150,8 @@
     ]
   },
   {
-    "objectID": "chapters/01-course_intro.html#academic-misconduct",
-    "href": "chapters/01-course_intro.html#academic-misconduct",
+    "objectID": "chapters/syllabus.html#academic-misconduct",
+    "href": "chapters/syllabus.html#academic-misconduct",
     "title": "2  Syllabus",
     "section": "2.11 Academic misconduct",
     "text": "2.11 Academic misconduct\nBishop’s University values academic integrity and has a zero tolerance towards academic misconduct. All students must understand the meaning and consequences of cheating and plagiarism under the University Regulations (see Academic Calendar / Academic Integrity).\nPlagiarism is a kind of academic dishonesty in which an individual uses the work of another without appropriate acknowledgement. Plagiarism includes but is not limited to the following practices: • Using another’s work without acknowledgement • Copying material without quotation marks • Paraphrasing too closely the exact words of the originating author • Submitting as one’s own work written in whole or in part by another individual • Submitting in whole or in part work for which the student has received credit in another course, unless the permission of the instructor has been obtained • Submitting any statement of fact known to be false or providing a fabricated reference to a source\nNote on the usage of generative AI (for example, ChatGPT), Usage prohibited Students are not permitted to use generative AI in this course to create statistical content. It is allowed to seek to information about scripts in R. Under Bishop’s University regulations on Academic Integrity, students are forbidden from “Submitting work written in whole or in part as one’s own by another individual.” This includes work created by generative AI tools. Use of generative AI tools to create new content in this course will be considered academic dishonesty and will be dealt with according to the academic integrity procedures outlined in the Academic Calendar.",
@@ -150,603 +160,603 @@
     ]
   },
   {
-    "objectID": "chapters/02-summary_statistics_health.html",
-    "href": "chapters/02-summary_statistics_health.html",
-    "title": "3  Chapter 02: Summary statistics (Health Science Case Study)",
+    "objectID": "chapters/01-summary_statistics_health.html",
+    "href": "chapters/01-summary_statistics_health.html",
+    "title": "3  Chapter 01: Summary statistics (Health Science Case Study)",
     "section": "",
-    "text": "3.1 Overview\nPlaceholder chapter for Class 02. Case study track: health.",
+    "text": "3.1 Overview\nPlaceholder chapter for Class 01. Case study track: health.",
     "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Chapter 02: Summary statistics (Health Science Case Study)</span>"
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Chapter 01: Summary statistics (Health Science Case Study)</span>"
     ]
   },
   {
-    "objectID": "chapters/02-summary_statistics_health.html#learning-objectives",
-    "href": "chapters/02-summary_statistics_health.html#learning-objectives",
-    "title": "3  Chapter 02: Summary statistics (Health Science Case Study)",
+    "objectID": "chapters/01-summary_statistics_health.html#learning-objectives",
+    "href": "chapters/01-summary_statistics_health.html#learning-objectives",
+    "title": "3  Chapter 01: Summary statistics (Health Science Case Study)",
     "section": "3.2 Learning Objectives",
     "text": "3.2 Learning Objectives\n\nTBD",
     "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Chapter 02: Summary statistics (Health Science Case Study)</span>"
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Chapter 01: Summary statistics (Health Science Case Study)</span>"
     ]
   },
   {
-    "objectID": "chapters/02-summary_statistics_health.html#case-study-context",
-    "href": "chapters/02-summary_statistics_health.html#case-study-context",
-    "title": "3  Chapter 02: Summary statistics (Health Science Case Study)",
+    "objectID": "chapters/01-summary_statistics_health.html#case-study-context",
+    "href": "chapters/01-summary_statistics_health.html#case-study-context",
+    "title": "3  Chapter 01: Summary statistics (Health Science Case Study)",
     "section": "3.3 Case Study Context",
     "text": "3.3 Case Study Context\nTBD — health case study.",
     "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Chapter 02: Summary statistics (Health Science Case Study)</span>"
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Chapter 01: Summary statistics (Health Science Case Study)</span>"
     ]
   },
   {
-    "objectID": "chapters/02-summary_statistics_health.html#content",
-    "href": "chapters/02-summary_statistics_health.html#content",
-    "title": "3  Chapter 02: Summary statistics (Health Science Case Study)",
+    "objectID": "chapters/01-summary_statistics_health.html#content",
+    "href": "chapters/01-summary_statistics_health.html#content",
+    "title": "3  Chapter 01: Summary statistics (Health Science Case Study)",
     "section": "3.4 Content",
     "text": "3.4 Content\nTBD",
     "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Chapter 02: Summary statistics (Health Science Case Study)</span>"
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Chapter 01: Summary statistics (Health Science Case Study)</span>"
     ]
   },
   {
-    "objectID": "chapters/03-summary_statistics_eco.html",
-    "href": "chapters/03-summary_statistics_eco.html",
-    "title": "4  Chapter 03: [TOPIC TBD] (Life Science Case Study)",
+    "objectID": "chapters/02-summary_statistics_eco.html",
+    "href": "chapters/02-summary_statistics_eco.html",
+    "title": "4  Chapter 02: [TOPIC TBD] (Life Science Case Study)",
     "section": "",
-    "text": "4.1 Overview\nPlaceholder chapter for Class 03. Case study track: life science.",
+    "text": "4.1 Overview\nPlaceholder chapter for Class 02. Case study track: life science.",
     "crumbs": [
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Chapter 03: [TOPIC TBD] (Life Science Case Study)</span>"
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Chapter 02: [TOPIC TBD] (Life Science Case Study)</span>"
     ]
   },
   {
-    "objectID": "chapters/03-summary_statistics_eco.html#learning-objectives",
-    "href": "chapters/03-summary_statistics_eco.html#learning-objectives",
-    "title": "4  Chapter 03: [TOPIC TBD] (Life Science Case Study)",
+    "objectID": "chapters/02-summary_statistics_eco.html#learning-objectives",
+    "href": "chapters/02-summary_statistics_eco.html#learning-objectives",
+    "title": "4  Chapter 02: [TOPIC TBD] (Life Science Case Study)",
     "section": "4.2 Learning Objectives",
     "text": "4.2 Learning Objectives\n\nTBD",
     "crumbs": [
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Chapter 03: [TOPIC TBD] (Life Science Case Study)</span>"
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Chapter 02: [TOPIC TBD] (Life Science Case Study)</span>"
     ]
   },
   {
-    "objectID": "chapters/03-summary_statistics_eco.html#case-study-context",
-    "href": "chapters/03-summary_statistics_eco.html#case-study-context",
-    "title": "4  Chapter 03: [TOPIC TBD] (Life Science Case Study)",
+    "objectID": "chapters/02-summary_statistics_eco.html#case-study-context",
+    "href": "chapters/02-summary_statistics_eco.html#case-study-context",
+    "title": "4  Chapter 02: [TOPIC TBD] (Life Science Case Study)",
     "section": "4.3 Case Study Context",
     "text": "4.3 Case Study Context\nTBD — life science case study.",
     "crumbs": [
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Chapter 03: [TOPIC TBD] (Life Science Case Study)</span>"
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Chapter 02: [TOPIC TBD] (Life Science Case Study)</span>"
     ]
   },
   {
-    "objectID": "chapters/03-summary_statistics_eco.html#content",
-    "href": "chapters/03-summary_statistics_eco.html#content",
-    "title": "4  Chapter 03: [TOPIC TBD] (Life Science Case Study)",
+    "objectID": "chapters/02-summary_statistics_eco.html#content",
+    "href": "chapters/02-summary_statistics_eco.html#content",
+    "title": "4  Chapter 02: [TOPIC TBD] (Life Science Case Study)",
     "section": "4.4 Content",
     "text": "4.4 Content\nTBD",
     "crumbs": [
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Chapter 03: [TOPIC TBD] (Life Science Case Study)</span>"
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Chapter 02: [TOPIC TBD] (Life Science Case Study)</span>"
     ]
   },
   {
-    "objectID": "chapters/04-intro_R_eco.html",
-    "href": "chapters/04-intro_R_eco.html",
-    "title": "5  Chapter 04: Introduction to R, Part 1 (Life Science Case Study)",
+    "objectID": "chapters/03-intro_R_eco.html",
+    "href": "chapters/03-intro_R_eco.html",
+    "title": "5  Chapter 03: Introduction to R, Part 1 (Life Science Case Study)",
     "section": "",
     "text": "5.1 Overview\nSo far, we have managed data and calculated summary statistics (mean, median, mode, variance, standard deviation) by hand and in Excel. Starting today, we move into R, the programming language we will use for the rest of the course. This chapter covers the basic building blocks that every R user needs: running code, creating objects, R’s core data types, and vectors. We will revisit our life science case study, but instead of a spreadsheet, our data will live inside R.",
     "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Chapter 04: Introduction to R, Part 1 (Life Science Case Study)</span>"
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Chapter 03: Introduction to R, Part 1 (Life Science Case Study)</span>"
     ]
   },
   {
-    "objectID": "chapters/04-intro_R_eco.html#learning-objectives",
-    "href": "chapters/04-intro_R_eco.html#learning-objectives",
-    "title": "5  Chapter 04: Introduction to R, Part 1 (Life Science Case Study)",
+    "objectID": "chapters/03-intro_R_eco.html#learning-objectives",
+    "href": "chapters/03-intro_R_eco.html#learning-objectives",
+    "title": "5  Chapter 03: Introduction to R, Part 1 (Life Science Case Study)",
     "section": "5.2 Learning Objectives",
     "text": "5.2 Learning Objectives\nBy the end of this chapter, you should be able to:\n\nExplain the difference between the console and a script, and why we write scripts.\nUse R as a calculator and explain the order of operations.\nCreate objects with the assignment operator (&lt;-) and explain what an object is.\nIdentify R’s basic data types: numeric, character, logical, and factor.\nCreate, index, and perform operations on vectors.\nUse built-in functions (e.g., mean(), sum(), length()) and understand the general function(argument) syntax.\nInstall and load a package with install.packages() and library().",
     "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Chapter 04: Introduction to R, Part 1 (Life Science Case Study)</span>"
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Chapter 03: Introduction to R, Part 1 (Life Science Case Study)</span>"
     ]
   },
   {
-    "objectID": "chapters/04-intro_R_eco.html#why-learn-r",
-    "href": "chapters/04-intro_R_eco.html#why-learn-r",
-    "title": "5  Chapter 04: Introduction to R, Part 1 (Life Science Case Study)",
+    "objectID": "chapters/03-intro_R_eco.html#why-learn-r",
+    "href": "chapters/03-intro_R_eco.html#why-learn-r",
+    "title": "5  Chapter 03: Introduction to R, Part 1 (Life Science Case Study)",
     "section": "5.3 Why Learn R?",
     "text": "5.3 Why Learn R?\nExcel is excellent for small, simple datasets and quick calculations, but it has real limits for scientific work:\n\nIt is hard to reproduce exactly what you did (clicking buttons leaves no record).\nIt becomes unwieldy with large datasets or repeated analyses.\nMany statistical methods (the ones we’ll use later in this course: comparing groups, regression, GLMs) are not built in.\n\nR solves these problems. Because we write code instead of clicking buttons, every analysis is a reproducible recipe: anyone (including future-you) can re-run it and get the same answer.",
     "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Chapter 04: Introduction to R, Part 1 (Life Science Case Study)</span>"
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Chapter 03: Introduction to R, Part 1 (Life Science Case Study)</span>"
     ]
   },
   {
-    "objectID": "chapters/04-intro_R_eco.html#the-console-vs.-a-script",
-    "href": "chapters/04-intro_R_eco.html#the-console-vs.-a-script",
-    "title": "5  Chapter 04: Introduction to R, Part 1 (Life Science Case Study)",
+    "objectID": "chapters/03-intro_R_eco.html#the-console-vs.-a-script",
+    "href": "chapters/03-intro_R_eco.html#the-console-vs.-a-script",
+    "title": "5  Chapter 03: Introduction to R, Part 1 (Life Science Case Study)",
     "section": "5.4 The Console vs. a Script",
     "text": "5.4 The Console vs. a Script\n\nThe console is where R immediately evaluates code you type, one line at a time. It’s good for quick checks, but nothing you type there is saved.\nA script (a .R or .qmd file) is a text file of commands you can save, edit, and re-run from top to bottom. Always work in a script, and send lines to the console to run them (in RStudio: Ctrl+Enter on Windows, Cmd+Enter on Mac).\n\n\n\n\n\n\n\nNote\n\n\n\nThis course uses RStudio exclusively. Make sure RStudio (not base R, and not another editor) is the program you open for every class and assignment.\n\n\n\n\n\n\n\n\nTip\n\n\n\nTreat your script as a lab notebook: it should contain everything needed to reproduce your analysis from raw data to final result.",
     "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Chapter 04: Introduction to R, Part 1 (Life Science Case Study)</span>"
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Chapter 03: Introduction to R, Part 1 (Life Science Case Study)</span>"
     ]
   },
   {
-    "objectID": "chapters/04-intro_R_eco.html#r-as-a-calculator",
-    "href": "chapters/04-intro_R_eco.html#r-as-a-calculator",
-    "title": "5  Chapter 04: Introduction to R, Part 1 (Life Science Case Study)",
+    "objectID": "chapters/03-intro_R_eco.html#r-as-a-calculator",
+    "href": "chapters/03-intro_R_eco.html#r-as-a-calculator",
+    "title": "5  Chapter 03: Introduction to R, Part 1 (Life Science Case Study)",
     "section": "5.5 R as a Calculator",
     "text": "5.5 R as a Calculator\nR understands standard arithmetic and the usual order of operations (PEMDAS):\n\n2 + 2\n\n[1] 4\n\n10 / 4\n\n[1] 2.5\n\n(3 + 5) * 2\n\n[1] 16\n\n2^3        # exponent\n\n[1] 8\n\n10 %% 3    # remainder (modulo)\n\n[1] 1",
     "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Chapter 04: Introduction to R, Part 1 (Life Science Case Study)</span>"
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Chapter 03: Introduction to R, Part 1 (Life Science Case Study)</span>"
     ]
   },
   {
-    "objectID": "chapters/04-intro_R_eco.html#objects-and-assignment",
-    "href": "chapters/04-intro_R_eco.html#objects-and-assignment",
-    "title": "5  Chapter 04: Introduction to R, Part 1 (Life Science Case Study)",
+    "objectID": "chapters/03-intro_R_eco.html#objects-and-assignment",
+    "href": "chapters/03-intro_R_eco.html#objects-and-assignment",
+    "title": "5  Chapter 03: Introduction to R, Part 1 (Life Science Case Study)",
     "section": "5.6 Objects and Assignment",
     "text": "5.6 Objects and Assignment\nIn R, we store values in objects using the assignment operator &lt;- (read as “gets”). This is one of the most important concepts in R: almost everything we do involves creating and manipulating objects.\n\nsite_count &lt;- 12\nsite_count\n\n[1] 12\n\n\nA few rules and conventions:\n\nObject names are case-sensitive (Site_count is different from site_count).\nNames must start with a letter and cannot contain spaces; use _ or . instead (e.g., plot_area).\nUse descriptive names (mean_temp, not x) — your code should be readable by a human, not just by R.\n= can also assign, but &lt;- is the R convention; we will use &lt;- throughout this course.\n\nOnce an object exists, you can use it in further calculations:\n\nplot_area_m2 &lt;- 100\nnum_plots &lt;- 15\ntotal_area_m2 &lt;- plot_area_m2 * num_plots\ntotal_area_m2\n\n[1] 1500",
     "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Chapter 04: Introduction to R, Part 1 (Life Science Case Study)</span>"
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Chapter 03: Introduction to R, Part 1 (Life Science Case Study)</span>"
     ]
   },
   {
-    "objectID": "chapters/04-intro_R_eco.html#basic-data-types",
-    "href": "chapters/04-intro_R_eco.html#basic-data-types",
-    "title": "5  Chapter 04: Introduction to R, Part 1 (Life Science Case Study)",
+    "objectID": "chapters/03-intro_R_eco.html#basic-data-types",
+    "href": "chapters/03-intro_R_eco.html#basic-data-types",
+    "title": "5  Chapter 03: Introduction to R, Part 1 (Life Science Case Study)",
     "section": "5.7 Basic Data Types",
     "text": "5.7 Basic Data Types\nEvery value in R has a type. The four you will encounter constantly:\n\n\n\n\n\n\n\n\nType\nExample\nUsed for\n\n\n\n\nnumeric\n23.5, 7\nMeasurements, counts\n\n\ncharacter\n\"oak\", \"site_A\"\nText, labels, species names\n\n\nlogical\nTRUE, FALSE\nYes/no conditions\n\n\nfactor\n\"low\", \"medium\", \"high\" (as categories)\nCategorical variables with fixed levels\n\n\n\nCheck an object’s type with class():\n\nclass(site_count)\n\n[1] \"numeric\"\n\nclass(\"Quercus alba\")\n\n[1] \"character\"\n\nclass(TRUE)\n\n[1] \"logical\"",
     "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Chapter 04: Introduction to R, Part 1 (Life Science Case Study)</span>"
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Chapter 03: Introduction to R, Part 1 (Life Science Case Study)</span>"
     ]
   },
   {
-    "objectID": "chapters/04-intro_R_eco.html#vectors-rs-fundamental-building-block",
-    "href": "chapters/04-intro_R_eco.html#vectors-rs-fundamental-building-block",
-    "title": "5  Chapter 04: Introduction to R, Part 1 (Life Science Case Study)",
+    "objectID": "chapters/03-intro_R_eco.html#vectors-rs-fundamental-building-block",
+    "href": "chapters/03-intro_R_eco.html#vectors-rs-fundamental-building-block",
+    "title": "5  Chapter 03: Introduction to R, Part 1 (Life Science Case Study)",
     "section": "5.8 Vectors: R’s Fundamental Building Block",
     "text": "5.8 Vectors: R’s Fundamental Building Block\nA vector is a sequence of values of the same type. Even a single number in R (like site_count above) is technically a vector of length 1. We build vectors with c() (short for “combine”):\n\ntree_heights_m &lt;- c(12.3, 15.1, 9.8, 20.4, 11.0)\ntree_heights_m\n\n[1] 12.3 15.1  9.8 20.4 11.0\n\n\n\nspecies &lt;- c(\"oak\", \"maple\", \"oak\", \"pine\", \"maple\")\nspecies\n\n[1] \"oak\"   \"maple\" \"oak\"   \"pine\"  \"maple\"\n\n\n\n5.8.1 Indexing: Accessing Elements\nUse square brackets [ ] with a position (starting at 1, not 0) to pull out specific elements:\n\ntree_heights_m[1]     # the first value\n\n[1] 12.3\n\ntree_heights_m[2:4]   # the 2nd through 4th values\n\n[1] 15.1  9.8 20.4\n\ntree_heights_m[-1]    # everything except the first value\n\n[1] 15.1  9.8 20.4 11.0\n\n\nYou can also index with a logical condition, which is extremely useful for filtering:\n\ntree_heights_m[tree_heights_m &gt; 12]\n\n[1] 12.3 15.1 20.4\n\n\n\n\n5.8.2 Vectorized Operations\nR applies arithmetic to an entire vector at once — no loop required:\n\ntree_heights_cm &lt;- tree_heights_m * 100\ntree_heights_cm\n\n[1] 1230 1510  980 2040 1100",
     "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Chapter 04: Introduction to R, Part 1 (Life Science Case Study)</span>"
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Chapter 03: Introduction to R, Part 1 (Life Science Case Study)</span>"
     ]
   },
   {
-    "objectID": "chapters/04-intro_R_eco.html#functions",
-    "href": "chapters/04-intro_R_eco.html#functions",
-    "title": "5  Chapter 04: Introduction to R, Part 1 (Life Science Case Study)",
+    "objectID": "chapters/03-intro_R_eco.html#functions",
+    "href": "chapters/03-intro_R_eco.html#functions",
+    "title": "5  Chapter 03: Introduction to R, Part 1 (Life Science Case Study)",
     "section": "5.9 Functions",
     "text": "5.9 Functions\nA function takes input(s) (arguments) and returns an output. The general pattern is function_name(argument1, argument2, ...). We’ve already used a few: c(), class(). Some common summary functions:\n\nmean(tree_heights_m)\n\n[1] 13.72\n\nsd(tree_heights_m)\n\n[1] 4.222203\n\nlength(tree_heights_m)\n\n[1] 5\n\nsum(tree_heights_m)\n\n[1] 68.6\n\nsort(tree_heights_m)\n\n[1]  9.8 11.0 12.3 15.1 20.4\n\n\n\n\n\n\n\n\nNote\n\n\n\nEvery function has documentation. Type ?mean in the console to see what arguments a function accepts and what it returns.",
     "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Chapter 04: Introduction to R, Part 1 (Life Science Case Study)</span>"
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Chapter 03: Introduction to R, Part 1 (Life Science Case Study)</span>"
     ]
   },
   {
-    "objectID": "chapters/04-intro_R_eco.html#missing-data-na",
-    "href": "chapters/04-intro_R_eco.html#missing-data-na",
-    "title": "5  Chapter 04: Introduction to R, Part 1 (Life Science Case Study)",
+    "objectID": "chapters/03-intro_R_eco.html#missing-data-na",
+    "href": "chapters/03-intro_R_eco.html#missing-data-na",
+    "title": "5  Chapter 03: Introduction to R, Part 1 (Life Science Case Study)",
     "section": "5.10 Missing Data: NA",
     "text": "5.10 Missing Data: NA\nReal data often has missing values, represented in R as NA. Many functions require you to explicitly tell them how to handle NA:\n\ncanopy_cover &lt;- c(45, 60, NA, 72)\nmean(canopy_cover)                    # returns NA\n\n[1] NA\n\nmean(canopy_cover, na.rm = TRUE)      # NA removed before computing the mean\n\n[1] 59",
     "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Chapter 04: Introduction to R, Part 1 (Life Science Case Study)</span>"
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Chapter 03: Introduction to R, Part 1 (Life Science Case Study)</span>"
     ]
   },
   {
-    "objectID": "chapters/04-intro_R_eco.html#packages",
-    "href": "chapters/04-intro_R_eco.html#packages",
-    "title": "5  Chapter 04: Introduction to R, Part 1 (Life Science Case Study)",
+    "objectID": "chapters/03-intro_R_eco.html#packages",
+    "href": "chapters/03-intro_R_eco.html#packages",
+    "title": "5  Chapter 03: Introduction to R, Part 1 (Life Science Case Study)",
     "section": "5.11 Packages",
     "text": "5.11 Packages\nBase R comes with a lot of built-in functionality, but most of our course will use the tidyverse, a collection of packages designed for data wrangling and visualization. A package only needs to be installed once per computer, but must be loaded with library() every new R session:\n\ninstall.packages(\"tidyverse\")  # only needed once\n\n\nlibrary(tidyverse)",
     "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Chapter 04: Introduction to R, Part 1 (Life Science Case Study)</span>"
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Chapter 03: Introduction to R, Part 1 (Life Science Case Study)</span>"
     ]
   },
   {
-    "objectID": "chapters/04-intro_R_eco.html#summary",
-    "href": "chapters/04-intro_R_eco.html#summary",
-    "title": "5  Chapter 04: Introduction to R, Part 1 (Life Science Case Study)",
+    "objectID": "chapters/03-intro_R_eco.html#summary",
+    "href": "chapters/03-intro_R_eco.html#summary",
+    "title": "5  Chapter 03: Introduction to R, Part 1 (Life Science Case Study)",
     "section": "5.12 Summary",
     "text": "5.12 Summary\n\n\n\nConcept\nKey Syntax\n\n\n\n\nAssignment\nx &lt;- 5\n\n\nVector\nc(1, 2, 3)\n\n\nIndexing\nx[1], x[x &gt; 2]\n\n\nFunction call\nmean(x), mean(x, na.rm = TRUE)\n\n\nLoad a package\nlibrary(tidyverse)\n\n\n\nIn the next chapter, we continue our R introduction — focusing on data frames, the structure used to hold full datasets (rows and columns) — using our health science case study.",
     "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Chapter 04: Introduction to R, Part 1 (Life Science Case Study)</span>"
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Chapter 03: Introduction to R, Part 1 (Life Science Case Study)</span>"
     ]
   },
   {
-    "objectID": "chapters/05-intro_R_health.html",
-    "href": "chapters/05-intro_R_health.html",
-    "title": "6  Chapter 05: Introduction to R, Part 2 (Health Science Case Study)",
+    "objectID": "chapters/04-intro_R_health.html",
+    "href": "chapters/04-intro_R_health.html",
+    "title": "6  Chapter 04: Introduction to R, Part 2 (Health Science Case Study)",
     "section": "",
-    "text": "6.1 Overview\nIn Chapter 04, we introduced the console vs. scripts, objects, basic data types, vectors, functions, and packages, using our life science case study. In this chapter, we continue our R introduction with our health science case study, focusing on data frames — the structure R uses to store a full dataset — and the basic tools for exploring and wrangling one.",
+    "text": "6.1 Overview\nIn Chapter 03, we introduced the console vs. scripts, objects, basic data types, vectors, functions, and packages, using our life science case study. In this chapter, we continue our R introduction with our health science case study, focusing on data frames — the structure R uses to store a full dataset — and the basic tools for exploring and wrangling one.",
     "crumbs": [
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Chapter 05: Introduction to R, Part 2 (Health Science Case Study)</span>"
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Chapter 04: Introduction to R, Part 2 (Health Science Case Study)</span>"
     ]
   },
   {
-    "objectID": "chapters/05-intro_R_health.html#learning-objectives",
-    "href": "chapters/05-intro_R_health.html#learning-objectives",
-    "title": "6  Chapter 05: Introduction to R, Part 2 (Health Science Case Study)",
+    "objectID": "chapters/04-intro_R_health.html#learning-objectives",
+    "href": "chapters/04-intro_R_health.html#learning-objectives",
+    "title": "6  Chapter 04: Introduction to R, Part 2 (Health Science Case Study)",
     "section": "6.2 Learning Objectives",
     "text": "6.2 Learning Objectives\nBy the end of this chapter, you should be able to:\n\nExplain what a data frame is and how it relates to a spreadsheet.\nRead a .csv file into R.\nInspect a data frame’s structure, dimensions, and column names.\nSelect columns and filter rows of a data frame.\nCreate a new column using mutate().\nCompute grouped summaries with group_by() and summarize().\nRecognize and avoid a few common beginner errors.",
     "crumbs": [
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Chapter 05: Introduction to R, Part 2 (Health Science Case Study)</span>"
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Chapter 04: Introduction to R, Part 2 (Health Science Case Study)</span>"
     ]
   },
   {
-    "objectID": "chapters/05-intro_R_health.html#data-frames",
-    "href": "chapters/05-intro_R_health.html#data-frames",
-    "title": "6  Chapter 05: Introduction to R, Part 2 (Health Science Case Study)",
+    "objectID": "chapters/04-intro_R_health.html#data-frames",
+    "href": "chapters/04-intro_R_health.html#data-frames",
+    "title": "6  Chapter 04: Introduction to R, Part 2 (Health Science Case Study)",
     "section": "6.3 Data Frames",
     "text": "6.3 Data Frames\nA data frame is R’s version of a spreadsheet: a rectangular table where each column is a variable (and holds one data type), and each row is an observation (e.g., one patient). It is the structure you will use for almost every dataset in this course.\nWe will load our health science dataset directly from a .csv file. Suppose we have data/clinic_patients.csv:\n\nlibrary(tidyverse)\npatients &lt;- read_csv(\"data/clinic_patients.csv\")\n\n\n\n\n\n\n\nNote\n\n\n\nThe code chunks below use a small example data frame created directly in R so the chapter can run on its own; once your specific dataset is finalized, these chunks will instead read from data/.\n\n\n\nlibrary(tidyverse)\n\npatients &lt;- tibble(\n  patient_id   = 1:6,\n  age          = c(34, 61, 45, 29, 72, 50),\n  sex          = c(\"F\", \"M\", \"F\", \"M\", \"F\", \"M\"),\n  systolic_bp  = c(118, 142, 130, 121, 155, 138),\n  treatment    = c(\"control\", \"treatment\", \"control\", \"treatment\", \"control\", \"treatment\")\n)",
     "crumbs": [
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Chapter 05: Introduction to R, Part 2 (Health Science Case Study)</span>"
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Chapter 04: Introduction to R, Part 2 (Health Science Case Study)</span>"
     ]
   },
   {
-    "objectID": "chapters/05-intro_R_health.html#inspecting-a-data-frame",
-    "href": "chapters/05-intro_R_health.html#inspecting-a-data-frame",
-    "title": "6  Chapter 05: Introduction to R, Part 2 (Health Science Case Study)",
+    "objectID": "chapters/04-intro_R_health.html#inspecting-a-data-frame",
+    "href": "chapters/04-intro_R_health.html#inspecting-a-data-frame",
+    "title": "6  Chapter 04: Introduction to R, Part 2 (Health Science Case Study)",
     "section": "6.4 Inspecting a Data Frame",
     "text": "6.4 Inspecting a Data Frame\nBefore doing anything else with a new dataset, look at it:\n\npatients               # print the whole data frame (fine for small data)\n\n# A tibble: 6 × 5\n  patient_id   age sex   systolic_bp treatment\n       &lt;int&gt; &lt;dbl&gt; &lt;chr&gt;       &lt;dbl&gt; &lt;chr&gt;    \n1          1    34 F             118 control  \n2          2    61 M             142 treatment\n3          3    45 F             130 control  \n4          4    29 M             121 treatment\n5          5    72 F             155 control  \n6          6    50 M             138 treatment\n\nhead(patients)          # first 6 rows\n\n# A tibble: 6 × 5\n  patient_id   age sex   systolic_bp treatment\n       &lt;int&gt; &lt;dbl&gt; &lt;chr&gt;       &lt;dbl&gt; &lt;chr&gt;    \n1          1    34 F             118 control  \n2          2    61 M             142 treatment\n3          3    45 F             130 control  \n4          4    29 M             121 treatment\n5          5    72 F             155 control  \n6          6    50 M             138 treatment\n\nglimpse(patients)       # compact summary of columns and types\n\nRows: 6\nColumns: 5\n$ patient_id  &lt;int&gt; 1, 2, 3, 4, 5, 6\n$ age         &lt;dbl&gt; 34, 61, 45, 29, 72, 50\n$ sex         &lt;chr&gt; \"F\", \"M\", \"F\", \"M\", \"F\", \"M\"\n$ systolic_bp &lt;dbl&gt; 118, 142, 130, 121, 155, 138\n$ treatment   &lt;chr&gt; \"control\", \"treatment\", \"control\", \"treatment\", \"control\",…\n\ndim(patients)            # rows, columns\n\n[1] 6 5\n\nnames(patients)          # column names\n\n[1] \"patient_id\"  \"age\"         \"sex\"         \"systolic_bp\" \"treatment\"",
     "crumbs": [
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Chapter 05: Introduction to R, Part 2 (Health Science Case Study)</span>"
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Chapter 04: Introduction to R, Part 2 (Health Science Case Study)</span>"
     ]
   },
   {
-    "objectID": "chapters/05-intro_R_health.html#selecting-columns-select",
-    "href": "chapters/05-intro_R_health.html#selecting-columns-select",
-    "title": "6  Chapter 05: Introduction to R, Part 2 (Health Science Case Study)",
+    "objectID": "chapters/04-intro_R_health.html#selecting-columns-select",
+    "href": "chapters/04-intro_R_health.html#selecting-columns-select",
+    "title": "6  Chapter 04: Introduction to R, Part 2 (Health Science Case Study)",
     "section": "6.5 Selecting Columns: select()",
     "text": "6.5 Selecting Columns: select()\nUse select() to keep (or drop) specific columns:\n\npatients |&gt; select(patient_id, age, systolic_bp)\n\n# A tibble: 6 × 3\n  patient_id   age systolic_bp\n       &lt;int&gt; &lt;dbl&gt;       &lt;dbl&gt;\n1          1    34         118\n2          2    61         142\n3          3    45         130\n4          4    29         121\n5          5    72         155\n6          6    50         138\n\n\n\npatients |&gt; select(-patient_id)   # drop a column\n\n# A tibble: 6 × 4\n    age sex   systolic_bp treatment\n  &lt;dbl&gt; &lt;chr&gt;       &lt;dbl&gt; &lt;chr&gt;    \n1    34 F             118 control  \n2    61 M             142 treatment\n3    45 F             130 control  \n4    29 M             121 treatment\n5    72 F             155 control  \n6    50 M             138 treatment\n\n\n\n\n\n\n\n\nTip\n\n\n\nThe |&gt; symbol is the pipe. Read x |&gt; f() as “take x, then do f().” Piping lets us chain steps together in the order we think about them, instead of nesting functions inside each other.",
     "crumbs": [
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Chapter 05: Introduction to R, Part 2 (Health Science Case Study)</span>"
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Chapter 04: Introduction to R, Part 2 (Health Science Case Study)</span>"
     ]
   },
   {
-    "objectID": "chapters/05-intro_R_health.html#filtering-rows-filter",
-    "href": "chapters/05-intro_R_health.html#filtering-rows-filter",
-    "title": "6  Chapter 05: Introduction to R, Part 2 (Health Science Case Study)",
+    "objectID": "chapters/04-intro_R_health.html#filtering-rows-filter",
+    "href": "chapters/04-intro_R_health.html#filtering-rows-filter",
+    "title": "6  Chapter 04: Introduction to R, Part 2 (Health Science Case Study)",
     "section": "6.6 Filtering Rows: filter()",
     "text": "6.6 Filtering Rows: filter()\nUse filter() to keep rows that meet a condition:\n\npatients |&gt; filter(treatment == \"treatment\")\n\n# A tibble: 3 × 5\n  patient_id   age sex   systolic_bp treatment\n       &lt;int&gt; &lt;dbl&gt; &lt;chr&gt;       &lt;dbl&gt; &lt;chr&gt;    \n1          2    61 M             142 treatment\n2          4    29 M             121 treatment\n3          6    50 M             138 treatment\n\n\n\npatients |&gt; filter(age &gt; 50 & sex == \"F\")\n\n# A tibble: 1 × 5\n  patient_id   age sex   systolic_bp treatment\n       &lt;int&gt; &lt;dbl&gt; &lt;chr&gt;       &lt;dbl&gt; &lt;chr&gt;    \n1          5    72 F             155 control  \n\n\nCommon comparison operators: == (equal to), != (not equal to), &gt;, &lt;, &gt;=, &lt;=, and combine conditions with & (and) / | (or).\n\n\n\n\n\n\nWarning\n\n\n\nA common beginner mistake is using a single = instead of == when checking equality. = assigns; == compares.",
     "crumbs": [
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Chapter 05: Introduction to R, Part 2 (Health Science Case Study)</span>"
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Chapter 04: Introduction to R, Part 2 (Health Science Case Study)</span>"
     ]
   },
   {
-    "objectID": "chapters/05-intro_R_health.html#creating-new-columns-mutate",
-    "href": "chapters/05-intro_R_health.html#creating-new-columns-mutate",
-    "title": "6  Chapter 05: Introduction to R, Part 2 (Health Science Case Study)",
+    "objectID": "chapters/04-intro_R_health.html#creating-new-columns-mutate",
+    "href": "chapters/04-intro_R_health.html#creating-new-columns-mutate",
+    "title": "6  Chapter 04: Introduction to R, Part 2 (Health Science Case Study)",
     "section": "6.7 Creating New Columns: mutate()",
     "text": "6.7 Creating New Columns: mutate()\nUse mutate() to add a new column, often computed from existing ones:\n\npatients |&gt; mutate(bp_category = if_else(systolic_bp &gt;= 130, \"elevated\", \"normal\"))\n\n# A tibble: 6 × 6\n  patient_id   age sex   systolic_bp treatment bp_category\n       &lt;int&gt; &lt;dbl&gt; &lt;chr&gt;       &lt;dbl&gt; &lt;chr&gt;     &lt;chr&gt;      \n1          1    34 F             118 control   normal     \n2          2    61 M             142 treatment elevated   \n3          3    45 F             130 control   elevated   \n4          4    29 M             121 treatment normal     \n5          5    72 F             155 control   elevated   \n6          6    50 M             138 treatment elevated",
     "crumbs": [
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Chapter 05: Introduction to R, Part 2 (Health Science Case Study)</span>"
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Chapter 04: Introduction to R, Part 2 (Health Science Case Study)</span>"
     ]
   },
   {
-    "objectID": "chapters/05-intro_R_health.html#grouped-summaries-group_by-summarize",
-    "href": "chapters/05-intro_R_health.html#grouped-summaries-group_by-summarize",
-    "title": "6  Chapter 05: Introduction to R, Part 2 (Health Science Case Study)",
+    "objectID": "chapters/04-intro_R_health.html#grouped-summaries-group_by-summarize",
+    "href": "chapters/04-intro_R_health.html#grouped-summaries-group_by-summarize",
+    "title": "6  Chapter 04: Introduction to R, Part 2 (Health Science Case Study)",
     "section": "6.8 Grouped Summaries: group_by() + summarize()",
     "text": "6.8 Grouped Summaries: group_by() + summarize()\nThis is one of the most useful patterns in all of data analysis: split the data into groups, then compute a summary statistic within each group.\n\npatients |&gt; \n  group_by(treatment) |&gt; \n  summarize(\n    mean_bp = mean(systolic_bp),\n    sd_bp   = sd(systolic_bp),\n    n       = n()\n  )\n\n# A tibble: 2 × 4\n  treatment mean_bp sd_bp     n\n  &lt;chr&gt;       &lt;dbl&gt; &lt;dbl&gt; &lt;int&gt;\n1 control      134.  18.9     3\n2 treatment    134.  11.2     3\n\n\nThis single pipeline answers a question we will return to repeatedly this semester: does an outcome differ, on average, between groups?",
     "crumbs": [
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Chapter 05: Introduction to R, Part 2 (Health Science Case Study)</span>"
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Chapter 04: Introduction to R, Part 2 (Health Science Case Study)</span>"
     ]
   },
   {
-    "objectID": "chapters/05-intro_R_health.html#putting-it-together-a-full-pipeline",
-    "href": "chapters/05-intro_R_health.html#putting-it-together-a-full-pipeline",
-    "title": "6  Chapter 05: Introduction to R, Part 2 (Health Science Case Study)",
+    "objectID": "chapters/04-intro_R_health.html#putting-it-together-a-full-pipeline",
+    "href": "chapters/04-intro_R_health.html#putting-it-together-a-full-pipeline",
+    "title": "6  Chapter 04: Introduction to R, Part 2 (Health Science Case Study)",
     "section": "6.9 Putting It Together: A Full Pipeline",
     "text": "6.9 Putting It Together: A Full Pipeline\n\npatients |&gt; \n  filter(age &gt;= 40) |&gt; \n  mutate(bp_category = if_else(systolic_bp &gt;= 130, \"elevated\", \"normal\")) |&gt; \n  group_by(treatment, bp_category) |&gt; \n  summarize(n = n(), .groups = \"drop\")\n\n# A tibble: 2 × 3\n  treatment bp_category     n\n  &lt;chr&gt;     &lt;chr&gt;       &lt;int&gt;\n1 control   elevated        2\n2 treatment elevated        2\n\n\nRead this as: take the patients data, keep only those 40 and older, label each as elevated/normal blood pressure, then count how many fall into each treatment × category combination.",
     "crumbs": [
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Chapter 05: Introduction to R, Part 2 (Health Science Case Study)</span>"
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Chapter 04: Introduction to R, Part 2 (Health Science Case Study)</span>"
     ]
   },
   {
-    "objectID": "chapters/05-intro_R_health.html#common-beginner-errors",
-    "href": "chapters/05-intro_R_health.html#common-beginner-errors",
-    "title": "6  Chapter 05: Introduction to R, Part 2 (Health Science Case Study)",
+    "objectID": "chapters/04-intro_R_health.html#common-beginner-errors",
+    "href": "chapters/04-intro_R_health.html#common-beginner-errors",
+    "title": "6  Chapter 04: Introduction to R, Part 2 (Health Science Case Study)",
     "section": "6.10 Common Beginner Errors",
     "text": "6.10 Common Beginner Errors\n\nCase sensitivity: Age and age are different columns to R.\nForgetting to load a package: if a function is “not found,” check whether library(tidyverse) has been run this session.\nConfusing = and ==: assignment vs. comparison (see warning above).\nMismatched parentheses or quotes: R will often tell you the console is still waiting for more input (a + prompt instead of &gt;); check that every ( and \" has a matching close.",
     "crumbs": [
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Chapter 05: Introduction to R, Part 2 (Health Science Case Study)</span>"
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Chapter 04: Introduction to R, Part 2 (Health Science Case Study)</span>"
     ]
   },
   {
-    "objectID": "chapters/05-intro_R_health.html#summary",
-    "href": "chapters/05-intro_R_health.html#summary",
-    "title": "6  Chapter 05: Introduction to R, Part 2 (Health Science Case Study)",
+    "objectID": "chapters/04-intro_R_health.html#summary",
+    "href": "chapters/04-intro_R_health.html#summary",
+    "title": "6  Chapter 04: Introduction to R, Part 2 (Health Science Case Study)",
     "section": "6.11 Summary",
     "text": "6.11 Summary\n\n\n\nTask\nFunction\n\n\n\n\nRead data\nread_csv(\"path/to/file.csv\")\n\n\nInspect\nhead(), glimpse(), dim(), names()\n\n\nKeep columns\nselect()\n\n\nKeep rows\nfilter()\n\n\nAdd a column\nmutate()\n\n\nGrouped summary\ngroup_by() + summarize()\n\n\nChain steps\n|&gt; (the pipe)",
     "crumbs": [
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Chapter 05: Introduction to R, Part 2 (Health Science Case Study)</span>"
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Chapter 04: Introduction to R, Part 2 (Health Science Case Study)</span>"
     ]
   },
   {
-    "objectID": "chapters/05-intro_R_health.html#quarto-documents-writing-code-and-prose-together",
-    "href": "chapters/05-intro_R_health.html#quarto-documents-writing-code-and-prose-together",
-    "title": "6  Chapter 05: Introduction to R, Part 2 (Health Science Case Study)",
+    "objectID": "chapters/04-intro_R_health.html#quarto-documents-writing-code-and-prose-together",
+    "href": "chapters/04-intro_R_health.html#quarto-documents-writing-code-and-prose-together",
+    "title": "6  Chapter 04: Introduction to R, Part 2 (Health Science Case Study)",
     "section": "6.12 Quarto Documents: Writing Code and Prose Together",
     "text": "6.12 Quarto Documents: Writing Code and Prose Together\nEverything in this course — including this very page — is written as a Quarto document (a file ending in .qmd). A Quarto document mixes:\n\nProse, written in plain text with simple Markdown formatting (# for headings, **bold**, *italics*, etc.), and\nCode chunks, delimited by three backticks, that R actually runs.\n\nA code chunk looks like this:\n\n::: {.cell}\n\n```{.r .cell-code}\nmean(c(1, 2, 3))\n```\n\n::: {.cell-output .cell-output-stdout}\n\n```\n[1] 2\n```\n\n\n:::\n:::\n\nWhen you create a new Quarto document in RStudio (File &gt; New File &gt; Quarto Document…), RStudio gives you a short YAML header at the top (title, author, format) followed by example chunks you can edit or delete.\n\n\n\n\n\n\nImportant\n\n\n\nEvery class exercise and assignment in this course must be written as a .qmd file and submitted as its rendered .html file. You will not submit raw .R scripts or .csv files on their own — your Quarto document should contain your code, its output, and your written interpretation, all in one place.\n\n\n\n6.12.1 Rendering: Turning a .qmd into an .html You Can Submit\n“Rendering” runs every code chunk in your document, captures its output (printed results, tables, plots), and weaves everything into a single, shareable file — in our case, HTML.\nTo render in RStudio, use the point-and-click method:\n\nOpen your .qmd file in RStudio.\nMake sure the output format in the YAML header is set to HTML:\n---\ntitle: \"My Exercise\"\nformat: html\n---\nClick the Render button at the top of the source editor pane (it has a blue arrow/yarn icon, next to a drop-down arrow).\nRStudio will run every chunk top to bottom and open a preview of the resulting HTML page.\nAn .html file with the same name as your .qmd file is saved in the same folder. This is the file you submit.\n\n\n\n\n\n\n\nWarning\n\n\n\nRender your document before submitting, every time, even if you already “ran” the code chunks individually while working. Rendering starts from a clean R session and runs top to bottom — this is what guarantees your document is reproducible. If a chunk has an error, rendering will stop and show you exactly where, which is also the best way to catch mistakes before submitting.\n\n\n\n\n\n\n\n\nTip\n\n\n\nIf Render is greyed out or missing, check that the file is saved with a .qmd extension and that the format: html line is present in the YAML header.\n\n\nWith these R basics in hand — in both our life science and health contexts — we are ready to move on to formally comparing means and variances between groups.",
     "crumbs": [
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Chapter 05: Introduction to R, Part 2 (Health Science Case Study)</span>"
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Chapter 04: Introduction to R, Part 2 (Health Science Case Study)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/05-placeholder.html",
+    "href": "chapters/05-placeholder.html",
+    "title": "7  Chapter 05: [TOPIC TBD] (Health Science Case Study)",
+    "section": "",
+    "text": "7.1 Overview\nPlaceholder chapter for Class 05. Case study track: health.",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Chapter 05: [TOPIC TBD] (Health Science Case Study)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/05-placeholder.html#learning-objectives",
+    "href": "chapters/05-placeholder.html#learning-objectives",
+    "title": "7  Chapter 05: [TOPIC TBD] (Health Science Case Study)",
+    "section": "7.2 Learning Objectives",
+    "text": "7.2 Learning Objectives\n\nTBD",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Chapter 05: [TOPIC TBD] (Health Science Case Study)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/05-placeholder.html#case-study-context",
+    "href": "chapters/05-placeholder.html#case-study-context",
+    "title": "7  Chapter 05: [TOPIC TBD] (Health Science Case Study)",
+    "section": "7.3 Case Study Context",
+    "text": "7.3 Case Study Context\nTBD — health case study.",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Chapter 05: [TOPIC TBD] (Health Science Case Study)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/05-placeholder.html#content",
+    "href": "chapters/05-placeholder.html#content",
+    "title": "7  Chapter 05: [TOPIC TBD] (Health Science Case Study)",
+    "section": "7.4 Content",
+    "text": "7.4 Content\nTBD",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Chapter 05: [TOPIC TBD] (Health Science Case Study)</span>"
     ]
   },
   {
     "objectID": "chapters/06-placeholder.html",
     "href": "chapters/06-placeholder.html",
-    "title": "7  Chapter 06: [TOPIC TBD] (Health Science Case Study)",
+    "title": "8  Chapter 06: [TOPIC TBD] (Life Science Case Study)",
     "section": "",
-    "text": "7.1 Overview\nPlaceholder chapter for Class 06. Case study track: health.",
+    "text": "8.1 Overview\nPlaceholder chapter for Class 06. Case study track: life science.",
     "crumbs": [
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Chapter 06: [TOPIC TBD] (Health Science Case Study)</span>"
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Chapter 06: [TOPIC TBD] (Life Science Case Study)</span>"
     ]
   },
   {
     "objectID": "chapters/06-placeholder.html#learning-objectives",
     "href": "chapters/06-placeholder.html#learning-objectives",
-    "title": "7  Chapter 06: [TOPIC TBD] (Health Science Case Study)",
-    "section": "7.2 Learning Objectives",
-    "text": "7.2 Learning Objectives\n\nTBD",
+    "title": "8  Chapter 06: [TOPIC TBD] (Life Science Case Study)",
+    "section": "8.2 Learning Objectives",
+    "text": "8.2 Learning Objectives\n\nTBD",
     "crumbs": [
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Chapter 06: [TOPIC TBD] (Health Science Case Study)</span>"
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Chapter 06: [TOPIC TBD] (Life Science Case Study)</span>"
     ]
   },
   {
     "objectID": "chapters/06-placeholder.html#case-study-context",
     "href": "chapters/06-placeholder.html#case-study-context",
-    "title": "7  Chapter 06: [TOPIC TBD] (Health Science Case Study)",
-    "section": "7.3 Case Study Context",
-    "text": "7.3 Case Study Context\nTBD — health case study.",
+    "title": "8  Chapter 06: [TOPIC TBD] (Life Science Case Study)",
+    "section": "8.3 Case Study Context",
+    "text": "8.3 Case Study Context\nTBD — life science case study.",
     "crumbs": [
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Chapter 06: [TOPIC TBD] (Health Science Case Study)</span>"
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Chapter 06: [TOPIC TBD] (Life Science Case Study)</span>"
     ]
   },
   {
     "objectID": "chapters/06-placeholder.html#content",
     "href": "chapters/06-placeholder.html#content",
-    "title": "7  Chapter 06: [TOPIC TBD] (Health Science Case Study)",
-    "section": "7.4 Content",
-    "text": "7.4 Content\nTBD",
+    "title": "8  Chapter 06: [TOPIC TBD] (Life Science Case Study)",
+    "section": "8.4 Content",
+    "text": "8.4 Content\nTBD",
     "crumbs": [
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Chapter 06: [TOPIC TBD] (Health Science Case Study)</span>"
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Chapter 06: [TOPIC TBD] (Life Science Case Study)</span>"
     ]
   },
   {
     "objectID": "chapters/07-placeholder.html",
     "href": "chapters/07-placeholder.html",
-    "title": "8  Chapter 07: [TOPIC TBD] (Life Science Case Study)",
+    "title": "9  Chapter 07: [TOPIC TBD] (Life Science Case Study)",
     "section": "",
-    "text": "8.1 Overview\nPlaceholder chapter for Class 07. Case study track: life science.",
+    "text": "9.1 Overview\nPlaceholder chapter for Class 07. Case study track: life science.",
     "crumbs": [
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Chapter 07: [TOPIC TBD] (Life Science Case Study)</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Chapter 07: [TOPIC TBD] (Life Science Case Study)</span>"
     ]
   },
   {
     "objectID": "chapters/07-placeholder.html#learning-objectives",
     "href": "chapters/07-placeholder.html#learning-objectives",
-    "title": "8  Chapter 07: [TOPIC TBD] (Life Science Case Study)",
-    "section": "8.2 Learning Objectives",
-    "text": "8.2 Learning Objectives\n\nTBD",
+    "title": "9  Chapter 07: [TOPIC TBD] (Life Science Case Study)",
+    "section": "9.2 Learning Objectives",
+    "text": "9.2 Learning Objectives\n\nTBD",
     "crumbs": [
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Chapter 07: [TOPIC TBD] (Life Science Case Study)</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Chapter 07: [TOPIC TBD] (Life Science Case Study)</span>"
     ]
   },
   {
     "objectID": "chapters/07-placeholder.html#case-study-context",
     "href": "chapters/07-placeholder.html#case-study-context",
-    "title": "8  Chapter 07: [TOPIC TBD] (Life Science Case Study)",
-    "section": "8.3 Case Study Context",
-    "text": "8.3 Case Study Context\nTBD — life science case study.",
+    "title": "9  Chapter 07: [TOPIC TBD] (Life Science Case Study)",
+    "section": "9.3 Case Study Context",
+    "text": "9.3 Case Study Context\nTBD — life science case study.",
     "crumbs": [
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Chapter 07: [TOPIC TBD] (Life Science Case Study)</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Chapter 07: [TOPIC TBD] (Life Science Case Study)</span>"
     ]
   },
   {
     "objectID": "chapters/07-placeholder.html#content",
     "href": "chapters/07-placeholder.html#content",
-    "title": "8  Chapter 07: [TOPIC TBD] (Life Science Case Study)",
-    "section": "8.4 Content",
-    "text": "8.4 Content\nTBD",
+    "title": "9  Chapter 07: [TOPIC TBD] (Life Science Case Study)",
+    "section": "9.4 Content",
+    "text": "9.4 Content\nTBD",
     "crumbs": [
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Chapter 07: [TOPIC TBD] (Life Science Case Study)</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Chapter 07: [TOPIC TBD] (Life Science Case Study)</span>"
     ]
   },
   {
     "objectID": "chapters/08-placeholder.html",
     "href": "chapters/08-placeholder.html",
-    "title": "9  Chapter 08: [TOPIC TBD] (Life Science Case Study)",
+    "title": "10  Chapter 08: [TOPIC TBD] (Health Science Case Study)",
     "section": "",
-    "text": "9.1 Overview\nPlaceholder chapter for Class 08. Case study track: life science.",
+    "text": "10.1 Overview\nPlaceholder chapter for Class 08. Case study track: health.",
     "crumbs": [
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Chapter 08: [TOPIC TBD] (Life Science Case Study)</span>"
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Chapter 08: [TOPIC TBD] (Health Science Case Study)</span>"
     ]
   },
   {
     "objectID": "chapters/08-placeholder.html#learning-objectives",
     "href": "chapters/08-placeholder.html#learning-objectives",
-    "title": "9  Chapter 08: [TOPIC TBD] (Life Science Case Study)",
-    "section": "9.2 Learning Objectives",
-    "text": "9.2 Learning Objectives\n\nTBD",
+    "title": "10  Chapter 08: [TOPIC TBD] (Health Science Case Study)",
+    "section": "10.2 Learning Objectives",
+    "text": "10.2 Learning Objectives\n\nTBD",
     "crumbs": [
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Chapter 08: [TOPIC TBD] (Life Science Case Study)</span>"
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Chapter 08: [TOPIC TBD] (Health Science Case Study)</span>"
     ]
   },
   {
     "objectID": "chapters/08-placeholder.html#case-study-context",
     "href": "chapters/08-placeholder.html#case-study-context",
-    "title": "9  Chapter 08: [TOPIC TBD] (Life Science Case Study)",
-    "section": "9.3 Case Study Context",
-    "text": "9.3 Case Study Context\nTBD — life science case study.",
+    "title": "10  Chapter 08: [TOPIC TBD] (Health Science Case Study)",
+    "section": "10.3 Case Study Context",
+    "text": "10.3 Case Study Context\nTBD — health case study.",
     "crumbs": [
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Chapter 08: [TOPIC TBD] (Life Science Case Study)</span>"
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Chapter 08: [TOPIC TBD] (Health Science Case Study)</span>"
     ]
   },
   {
     "objectID": "chapters/08-placeholder.html#content",
     "href": "chapters/08-placeholder.html#content",
-    "title": "9  Chapter 08: [TOPIC TBD] (Life Science Case Study)",
-    "section": "9.4 Content",
-    "text": "9.4 Content\nTBD",
+    "title": "10  Chapter 08: [TOPIC TBD] (Health Science Case Study)",
+    "section": "10.4 Content",
+    "text": "10.4 Content\nTBD",
     "crumbs": [
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Chapter 08: [TOPIC TBD] (Life Science Case Study)</span>"
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Chapter 08: [TOPIC TBD] (Health Science Case Study)</span>"
     ]
   },
   {
     "objectID": "chapters/09-placeholder.html",
     "href": "chapters/09-placeholder.html",
-    "title": "10  Chapter 09: [TOPIC TBD] (Health Science Case Study)",
+    "title": "11  Chapter 09: [TOPIC TBD] (Health Science Case Study)",
     "section": "",
-    "text": "10.1 Overview\nPlaceholder chapter for Class 09. Case study track: health.",
+    "text": "11.1 Overview\nPlaceholder chapter for Class 09. Case study track: health.",
     "crumbs": [
-      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Chapter 09: [TOPIC TBD] (Health Science Case Study)</span>"
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Chapter 09: [TOPIC TBD] (Health Science Case Study)</span>"
     ]
   },
   {
     "objectID": "chapters/09-placeholder.html#learning-objectives",
     "href": "chapters/09-placeholder.html#learning-objectives",
-    "title": "10  Chapter 09: [TOPIC TBD] (Health Science Case Study)",
-    "section": "10.2 Learning Objectives",
-    "text": "10.2 Learning Objectives\n\nTBD",
+    "title": "11  Chapter 09: [TOPIC TBD] (Health Science Case Study)",
+    "section": "11.2 Learning Objectives",
+    "text": "11.2 Learning Objectives\n\nTBD",
     "crumbs": [
-      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Chapter 09: [TOPIC TBD] (Health Science Case Study)</span>"
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Chapter 09: [TOPIC TBD] (Health Science Case Study)</span>"
     ]
   },
   {
     "objectID": "chapters/09-placeholder.html#case-study-context",
     "href": "chapters/09-placeholder.html#case-study-context",
-    "title": "10  Chapter 09: [TOPIC TBD] (Health Science Case Study)",
-    "section": "10.3 Case Study Context",
-    "text": "10.3 Case Study Context\nTBD — health case study.",
+    "title": "11  Chapter 09: [TOPIC TBD] (Health Science Case Study)",
+    "section": "11.3 Case Study Context",
+    "text": "11.3 Case Study Context\nTBD — health case study.",
     "crumbs": [
-      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Chapter 09: [TOPIC TBD] (Health Science Case Study)</span>"
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Chapter 09: [TOPIC TBD] (Health Science Case Study)</span>"
     ]
   },
   {
     "objectID": "chapters/09-placeholder.html#content",
     "href": "chapters/09-placeholder.html#content",
-    "title": "10  Chapter 09: [TOPIC TBD] (Health Science Case Study)",
-    "section": "10.4 Content",
-    "text": "10.4 Content\nTBD",
+    "title": "11  Chapter 09: [TOPIC TBD] (Health Science Case Study)",
+    "section": "11.4 Content",
+    "text": "11.4 Content\nTBD",
     "crumbs": [
-      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Chapter 09: [TOPIC TBD] (Health Science Case Study)</span>"
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Chapter 09: [TOPIC TBD] (Health Science Case Study)</span>"
     ]
   },
   {
     "objectID": "chapters/10-placeholder.html",
     "href": "chapters/10-placeholder.html",
-    "title": "11  Chapter 10: [TOPIC TBD] (Health Science Case Study)",
+    "title": "12  Chapter 10: [TOPIC TBD] (Life Science Case Study)",
     "section": "",
-    "text": "11.1 Overview\nPlaceholder chapter for Class 10. Case study track: health.",
+    "text": "12.1 Overview\nPlaceholder chapter for Class 10. Case study track: life science.",
     "crumbs": [
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Chapter 10: [TOPIC TBD] (Health Science Case Study)</span>"
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Chapter 10: [TOPIC TBD] (Life Science Case Study)</span>"
     ]
   },
   {
     "objectID": "chapters/10-placeholder.html#learning-objectives",
     "href": "chapters/10-placeholder.html#learning-objectives",
-    "title": "11  Chapter 10: [TOPIC TBD] (Health Science Case Study)",
-    "section": "11.2 Learning Objectives",
-    "text": "11.2 Learning Objectives\n\nTBD",
+    "title": "12  Chapter 10: [TOPIC TBD] (Life Science Case Study)",
+    "section": "12.2 Learning Objectives",
+    "text": "12.2 Learning Objectives\n\nTBD",
     "crumbs": [
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Chapter 10: [TOPIC TBD] (Health Science Case Study)</span>"
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Chapter 10: [TOPIC TBD] (Life Science Case Study)</span>"
     ]
   },
   {
     "objectID": "chapters/10-placeholder.html#case-study-context",
     "href": "chapters/10-placeholder.html#case-study-context",
-    "title": "11  Chapter 10: [TOPIC TBD] (Health Science Case Study)",
-    "section": "11.3 Case Study Context",
-    "text": "11.3 Case Study Context\nTBD — health case study.",
+    "title": "12  Chapter 10: [TOPIC TBD] (Life Science Case Study)",
+    "section": "12.3 Case Study Context",
+    "text": "12.3 Case Study Context\nTBD — life science case study.",
     "crumbs": [
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Chapter 10: [TOPIC TBD] (Health Science Case Study)</span>"
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Chapter 10: [TOPIC TBD] (Life Science Case Study)</span>"
     ]
   },
   {
     "objectID": "chapters/10-placeholder.html#content",
     "href": "chapters/10-placeholder.html#content",
-    "title": "11  Chapter 10: [TOPIC TBD] (Health Science Case Study)",
-    "section": "11.4 Content",
-    "text": "11.4 Content\nTBD",
+    "title": "12  Chapter 10: [TOPIC TBD] (Life Science Case Study)",
+    "section": "12.4 Content",
+    "text": "12.4 Content\nTBD",
     "crumbs": [
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Chapter 10: [TOPIC TBD] (Health Science Case Study)</span>"
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Chapter 10: [TOPIC TBD] (Life Science Case Study)</span>"
     ]
   },
   {
     "objectID": "chapters/11-placeholder.html",
     "href": "chapters/11-placeholder.html",
-    "title": "12  Chapter 11: [TOPIC TBD] (Life Science Case Study)",
+    "title": "13  Chapter 11: [TOPIC TBD] (Life Science Case Study)",
     "section": "",
-    "text": "12.1 Overview\nPlaceholder chapter for Class 11. Case study track: life science.",
+    "text": "13.1 Overview\nPlaceholder chapter for Class 11. Case study track: life science.",
     "crumbs": [
-      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Chapter 11: [TOPIC TBD] (Life Science Case Study)</span>"
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Chapter 11: [TOPIC TBD] (Life Science Case Study)</span>"
     ]
   },
   {
     "objectID": "chapters/11-placeholder.html#learning-objectives",
     "href": "chapters/11-placeholder.html#learning-objectives",
-    "title": "12  Chapter 11: [TOPIC TBD] (Life Science Case Study)",
-    "section": "12.2 Learning Objectives",
-    "text": "12.2 Learning Objectives\n\nTBD",
+    "title": "13  Chapter 11: [TOPIC TBD] (Life Science Case Study)",
+    "section": "13.2 Learning Objectives",
+    "text": "13.2 Learning Objectives\n\nTBD",
     "crumbs": [
-      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Chapter 11: [TOPIC TBD] (Life Science Case Study)</span>"
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Chapter 11: [TOPIC TBD] (Life Science Case Study)</span>"
     ]
   },
   {
     "objectID": "chapters/11-placeholder.html#case-study-context",
     "href": "chapters/11-placeholder.html#case-study-context",
-    "title": "12  Chapter 11: [TOPIC TBD] (Life Science Case Study)",
-    "section": "12.3 Case Study Context",
-    "text": "12.3 Case Study Context\nTBD — life science case study.",
+    "title": "13  Chapter 11: [TOPIC TBD] (Life Science Case Study)",
+    "section": "13.3 Case Study Context",
+    "text": "13.3 Case Study Context\nTBD — life science case study.",
     "crumbs": [
-      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Chapter 11: [TOPIC TBD] (Life Science Case Study)</span>"
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Chapter 11: [TOPIC TBD] (Life Science Case Study)</span>"
     ]
   },
   {
     "objectID": "chapters/11-placeholder.html#content",
     "href": "chapters/11-placeholder.html#content",
-    "title": "12  Chapter 11: [TOPIC TBD] (Life Science Case Study)",
-    "section": "12.4 Content",
-    "text": "12.4 Content\nTBD",
-    "crumbs": [
-      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Chapter 11: [TOPIC TBD] (Life Science Case Study)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/12-placeholder.html",
-    "href": "chapters/12-placeholder.html",
-    "title": "13  Chapter 12: [TOPIC TBD] (Life Science Case Study)",
-    "section": "",
-    "text": "13.1 Overview\nPlaceholder chapter for Class 12. Case study track: life science.",
-    "crumbs": [
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Chapter 12: [TOPIC TBD] (Life Science Case Study)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/12-placeholder.html#learning-objectives",
-    "href": "chapters/12-placeholder.html#learning-objectives",
-    "title": "13  Chapter 12: [TOPIC TBD] (Life Science Case Study)",
-    "section": "13.2 Learning Objectives",
-    "text": "13.2 Learning Objectives\n\nTBD",
-    "crumbs": [
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Chapter 12: [TOPIC TBD] (Life Science Case Study)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/12-placeholder.html#case-study-context",
-    "href": "chapters/12-placeholder.html#case-study-context",
-    "title": "13  Chapter 12: [TOPIC TBD] (Life Science Case Study)",
-    "section": "13.3 Case Study Context",
-    "text": "13.3 Case Study Context\nTBD — life science case study.",
-    "crumbs": [
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Chapter 12: [TOPIC TBD] (Life Science Case Study)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/12-placeholder.html#content",
-    "href": "chapters/12-placeholder.html#content",
-    "title": "13  Chapter 12: [TOPIC TBD] (Life Science Case Study)",
+    "title": "13  Chapter 11: [TOPIC TBD] (Life Science Case Study)",
     "section": "13.4 Content",
     "text": "13.4 Content\nTBD",
     "crumbs": [
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Chapter 12: [TOPIC TBD] (Life Science Case Study)</span>"
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Chapter 11: [TOPIC TBD] (Life Science Case Study)</span>"
     ]
   }
 ]

@@ -1,5 +1,5 @@
 ---
-title: "Chapter 04: Introduction to R, Part 1 (Life Science Case Study)"
+title: "Chapter 03: Introduction to R, Part 1 (Life Science Case Study)"
 ---
 
 ## Overview

@@ -8,18 +8,18 @@ book:
   date: today
   chapters:
     - index.qmd
-    - chapters/01-course_intro.qmd
-    - chapters/02-summary_statistics_health.qmd
-    - chapters/03-summary_statistics_eco.qmd
-    - chapters/04-intro_R_eco.qmd
-    - chapters/05-intro_R_health.qmd
+    - chapters/syllabus.qmd
+    - chapters/01-summary_statistics_health.qmd
+    - chapters/02-summary_statistics_eco.qmd
+    - chapters/03-intro_R_eco.qmd
+    - chapters/04-intro_R_health.qmd
+    - chapters/05-placeholder.qmd
     - chapters/06-placeholder.qmd
     - chapters/07-placeholder.qmd
     - chapters/08-placeholder.qmd
     - chapters/09-placeholder.qmd
     - chapters/10-placeholder.qmd
     - chapters/11-placeholder.qmd
-    - chapters/12-placeholder.qmd
 
 format:
   html:

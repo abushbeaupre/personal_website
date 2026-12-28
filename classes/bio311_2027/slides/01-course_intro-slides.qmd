@@ -114,7 +114,7 @@ execute:
 ## Course Materials
 
 - **Book Chapters:** readings + worked R examples.
-- **Student Handouts (`.qmd`):** fill in ✍️ Notes & 💻 In-Class Exercise live, in RStudio.
+- **Student Handouts (`.qmd`):** fill in Notes & In-Class Exercise live, in RStudio.
 - **Exercises:** weekly `.qmd` problem sets.
 - **Submission:** Render to `.html` in RStudio, then submit on Moodle.
 
@@ -144,4 +144,4 @@ execute:
 
 ## Questions?
 
-- Full syllabus details: see Chapter 01 on the course site.
+- Full syllabus details: see the Syllabus page on the course site.

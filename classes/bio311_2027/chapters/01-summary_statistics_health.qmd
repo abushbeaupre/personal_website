@@ -1,10 +1,10 @@
 ---
-title: "Chapter 02: Summary statistics (Health Science Case Study)"
+title: "Chapter 01: Summary statistics (Health Science Case Study)"
 ---
 
 ## Overview
 
-*Placeholder chapter for Class 02. Case study track: **health**.*
+*Placeholder chapter for Class 01. Case study track: **health**.*
 
 <!--
 TODO:

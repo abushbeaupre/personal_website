@@ -1,10 +1,10 @@
 ---
-title: "Chapter 05: Introduction to R, Part 2 (Health Science Case Study)"
+title: "Chapter 04: Introduction to R, Part 2 (Health Science Case Study)"
 ---
 
 ## Overview
 
-In Chapter 04, we introduced the console vs. scripts, objects, basic data types, vectors, functions, and packages, using our life science case study. In this chapter, we continue our R introduction with our health science case study, focusing on **data frames** — the structure R uses to store a full dataset — and the basic tools for exploring and wrangling one.
+In Chapter 03, we introduced the console vs. scripts, objects, basic data types, vectors, functions, and packages, using our life science case study. In this chapter, we continue our R introduction with our health science case study, focusing on **data frames** — the structure R uses to store a full dataset — and the basic tools for exploring and wrangling one.
 
 ## Learning Objectives
 

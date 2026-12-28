@@ -1,16 +1,16 @@
 ---
-title: "Chapter 12: [TOPIC TBD] (Life Science Case Study)"
+title: "Chapter 05: [TOPIC TBD] (Health Science Case Study)"
 ---
 
 ## Overview
 
-*Placeholder chapter for Class 12. Case study track: **life science**.*
+*Placeholder chapter for Class 05. Case study track: **health**.*
 
 <!--
 TODO:
 - Fill in specific topic for this class (see COURSE_SPECS.md topic sequence).
 - Fill in case-study-specific variable names, context, and narrative once the
-  life science case study is finalized.
+  health case study is finalized.
 - Datasets will be provided as .csv files in data/ (simulation code not shared with students).
 -->
 
@@ -20,7 +20,7 @@ TODO:
 
 ## Case Study Context
 
-TBD — life science case study.
+TBD — health case study.
 
 ## Content
 
