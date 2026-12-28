@@ -9,11 +9,17 @@ title: "Syllabus"
 ## Course Information
 
 **Course:** BIO311: Quantitative Methods
+
 **Term:** Winter 2027
+
 **Instructor:** Allen Bush-Beaupré
+
 **Email:** abush@ubishops.ca
+
 **Office Hours:** Tuesday & Thursday 11:30 to 14:30 by appointment
+
 **Course schedule:** Tuesday & Thursday 10:00 to 11:30 -  in person
+
 **Prerequisite:** BIO208 and PHY101
 
 ## Course Description
@@ -22,7 +28,7 @@ Welcome to BIO311: Quantitative Methods in Biology. This winter (2027), we will 
 
 No matter whether you go on to do data analysis yourself, you will inevitably encounter statistics in papers you read and presentations you attend. This course aims to make you a more quantitatively literate scientist and citizen.
 
-Throughout the semester, we will work through case studies in health and life sciences, building in complexity as the course progresses. The simulated case studies will mimic real-world datasets and problems and their topics will be based on your scientific interests and objectives. Make sure to fill out the related questionnaire on Moodle during our first class. The main objective of this course is to teach how to use statistics to answer practical questions in life and health sciences. This course focuses on real life datasets. We also pay a particular attention to learn how to draw high quality statistical figures and produce result tables. We critically assess study designs and cover data management methods. This course is in the computer lab and use the free statistical software R.
+Throughout the semester, we will work through case studies in health and life sciences, building in complexity as the course progresses. The simulated case studies will mimic real-world datasets and problems and their topics will be based on your scientific interests and objectives. Make sure to fill out the About you questionnaire on Moodle during our first class. The main objective of this course is to learn how to use statistics to answer practical questions in life and health sciences. We also pay a particular attention to learn how to draw high quality statistical figures and produce result tables. We critically assess study designs and cover data management methods. This course is in the computer lab and uses the free statistical software R.
 
 ## Learning Objectives
 

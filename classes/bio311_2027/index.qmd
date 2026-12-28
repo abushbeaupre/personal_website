@@ -18,6 +18,8 @@ complexity from class to class and converge near the end of the semester.
 For full course information (instructor contact, office hours, grading, policies), see the
 [Syllabus](chapters/syllabus.html){target="_blank"}.
 
+The [Course Introduction slide deck](slides/01-course_intro-slides.html){target="_blank"} covers this same syllabus content and is the one used in the first lecture.
+
 ## How to Use Course Materials
 
 - **Book Chapters:** Read before or after class for complete explanations and worked R examples.
